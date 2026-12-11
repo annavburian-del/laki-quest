@@ -35,258 +35,172 @@
                 radial-gradient(circle at 50% 80%, rgba(16, 185, 129, 0.05), transparent 50%);
             background-attachment: fixed;
             min-height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
 
+        /* --- Экран выбора роли --- */
+        #role-selection {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--bg-dark); z-index: 9999; display: flex; flex-direction: column; justify-content: center; align-items: center;
+            background-image: radial-gradient(circle at 50% 50%, rgba(6, 182, 212, 0.2), transparent 60%);
+        }
+        .role-title { font-size: 42px; font-weight: 800; margin-bottom: 40px; text-align: center; background: linear-gradient(135deg, var(--accent-cyan), var(--accent-magenta)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;}
+        .role-cards { display: flex; gap: 30px; flex-wrap: wrap; justify-content: center; }
+        .role-card {
+            background: var(--glass-bg); border: 1px solid var(--glass-border); padding: 40px; border-radius: 24px;
+            text-align: center; cursor: pointer; transition: 0.3s; width: 300px; backdrop-filter: blur(10px);
+        }
+        .role-card:hover { transform: translateY(-10px); border-color: var(--accent-cyan); box-shadow: 0 10px 30px rgba(6, 182, 212, 0.3); }
+        .role-card h2 { font-size: 28px; margin-bottom: 15px; color: #fff; }
+        .role-card p { color: var(--text-muted); font-size: 15px; margin-bottom: 25px; }
+        .role-card .icon { font-size: 60px; margin-bottom: 20px; display: block; }
+
+        /* --- Основной Layout (Sidebar + Content) --- */
+        #app-container { display: none; flex: 1; flex-direction: row; }
+        
+        /* Боковое меню */
+        .sidebar {
+            width: 250px; background: rgba(9, 9, 11, 0.8); backdrop-filter: blur(16px);
+            border-right: 1px solid var(--glass-border); padding: 30px 0; display: flex; flex-direction: column;
+            min-height: 100vh; position: sticky; top: 0;
+        }
+        .sidebar-logo { font-size: 24px; font-weight: 800; text-align: center; margin-bottom: 40px; color: #fff; }
+        .sidebar-logo span { color: var(--accent-cyan); }
+        
+        .nav-group { display: flex; flex-direction: column; gap: 10px; padding: 0 20px; margin-bottom: 30px; }
+        .nav-group-title { font-size: 12px; color: #666; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; padding-left: 15px; }
+
+        .nav-btn {
+            background: none; border: none; text-align: left; color: var(--text-muted);
+            font-family: var(--font); font-size: 16px; font-weight: 600; padding: 15px 20px;
+            border-radius: 12px; cursor: pointer; transition: 0.3s; display: flex; align-items: center; gap: 15px;
+        }
+        .nav-btn:hover { background: rgba(255,255,255,0.05); color: #fff; }
+        .nav-btn.active { background: linear-gradient(90deg, rgba(6, 182, 212, 0.2), transparent); color: var(--accent-cyan); border-left: 3px solid var(--accent-cyan); }
+        .nav-btn.locked { opacity: 0.5; cursor: not-allowed; pointer-events: none; }
+
+        /* Контентная часть */
+        .main-wrapper { flex: 1; display: flex; flex-direction: column; }
+        
+        /* Верхнее меню */
         header {
-            background: rgba(9, 9, 11, 0.7);
-            backdrop-filter: blur(16px);
-            padding: 15px 0;
-            text-align: center;
-            border-bottom: 1px solid var(--glass-border);
-            position: sticky;
-            top: 0;
-            z-index: 100;
+            background: rgba(9, 9, 11, 0.7); backdrop-filter: blur(16px);
+            padding: 20px 40px; text-align: right; border-bottom: 1px solid var(--glass-border);
+            position: sticky; top: 0; z-index: 100; display: flex; justify-content: flex-end; gap: 15px;
         }
+        header .nav-btn { padding: 10px 24px; font-size: 14px; text-transform: uppercase; }
+        header .nav-btn.active { background: linear-gradient(135deg, var(--accent-cyan), var(--accent-magenta)); color: #fff; border-left: none; }
 
-        nav button {
-            background: none;
-            border: none;
-            color: var(--text-muted);
-            font-family: var(--font);
-            font-size: 15px;
-            font-weight: 600;
-            cursor: pointer;
-            margin: 0 5px;
-            padding: 12px 24px;
-            transition: all 0.3s ease;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            border-radius: 30px;
-        }
+        .container { max-width: 1100px; margin: 40px auto; padding: 20px; width: 100%; }
 
-        nav button:hover { color: var(--text-main); background: rgba(255,255,255,0.05); }
-
-        nav button.active {
-            color: #fff;
-            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-magenta));
-            box-shadow: 0 4px 15px rgba(217, 70, 239, 0.3);
-        }
-
-        .container {
-            max-width: 1100px;
-            margin: 40px auto;
-            padding: 20px;
-        }
-
-        .tab-content {
-            display: none;
-            animation: fadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
+        .tab-content { display: none; animation: fadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
         .tab-content.active { display: block; }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(15px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
 
+        /* --- КВЕСТ --- */
         .quest-slide {
-            background: var(--glass-bg);
-            backdrop-filter: blur(20px);
-            padding: 50px;
-            border-radius: 24px;
-            border: 1px solid var(--glass-border);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
-            display: none;
-            position: relative;
-            min-height: 450px;
-            flex-direction: column;
-            justify-content: center;
-            overflow: hidden;
+            background: var(--glass-bg); backdrop-filter: blur(20px); padding: 50px;
+            border-radius: 24px; border: 1px solid var(--glass-border); box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            display: none; position: relative; min-height: 450px; flex-direction: column; justify-content: center; overflow: hidden;
         }
-        
-        .quest-slide::before {
-            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px;
-            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-magenta));
-        }
-
+        .quest-slide::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: linear-gradient(90deg, var(--accent-cyan), var(--accent-magenta)); }
         .quest-slide.active { display: flex; animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
-        
-        @keyframes slideUp {
-            from { opacity: 0; transform: translateY(40px) scale(0.98); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
-        }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(40px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
 
-        .quest-slide h2 { 
-            color: #fff; 
-            font-size: 36px;
-            font-weight: 800;
-            margin-top: 0; 
-            text-align: center;
-            letter-spacing: 1px;
-            background: linear-gradient(135deg, #fff, var(--text-muted));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .quest-slide p { 
-            line-height: 1.8; 
-            font-size: 19px;
-            font-weight: 300;
-            text-align: center;
-            max-width: 800px;
-            margin: 0 auto 20px;
-            color: #d1d5db;
-        }
+        .quest-slide h2 { color: #fff; font-size: 36px; font-weight: 800; margin-top: 0; text-align: center; letter-spacing: 1px; background: linear-gradient(135deg, #fff, var(--text-muted)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .quest-slide p { line-height: 1.8; font-size: 19px; font-weight: 300; text-align: center; max-width: 800px; margin: 0 auto 20px; color: #d1d5db; }
         .quest-slide p strong { color: var(--accent-cyan); font-weight: 600; }
         
-        .img-wrapper {
-            position: relative;
-            margin: 30px auto;
-            border-radius: 16px;
-            overflow: hidden;
-            border: 1px solid var(--glass-border);
-            background: #000;
-            min-height: 250px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 100%;
-            max-width: 750px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-        }
-        .quest-img { 
-            width: 100%; 
-            max-height: 400px; 
-            object-fit: contain; 
-            display: block;
-        }
+        .img-wrapper { position: relative; margin: 30px auto; border-radius: 16px; overflow: hidden; border: 1px solid var(--glass-border); background: #000; min-height: 250px; display: flex; align-items: center; justify-content: center; width: 100%; max-width: 750px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .quest-img { width: 100%; max-height: 400px; object-fit: contain; display: block; }
 
-        .controls { 
-            display: flex; 
-            justify-content: space-between; 
-            margin-top: 40px; 
-            border-top: 1px solid var(--glass-border);
-            padding-top: 30px;
-            width: 100%;
-        }
+        .controls { display: flex; justify-content: space-between; margin-top: 40px; border-top: 1px solid var(--glass-border); padding-top: 30px; width: 100%; }
         
         .btn {
-            background: rgba(255,255,255,0.05);
-            color: #fff;
-            border: 1px solid var(--glass-border);
-            padding: 15px 40px;
-            font-family: var(--font);
-            font-weight: 600;
-            border-radius: 30px;
-            cursor: pointer;
-            transition: all 0.3s;
-            text-transform: uppercase;
-            font-size: 14px;
-            letter-spacing: 1px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
+            background: rgba(255,255,255,0.05); color: #fff; border: 1px solid var(--glass-border);
+            padding: 15px 40px; font-family: var(--font); font-weight: 600; border-radius: 30px;
+            cursor: pointer; transition: all 0.3s; text-transform: uppercase; font-size: 14px;
+            letter-spacing: 1px; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
         }
         .btn:hover { background: rgba(255,255,255,0.1); transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
         .btn:disabled { opacity: 0.3; cursor: not-allowed; transform: none; box-shadow: none; }
         
-        .btn-gradient {
-            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-magenta));
-            border: none;
-            color: #fff;
-            box-shadow: 0 4px 20px rgba(217, 70, 239, 0.4);
-        }
+        .btn-gradient { background: linear-gradient(135deg, var(--accent-cyan), var(--accent-magenta)); border: none; color: #fff; box-shadow: 0 4px 20px rgba(217, 70, 239, 0.4); }
         .btn-gradient:hover { box-shadow: 0 6px 25px rgba(217, 70, 239, 0.6); background: linear-gradient(135deg, #0891b2, #c026d3); }
         
         .btn-center-wrapper { display: flex; justify-content: center; width: 100%; margin-top: 20px; }
         .btn-large { padding: 18px 60px; font-size: 18px; }
 
-        #system-modal {
+        /* --- СЕЗОН 0: КВИЗ --- */
+        .quiz-container { background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 24px; padding: 40px; max-width: 800px; margin: 0 auto; }
+        .progress-container { margin-bottom: 30px; }
+        .progress-text { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 10px; font-weight: 600; color: var(--accent-cyan); }
+        .progress-bar-bg { width: 100%; height: 10px; background: #222; border-radius: 10px; overflow: hidden; }
+        .progress-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent-cyan), var(--accent-green)); transition: width 0.5s ease; }
+        
+        .quiz-image { width: 100%; max-height: 250px; object-fit: contain; margin-bottom: 20px; border-radius: 12px; }
+        .quiz-question { font-size: 22px; font-weight: 600; text-align: center; margin-bottom: 30px; color: #fff; }
+        .quiz-options { display: flex; flex-direction: column; gap: 15px; }
+        .quiz-option {
+            background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border); padding: 20px;
+            border-radius: 12px; cursor: pointer; font-size: 17px; text-align: left; transition: 0.3s; color: #fff;
+        }
+        .quiz-option:hover { background: rgba(255,255,255,0.08); border-color: var(--accent-cyan); }
+        .quiz-option.correct { background: rgba(16, 185, 129, 0.2); border-color: var(--accent-green); color: var(--accent-green); pointer-events: none; }
+        .quiz-option.incorrect { background: rgba(239, 68, 68, 0.2); border-color: var(--accent-red); color: var(--accent-red); pointer-events: none; }
+        
+        .quiz-explanation { display: none; margin-top: 20px; padding: 20px; background: rgba(6, 182, 212, 0.1); border-left: 4px solid var(--accent-cyan); border-radius: 8px; font-size: 16px; color: #ccc; }
+        .quiz-next-btn { display: none; margin-top: 20px; width: 100%; }
+
+        /* --- ЗАДАЧИ --- */
+        .tasks-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+        .task-card { background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 16px; padding: 25px; display: flex; flex-direction: column; justify-content: space-between; transition: 0.3s; }
+        .task-card:hover { border-color: var(--accent-magenta); transform: translateY(-5px); }
+        .task-card h3 { margin-top: 0; color: #fff; font-size: 20px; margin-bottom: 10px; }
+        .task-card p { color: var(--text-muted); font-size: 14px; margin-bottom: 20px; flex-grow: 1; }
+        .task-reward { color: var(--accent-green); font-weight: 800; font-size: 18px; margin-bottom: 15px; display: block; }
+
+        /* --- МОДАЛКИ (Система, Архив, Награды, Магазин) --- */
+        #system-modal, #archive-modal, #reward-modal, #laki-shop-modal, #system-shop-modal, #quiz-success-modal {
             display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.8); z-index: 1000; justify-content: center; align-items: center;
+            background: rgba(0,0,0,0.85); z-index: 1000; justify-content: center; align-items: center;
             backdrop-filter: blur(12px);
         }
-        .system-window {
-            background: #0f0f0f; border: 1px solid rgba(239, 68, 68, 0.3); padding: 50px;
-            max-width: 650px; text-align: center; border-radius: 24px;
-            box-shadow: 0 0 80px rgba(239, 68, 68, 0.2); animation: glitch 0.4s;
-            position: relative; overflow: hidden;
-        }
-        .system-window::before {
-            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(239, 68, 68, 0.03) 2px, rgba(239, 68, 68, 0.03) 4px);
-            pointer-events: none;
-        }
-        @keyframes glitch {
-            0% { transform: translate(0); }
-            20% { transform: translate(-8px, 8px); }
-            40% { transform: translate(-8px, -8px); }
-            60% { transform: translate(8px, 8px); }
-            80% { transform: translate(8px, -8px); }
-            100% { transform: translate(0); }
-        }
+        
+        .system-window { background: #0f0f0f; border: 1px solid rgba(239, 68, 68, 0.3); padding: 50px; max-width: 650px; text-align: center; border-radius: 24px; box-shadow: 0 0 80px rgba(239, 68, 68, 0.2); animation: glitch 0.4s; position: relative; overflow: hidden; }
+        .system-window::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(239, 68, 68, 0.03) 2px, rgba(239, 68, 68, 0.03) 4px); pointer-events: none; }
         .system-window h3 { color: var(--accent-red); margin-top: 0; font-size: 28px; font-weight: 800; letter-spacing: 1px; text-shadow: 0 0 10px rgba(239,68,68,0.5); }
         .system-window p { color: #aaa; font-size: 17px; line-height: 1.6; font-weight: 300; }
         .system-actions { display: flex; gap: 20px; justify-content: center; margin-top: 40px; }
-        .btn-obey { background: var(--accent-cyan); color: #000; border: none; padding: 16px 32px; cursor: pointer; border-radius: 30px; font-weight: 800; font-size: 16px; text-transform: uppercase; font-family: var(--font); transition: 0.3s; box-shadow: 0 0 20px rgba(6, 182, 212, 0.3); }
+        .btn-obey { background: var(--accent-cyan); color: #000; border: none; padding: 16px 32px; cursor: pointer; border-radius: 30px; font-weight: 800; font-size: 16px; text-transform: uppercase; transition: 0.3s; box-shadow: 0 0 20px rgba(6, 182, 212, 0.3); }
         .btn-obey:hover { background: #0891b2; transform: scale(1.05); }
-        .btn-ignore { background: transparent; border: 2px solid #333; color: #888; padding: 14px 30px; cursor: pointer; border-radius: 30px; font-weight: 800; font-size: 16px; text-transform: uppercase; transition: 0.3s; font-family: var(--font); }
+        .btn-ignore { background: transparent; border: 2px solid #333; color: #888; padding: 14px 30px; cursor: pointer; border-radius: 30px; font-weight: 800; font-size: 16px; text-transform: uppercase; transition: 0.3s; }
         .btn-ignore:hover { border-color: #fff; color: #fff; }
-        
-        #sad-laki-screen {
-            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: #050505; z-index: 2000; flex-direction: column; justify-content: center; align-items: center; text-align: center;
-        }
-        #sad-laki-screen img { width: 250px; height: 250px; object-fit: cover; border-radius: 50%; filter: grayscale(100%); margin-bottom: 30px; border: 4px solid #222; }
-        #sad-laki-screen h1 { color: var(--accent-red); font-size: 40px; margin-bottom: 15px; }
-        #sad-laki-screen p { color: #666; font-size: 20px; margin-bottom: 40px; }
 
-        /* Модалка наград */
-        #reward-modal {
-            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.85); z-index: 1500; justify-content: center; align-items: center;
-            backdrop-filter: blur(12px);
-        }
-        .reward-window {
-            background: var(--bg-dark); border: 2px solid var(--accent-green); padding: 40px;
-            max-width: 600px; text-align: center; border-radius: 24px;
-            box-shadow: 0 0 60px rgba(16, 185, 129, 0.3); animation: fadeIn 0.5s ease-out;
-            position: relative;
-        }
-        .reward-window .check-circle {
-            width: 80px; height: 80px; border-radius: 50%; background: var(--accent-green);
-            color: #000; font-size: 45px; display: flex; justify-content: center; align-items: center;
-            margin: -80px auto 20px; border: 6px solid var(--bg-dark); box-shadow: 0 0 20px rgba(16, 185, 129, 0.5);
-        }
-        .reward-window h2 { color: var(--accent-green); margin-top: 0; font-size: 32px; font-weight: 800; }
-        .reward-window p { color: #fff; font-size: 20px; margin-bottom: 25px; line-height: 1.5; }
+        .reward-window, .quiz-success-window { background: var(--bg-dark); border: 2px solid var(--accent-green); padding: 40px; max-width: 600px; text-align: center; border-radius: 24px; box-shadow: 0 0 60px rgba(16, 185, 129, 0.3); animation: fadeIn 0.5s ease-out; position: relative; }
+        .check-circle { width: 80px; height: 80px; border-radius: 50%; background: var(--accent-green); color: #000; font-size: 45px; display: flex; justify-content: center; align-items: center; margin: -80px auto 20px; border: 6px solid var(--bg-dark); box-shadow: 0 0 20px rgba(16, 185, 129, 0.5); }
+        .reward-window h2, .quiz-success-window h2 { color: var(--accent-green); margin-top: 0; font-size: 32px; font-weight: 800; }
+        .reward-window p, .quiz-success-window p { color: #fff; font-size: 20px; margin-bottom: 25px; line-height: 1.5; }
         .reward-window img { max-width: 100%; max-height: 250px; object-fit: contain; border-radius: 12px; margin-bottom: 25px; border: 1px solid var(--glass-border); }
 
-        /* Модалки магазина */
-        #laki-shop-modal, #system-shop-modal {
-            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.8); z-index: 1600; justify-content: center; align-items: center;
-            backdrop-filter: blur(12px);
-        }
-        
-        .laki-shop-window {
-            background: var(--bg-dark); border: 2px solid var(--accent-green); padding: 40px;
-            max-width: 500px; text-align: center; border-radius: 24px;
-            box-shadow: 0 0 50px rgba(16, 185, 129, 0.3); animation: fadeIn 0.4s;
-        }
+        .laki-shop-window { background: var(--bg-dark); border: 2px solid var(--accent-green); padding: 40px; max-width: 500px; text-align: center; border-radius: 24px; box-shadow: 0 0 50px rgba(16, 185, 129, 0.3); animation: fadeIn 0.4s; }
         .laki-shop-window h2 { color: var(--accent-green); margin-top: 0; font-size: 28px; }
         .laki-shop-window p { color: #fff; font-size: 18px; margin-bottom: 25px; }
         
-        .system-shop-window {
-            background: #0f0f0f; border: 2px solid var(--accent-red); padding: 40px;
-            max-width: 500px; text-align: center; border-radius: 24px;
-            box-shadow: 0 0 50px rgba(239, 68, 68, 0.3); animation: glitch 0.4s;
-        }
+        .system-shop-window { background: #0f0f0f; border: 2px solid var(--accent-red); padding: 40px; max-width: 500px; text-align: center; border-radius: 24px; box-shadow: 0 0 50px rgba(239, 68, 68, 0.3); animation: glitch 0.4s; }
         .system-shop-window h2 { color: var(--accent-red); margin-top: 0; font-size: 28px; text-shadow: 0 0 10px rgba(239,68,68,0.5);}
         .system-shop-window p { color: #aaa; font-size: 18px; margin-bottom: 25px; }
 
+        .archive-window { background: #111; border: 1px solid var(--glass-border); padding: 40px; max-width: 700px; width: 90%; text-align: left; border-radius: 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.6); position: relative; animation: fadeIn 0.3s ease-out; }
+        .archive-window h2 { color: var(--accent-magenta); margin-top: 0; font-size: 32px; font-weight: 800; }
+        .archive-window h4 { color: var(--accent-cyan); margin-bottom: 5px; font-size: 16px; text-transform: uppercase; letter-spacing: 1px;}
+        .archive-window p { color: #ccc; font-size: 16px; line-height: 1.7; font-weight: 300; margin-bottom: 25px; }
+        .close-modal { position: absolute; top: 20px; right: 20px; background: none; border: none; color: #666; font-size: 30px; cursor: pointer; transition: 0.3s; }
+        .close-modal:hover { color: #fff; }
+
+        /* --- ОСТАЛЬНОЕ (Форум, Архив, Профиль, Магазин) --- */
         .forum-container { background: var(--glass-bg); backdrop-filter: blur(20px); border-radius: 24px; border: 1px solid var(--glass-border); padding: 30px; max-height: 800px; overflow-y: auto; }
         .forum-container::-webkit-scrollbar { width: 8px; }
         .forum-container::-webkit-scrollbar-track { background: rgba(0,0,0,0.2); border-radius: 10px; }
@@ -315,15 +229,8 @@
         .replies { margin-left: 70px; border-left: 2px solid rgba(255,255,255,0.05); padding-left: 20px; }
 
         .archive-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 25px; }
-        .archive-card {
-            background: var(--glass-bg); backdrop-filter: blur(20px); padding: 30px; border-radius: 20px;
-            border: 1px solid var(--glass-border); cursor: pointer; transition: all 0.3s;
-            display: flex; flex-direction: column; position: relative; overflow: hidden;
-        }
-        .archive-card::before {
-            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, transparent 100%); pointer-events: none;
-        }
+        .archive-card { background: var(--glass-bg); backdrop-filter: blur(20px); padding: 30px; border-radius: 20px; border: 1px solid var(--glass-border); cursor: pointer; transition: all 0.3s; display: flex; flex-direction: column; position: relative; overflow: hidden; }
+        .archive-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, transparent 100%); pointer-events: none; }
         .archive-card:hover { border-color: rgba(255,255,255,0.2); box-shadow: 0 15px 35px rgba(0,0,0,0.5); transform: translateY(-5px); }
         .archive-card h3 { color: #fff; margin-top: 0; font-size: 24px; margin-bottom: 15px; font-weight: 800; }
         .archive-card p { color: var(--text-muted); font-size: 15px; line-height: 1.6; margin-bottom: 25px; flex-grow: 1; font-weight: 300; }
@@ -331,23 +238,6 @@
         .archive-card .status.active { background: var(--accent-cyan); color: #000; box-shadow: 0 0 20px rgba(6, 182, 212, 0.4); }
         .archive-card .status.locked { background: rgba(255,255,255,0.05); color: #666; border: 1px solid rgba(255,255,255,0.1); }
         .archive-card .status.available { background: rgba(217, 70, 239, 0.1); color: var(--accent-magenta); border: 1px solid var(--accent-magenta); }
-
-        #archive-modal {
-            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.8); z-index: 1000; justify-content: center; align-items: center;
-            backdrop-filter: blur(12px);
-        }
-        .archive-window {
-            background: #111; border: 1px solid var(--glass-border); padding: 40px;
-            max-width: 700px; width: 90%; text-align: left; border-radius: 24px;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.6); position: relative;
-            animation: fadeIn 0.3s ease-out;
-        }
-        .archive-window h2 { color: var(--accent-magenta); margin-top: 0; font-size: 32px; font-weight: 800; }
-        .archive-window h4 { color: var(--accent-cyan); margin-bottom: 5px; font-size: 16px; text-transform: uppercase; letter-spacing: 1px;}
-        .archive-window p { color: #ccc; font-size: 16px; line-height: 1.7; font-weight: 300; margin-bottom: 25px; }
-        .close-modal { position: absolute; top: 20px; right: 20px; background: none; border: none; color: #666; font-size: 30px; cursor: pointer; transition: 0.3s; }
-        .close-modal:hover { color: #fff; }
 
         .profile-header { display: flex; align-items: center; gap: 40px; background: var(--glass-bg); backdrop-filter: blur(20px); padding: 40px; border-radius: 24px; border: 1px solid var(--glass-border); margin-bottom: 40px; }
         .profile-avatar { width: 150px; height: 150px; border-radius: 50%; background: linear-gradient(135deg, rgba(6, 182, 212, 0.2), rgba(217, 70, 239, 0.2)); display: flex; align-items: center; justify-content: center; font-size: 80px; border: 2px solid rgba(255,255,255,0.1); box-shadow: 0 0 40px rgba(217, 70, 239, 0.2); }
@@ -375,27 +265,207 @@
         .shop-item p { font-size: 13px; color: var(--text-muted); margin: 0 0 20px; flex-grow: 1; font-weight: 300; }
         .price { color: var(--accent-magenta); font-weight: 800; font-size: 22px; margin-bottom: 20px; }
         .balance-bar { background: linear-gradient(90deg, rgba(6, 182, 212, 0.1), rgba(217, 70, 239, 0.1)); padding: 25px 40px; border-radius: 20px; margin-bottom: 40px; display: flex; justify-content: space-between; align-items: center; border: 1px solid var(--glass-border); backdrop-filter: blur(10px);}
-        
-        .final-input {
-            padding: 18px 30px; border-radius: 30px; border: 1px solid rgba(255,255,255,0.2); 
-            background: rgba(0,0,0,0.5); color: #fff; font-size: 20px; text-align: center; 
-            width: 350px; outline: none; transition: 0.3s; margin-bottom: 20px; font-family: var(--font); letter-spacing: 2px;
-        }
+
+        .final-input { padding: 18px 30px; border-radius: 30px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.5); color: #fff; font-size: 20px; text-align: center; width: 350px; outline: none; transition: 0.3s; margin-bottom: 20px; font-family: var(--font); letter-spacing: 2px; }
         .final-input:focus { border-color: var(--accent-cyan); box-shadow: 0 0 25px rgba(6, 182, 212, 0.3); }
+
+        @media (max-width: 768px) {
+            #app-container { flex-direction: column; }
+            .sidebar { width: 100%; min-height: auto; position: relative; padding: 15px; flex-direction: row; overflow-x: auto; border-right: none; border-bottom: 1px solid var(--glass-border); }
+            .sidebar-logo, .nav-group-title { display: none; }
+            .nav-group { flex-direction: row; padding: 0; margin: 0; }
+            header { padding: 15px; justify-content: center; }
+            .container { margin: 20px auto; }
+            .quest-slide { padding: 30px 20px; }
+        }
     </style>
 </head>
 <body>
 
-<header>
-    <nav>
-        <button class="active" onclick="openTab(event, 'quest')">Квест</button>
-        <button onclick="openTab(event, 'forum')">Форум</button>
-        <button onclick="openTab(event, 'archive')">Архив</button>
-        <button onclick="openTab(event, 'shop')">Магазин</button>
-        <button onclick="openTab(event, 'profile')">Профиль</button>
-    </nav>
-</header>
+<!-- Экран выбора роли -->
+<div id="role-selection">
+    <div class="role-title">Центр управления ФСК</div>
+    <div class="role-cards">
+        <div class="role-card" onclick="startAsIntern()">
+            <span class="icon">🎓</span>
+            <h2>Я Стажёр</h2>
+            <p>Первый день? Пройди протокол адаптации, докажи, что ты не NPC, и получи доступ ко всем системам.</p>
+            <button class="btn btn-gradient" style="width: 100%;">Пройти проверку</button>
+        </div>
+        <div class="role-card" onclick="startAsEmployee()">
+            <span class="icon">💼</span>
+            <h2>Я Сотрудник</h2>
+            <p>Уже в команде? Заходи, проверь свои задачи, загляни в магазин мерча или почитай форум.</p>
+            <button class="btn" style="width: 100%; border-color: var(--accent-cyan); color: var(--accent-cyan);">Войти в систему</button>
+        </div>
+    </div>
+</div>
 
+<!-- Основное приложение -->
+<div id="app-container">
+    <!-- Боковое меню -->
+    <aside class="sidebar">
+        <div class="sidebar-logo">ФСК <span>Portal</span></div>
+        
+        <div class="nav-group" id="sidebar-nav">
+            <div class="nav-group-title">База данных</div>
+            <button class="nav-btn" onclick="openTab(event, 'quest')">⚔️ Квесты</button>
+            <button class="nav-btn" onclick="openTab(event, 'tasks')">📋 Задачи</button>
+            <button class="nav-btn" onclick="openTab(event, 'profile')">👤 Профиль</button>
+            <div style="height: 20px;"></div>
+            <div class="nav-group-title">Доступно после проверки</div>
+            <button class="nav-btn locked" id="nav-archive" onclick="openTab(event, 'archive')">🗂️ Архив</button>
+            <button class="nav-btn locked" id="nav-forum" onclick="openTab(event, 'forum')">💬 Форум</button>
+            <button class="nav-btn locked" id="nav-shop" onclick="openTab(event, 'shop')">🛒 Магазин</button>
+        </div>
+    </aside>
+
+    <!-- Основной контент -->
+    <div class="main-wrapper">
+        <!-- Верхнее меню (для мобилок) -->
+        <header>
+            <button class="nav-btn active" onclick="openTab(event, 'quest')">Квест</button>
+            <button class="nav-btn" onclick="openTab(event, 'tasks')">Задачи</button>
+            <button class="nav-btn" onclick="openTab(event, 'profile')">Профиль</button>
+        </header>
+
+        <div class="container">
+            
+            <!-- КВЕСТ -->
+            <div id="quest" class="tab-content active">
+                <div class="quest-slide active" id="slide-0">
+                    <h2>Привет! Я Лаки.</h2>
+                    <p>И я в беде. В нашем мире завёлся Злодей, который превращает людей в <strong>NPC</strong>. Тех, кто живёт по расписанию, закрывает задачи и не замечает, что рядом есть жизнь.</p>
+                    <p>Я нашёл способ дать отпор, но в одиночку не справлюсь. Мне нужна команда.</p>
+                    <p style="color: var(--accent-cyan); font-weight: 600;">Что нужно от вас? Только любопытство! И да, в конце все получат памятные призы.</p>
+                    <div class="img-wrapper"><img src="coffee.png" alt="Лаки" class="quest-img"></div>
+                    <div class="controls" style="justify-content: center;"><button class="btn btn-gradient btn-large" onclick="nextSlide(1)">Начать</button></div>
+                </div>
+                <!-- Остальные слайды квеста (сокращено для читаемости, они остаются как были) -->
+                <div class="quest-slide" id="slide-1">
+                    <h2>Экспозиция: [СИГНАЛ ПЕРЕХВАЧЕН]</h2>
+                    <p>Обнаружено 87% NPC-активности. Защита пробита, в офисе завёлся Злодей. Мне нужны союзники!</p>
+                    <p>Для этого пройдите проверку - решите загадку и заберите букву.</p>
+                    <p style="font-size: 28px; color: var(--accent-cyan); letter-spacing: 3px; font-family: monospace;"><strong>Плу#е#стгфрсфхл#Тспсжлх<u>и</u></strong></p>
+                    <div class="img-wrapper"><img src="ceasar.jpg" alt="Римляне" class="quest-img"></div>
+                    <div class="controls"><button class="btn" onclick="nextSlide(0)">Назад</button><button class="btn btn-gradient" onclick="triggerSystem('ОБНАРУЖЕНА НЕСАНКЦИОНИРОВАННАЯ АКТИВНОСТЬ', 'С.И.С.Т.Е.М.А считает подобную вариативность нецелесообразной. Выполнена корректировка данных. Все сотрудники будут направлены по единому сценарию.', 2)">Далее</button></div>
+                </div>
+                <div class="quest-slide" id="slide-2">
+                    <h2>[UNLOCK YOUR POTENTIAL]</h2>
+                    <p>Враг становится сильнее! Чтобы понять, как точно победить, выберите свой архетип.</p>
+                    <p>Покажите результат в комментариях и присмотритесь к другим - вы можете отлично друг друга дополнить!</p>
+                    <div class="btn-center-wrapper" style="margin-top: 40px; margin-bottom: 40px;"><a href="https://annavburian-del.github.io/index.html/" target="_blank" class="btn btn-gradient btn-large">Пройти тест на архетип</a></div>
+                    <div class="controls"><button class="btn" onclick="nextSlide(1)">Назад</button><button class="btn btn-gradient" onclick="triggerSystem('С.И.С.Т.Е.М.А: РЕКОМЕНДАЦИЯ', 'Уважаемые коллеги! На будущее: участие в мероприятиях не является обязательным. Зачем вам идти, если можно закрыть ещё несколько задач? Дедлайны - нет.', 3)">Далее</button></div>
+                </div>
+                <div class="quest-slide" id="slide-3">
+                    <h2>[НАЙДИ СВОЮ КОМАНДУ]</h2>
+                    <p>Окей, я немного недооценил С.И.С.Т.Е.М.У. Оказывается, она умеет не только отправлять уведомления, но и изолировать людей.</p>
+                    <p>Но решение есть! Собирайте команду, пишите название и состав в комменты. Я проверю, не взломала ли нас Система. Если чисто - получите часть кода!</p>
+                    <div class="controls"><button class="btn" onclick="nextSlide(2)">Назад</button><button class="btn btn-gradient" onclick="nextSlide(4)">Далее</button></div>
+                </div>
+                <div class="quest-slide" id="slide-4">
+                    <h2>Срочное сообщение от Лаки!</h2>
+                    <p>Я нашёл способ окончательно нарушить сценарий! Нам нужно встретиться, перезагрузиться и восстановить связь с собой.</p>
+                    <p><strong>ВЕДУЩИЙ будет повторять одну фразу. Считайте, сколько раз он её скажет!</strong></p>
+                    <p>Что за фраза? Узнать поможет пароль <strong style="color: var(--accent-magenta);">#@$%&!?</strong>. Отправьте его в сообщения канала и получите следующую букву!</p>
+                    <div class="img-wrapper"><img src="lakipra.png" alt="Встреча" class="quest-img"></div>
+                    <div class="controls"><button class="btn" onclick="nextSlide(3)">Назад</button><button class="btn btn-gradient" onclick="triggerSystem('ВНИМАНИЕ: СБОЙ ПРОТОКОЛА', 'Попытка несанкционированной встречи пресечена. Система не одобряет оффлайн-активность. Оставайтесь на рабочих местах.', 5)">Далее</button></div>
+                </div>
+                <div class="quest-slide" id="slide-5">
+                    <h2>Финал: TO BE CONTINUED</h2>
+                    <div id="final-text-block"><p>Вы вышли из режима NPC. Вы - Главные герои. Но Злодей не побежден окончательно. Будут ли новые квесты? Будут ли ещё загадки? Будут ли награды? Ответ – оставшиеся две буквы.</p></div>
+                    <div class="btn-center-wrapper" style="flex-direction: column; align-items: center; margin-top: 30px;" id="final-input-container">
+                        <input type="text" id="final-code-input" class="final-input" placeholder="Введите разгадку...">
+                        <button class="btn btn-gradient" onclick="checkFinalCode()">Проверить</button>
+                    </div>
+                    <div class="img-wrapper" style="margin-top: 30px;"><img src="throne.jpg" alt="Трон" class="quest-img"></div>
+                    <div class="controls"><button class="btn" onclick="nextSlide(4)">Назад</button><button class="btn" disabled>Конец</button></div>
+                </div>
+            </div>
+
+            <!-- ЗАДАЧИ -->
+            <div id="tasks" class="tab-content">
+                <h2 style="color: #fff; margin-bottom: 30px; font-size: 32px;">Мои задачи</h2>
+                <div class="tasks-grid" id="tasks-grid">
+                    <!-- Заполняется через JS -->
+                </div>
+            </div>
+
+            <!-- СЕЗОН 0: ПРОТОКОЛ СТАЖЁРА (КВИЗ) -->
+            <div id="intern-protocol" class="tab-content">
+                <h2 style="color: #fff; margin-bottom: 30px; font-size: 32px; text-align: center;">Сезон 0: Протокол Стажёра</h2>
+                
+                <div class="quiz-container" id="quiz-container">
+                    <div class="progress-container">
+                        <div class="progress-text">
+                            <span>Уровень доступа к ФСК</span>
+                            <span id="quiz-progress-text">0%</span>
+                        </div>
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar-fill" id="quiz-progress-fill"></div>
+                        </div>
+                    </div>
+
+                    <img src="happylaki.png" alt="Лаки" class="quiz-image" id="quiz-img">
+                    <div class="quiz-question" id="quiz-question">Текст вопроса</div>
+                    
+                    <div class="quiz-options" id="quiz-options">
+                        <!-- Кнопки вариантов -->
+                    </div>
+
+                    <div class="quiz-explanation" id="quiz-explanation">Пояснение</div>
+                    <button class="btn btn-gradient quiz-next-btn" id="quiz-next-btn" onclick="nextQuizQuestion()">Далее</button>
+                </div>
+            </div>
+
+            <!-- АРХИВ -->
+            <div id="archive" class="tab-content">
+                <h2 style="color: #fff; margin-bottom: 30px; font-size: 32px;">Архив квестов</h2>
+                <div class="archive-grid" id="archive-grid"></div>
+            </div>
+
+            <!-- ФОРУМ -->
+            <div id="forum" class="tab-content">
+                <h2 style="color: #fff; margin-bottom: 30px; font-size: 32px;">Форум искателей приключений</h2>
+                <div class="forum-container" id="forum-container"></div>
+            </div>
+
+            <!-- ПРОФИЛЬ -->
+            <div id="profile" class="tab-content">
+                <div class="profile-header">
+                    <div class="profile-avatar" id="profile-avatar-icon">🧙‍♂️</div>
+                    <div class="profile-info">
+                        <h2>
+                            <span id="profile-name">@main_character</span> 
+                            <span class="badge badge-base" id="profile-badge">Бард</span>
+                        </h2>
+                        <p style="color: var(--text-muted); margin: 0; font-size: 16px; font-weight: 300;" id="profile-status">Участник квеста с Сезона 1. Спас офис от NPC.</p>
+                        <div class="profile-stats">
+                            <div class="profile-stat"><span>Ачивки</span><strong id="profile-ach-count">4</strong></div>
+                            <div class="profile-stat"><span>Команда</span><strong>Альфа</strong></div>
+                        </div>
+                    </div>
+                </div>
+                <h3 style="color: #fff; margin-bottom: 25px; font-size: 24px;">Мои достижения</h3>
+                <div class="achievements" id="achievements-grid">
+                    <!-- Сюда добавляются ачивки -->
+                </div>
+            </div>
+
+            <!-- МАГАЗИН -->
+            <div id="shop" class="tab-content">
+                <h2 style="color: #fff; margin-bottom: 30px; font-size: 32px;">Магазин мерча</h2>
+                <div class="balance-bar">
+                    <span style="font-size: 18px; font-weight: 600; color: #fff;">Твой баланс:</span>
+                    <span id="xp-balance" class="price" style="font-size: 32px; margin: 0;">0 XP</span>
+                </div>
+                <div class="shop-grid" id="shop-grid"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- МОДАЛКИ -->
 <div id="system-modal">
     <div class="system-window">
         <h3 id="modal-title">[СИСТЕМА: ОШИБКА]</h3>
@@ -431,6 +501,17 @@
     </div>
 </div>
 
+<div id="quiz-success-modal">
+    <div class="quiz-success-window">
+        <div class="check-circle">✓</div>
+        <h2>Доступ подтверждён!</h2>
+        <p>Ты не NPC. Твой пропуск активирован.</p>
+        <p style="font-size: 16px; color: #aaa;">Ты знаешь, где взять пропуск, как настроить доступы, к кому идти с вопросом и где пообедать. Это не тест на память — это база, с которой первый день перестаёт быть страшным. Добро пожаловать в ФСК.</p>
+        <p style="color: var(--accent-green); font-weight: bold; font-size: 24px;">+500 XP</p>
+        <button class="btn btn-gradient" onclick="finishInternProtocol()">Забрать награду</button>
+    </div>
+</div>
+
 <div id="sad-laki-screen">
     <img src="sadlaki.png" alt="Sad Laki">
     <h1>Вы подчинились СИСТЕМЕ...</h1>
@@ -438,7 +519,6 @@
     <button class="btn btn-gradient" onclick="location.reload()" style="margin-top: 30px;">Попробовать снова</button>
 </div>
 
-<!-- Новые модалки для магазина -->
 <div id="laki-shop-modal">
     <div class="laki-shop-window">
         <h2>Ой, не хватает XP!</h2>
@@ -455,180 +535,44 @@
     </div>
 </div>
 
-<div class="container">
-    <div id="quest" class="tab-content active">
-        <div class="quest-slide active" id="slide-0">
-            <h2>Привет! Я Лаки.</h2>
-            <p>И я в беде. В нашем мире завёлся Злодей, который превращает людей в <strong>NPC</strong>. Тех, кто живёт по расписанию, закрывает задачи и не замечает, что рядом есть жизнь.</p>
-            <p>Я нашёл способ дать отпор, но в одиночку не справлюсь. Мне нужна команда.</p>
-            <p style="color: var(--accent-cyan); font-weight: 600;">Что нужно от вас? Только любопытство! И да, в конце все получат памятные призы.</p>
-            <div class="img-wrapper">
-                <img src="coffee.png" alt="Лаки" class="quest-img">
-            </div>
-            <div class="controls" style="justify-content: center;">
-                <button class="btn btn-gradient btn-large" onclick="nextSlide(1)">Начать</button>
-            </div>
-        </div>
-
-        <div class="quest-slide" id="slide-1">
-            <h2>Экспозиция: [СИГНАЛ ПЕРЕХВАЧЕН]</h2>
-            <p>Обнаружено 87% NPC-активности. Защита пробита, в офисе завёлся Злодей. Мне нужны союзники!</p>
-            <p>Для этого пройдите проверку - решите загадку и заберите букву.</p>
-            <p style="font-size: 28px; color: var(--accent-cyan); letter-spacing: 3px; font-family: monospace;"><strong>Плу#е#стгфрсфхл#Тспсжлх<u>и</u></strong></p>
-            <div class="img-wrapper">
-                <img src="ceasar.jpg" alt="Римляне" class="quest-img">
-            </div>
-            <div class="controls">
-                <button class="btn" onclick="nextSlide(0)">Назад</button>
-                <button class="btn btn-gradient" onclick="triggerSystem('ОБНАРУЖЕНА НЕСАНКЦИОНИРОВАННАЯ АКТИВНОСТЬ', 'С.И.С.Т.Е.М.А считает подобную вариативность нецелесообразной. Выполнена корректировка данных. Все сотрудники будут направлены по единому сценарию.', 2)">Далее</button>
-            </div>
-        </div>
-
-        <div class="quest-slide" id="slide-2">
-            <h2>[UNLOCK YOUR POTENTIAL]</h2>
-            <p>Враг становится сильнее! Чтобы понять, как точно победить, выберите свой архетип.</p>
-            <p>Покажите результат в комментариях и присмотритесь к другим - вы можете отлично друг друга дополнить!</p>
-            <div class="btn-center-wrapper" style="margin-top: 40px; margin-bottom: 40px;">
-                <a href="https://annavburian-del.github.io/index.html/" target="_blank" class="btn btn-gradient btn-large">Пройти тест на архетип</a>
-            </div>
-            <div class="controls">
-                <button class="btn" onclick="nextSlide(1)">Назад</button>
-                <button class="btn btn-gradient" onclick="triggerSystem('С.И.С.Т.Е.М.А: РЕКОМЕНДАЦИЯ', 'Уважаемые коллеги! На будущее: участие в мероприятиях не является обязательным. Зачем вам идти, если можно закрыть ещё несколько задач? Дедлайны - нет.', 3)">Далее</button>
-            </div>
-        </div>
-
-        <div class="quest-slide" id="slide-3">
-            <h2>[НАЙДИ СВОЮ КОМАНДУ]</h2>
-            <p>Окей, я немного недооценил С.И.С.Т.Е.М.У. Оказывается, она умеет не только отправлять уведомления, но и изолировать людей.</p>
-            <p>Но решение есть! Собирайте команду, пишите название и состав в комменты. Я проверю, не взломала ли нас Система. Если чисто - получите часть кода!</p>
-            <div class="controls">
-                <button class="btn" onclick="nextSlide(2)">Назад</button>
-                <button class="btn btn-gradient" onclick="nextSlide(4)">Далее</button>
-            </div>
-        </div>
-
-        <div class="quest-slide" id="slide-4">
-            <h2>Срочное сообщение от Лаки!</h2>
-            <p>Я нашёл способ окончательно нарушить сценарий! Нам нужно встретиться, перезагрузиться и восстановить связь с собой.</p>
-            <p><strong>ВЕДУЩИЙ будет повторять одну фразу. Считайте, сколько раз он её скажет!</strong></p>
-            <p>Что за фраза? Узнать поможет пароль <strong style="color: var(--accent-magenta);">#@$%&!?</strong>. Отправьте его в сообщения канала и получите следующую букву!</p>
-            <div class="img-wrapper">
-                <img src="lakipra.png" alt="Встреча" class="quest-img">
-            </div>
-            <div class="controls">
-                <button class="btn" onclick="nextSlide(3)">Назад</button>
-                <button class="btn btn-gradient" onclick="triggerSystem('ВНИМАНИЕ: СБОЙ ПРОТОКОЛА', 'Попытка несанкционированной встречи пресечена. Система не одобряет оффлайн-активность. Оставайтесь на рабочих местах.', 5)">Далее</button>
-            </div>
-        </div>
-
-        <div class="quest-slide" id="slide-5">
-            <h2>Финал: TO BE CONTINUED</h2>
-            <div id="final-text-block">
-                <p>Вы вышли из режима NPC. Вы - Главные герои. Но Злодей не побежден окончательно. Будут ли новые квесты? Будут ли ещё загадки? Будут ли награды? Ответ – оставшиеся две буквы.</p>
-            </div>
-            <div class="btn-center-wrapper" style="flex-direction: column; align-items: center; margin-top: 30px;" id="final-input-container">
-                <input type="text" id="final-code-input" class="final-input" placeholder="Введите разгадку...">
-                <button class="btn btn-gradient" onclick="checkFinalCode()">Проверить</button>
-            </div>
-            <div class="img-wrapper" style="margin-top: 30px;">
-                <img src="throne.jpg" alt="Трон" class="quest-img">
-            </div>
-            <div class="controls">
-                <button class="btn" onclick="nextSlide(4)">Назад</button>
-                <button class="btn" disabled>Конец</button>
-            </div>
-        </div>
-    </div>
-
-    <div id="forum" class="tab-content">
-        <h2 style="color: #fff; margin-bottom: 30px; font-size: 32px;">Форум искателей приключений</h2>
-        <div class="forum-container" id="forum-container"></div>
-    </div>
-
-    <div id="archive" class="tab-content">
-        <h2 style="color: #fff; margin-bottom: 30px; font-size: 32px;">Архив квестов</h2>
-        <div class="archive-grid" id="archive-grid"></div>
-    </div>
-
-    <div id="profile" class="tab-content">
-        <div class="profile-header">
-            <div class="profile-avatar">🧙‍♂️</div>
-            <div class="profile-info">
-                <h2>
-                    @main_character 
-                    <span class="badge badge-base">Бард</span>
-                </h2>
-                <p style="color: var(--text-muted); margin: 0; font-size: 16px; font-weight: 300;">Участник квеста с Сезона 1. Спас офис от NPC.</p>
-                <div class="profile-stats">
-                    <div class="profile-stat">
-                        <span>Ачивки</span>
-                        <strong>4</strong>
-                    </div>
-                    <div class="profile-stat">
-                        <span>Команда</span>
-                        <strong>Альфа</strong>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <h3 style="color: #fff; margin-bottom: 25px; font-size: 24px;">Мои достижения</h3>
-        <div class="achievements">
-            <div class="achievement">
-                <div class="achievement-icon">🌟</div>
-                <div class="achievement-text">
-                    <h4>Сезон 1: Первый шаг</h4>
-                    <p>Успешно решил шифр Цезаря</p>
-                </div>
-            </div>
-            <div class="achievement">
-                <div class="achievement-icon">🛡️</div>
-                <div class="achievement-text">
-                    <h4>Сезон 1: Не NPC</h4>
-                    <p>Прошел тест на архетип</p>
-                </div>
-            </div>
-            <div class="achievement">
-                <div class="achievement-icon">🧩</div>
-                <div class="achievement-text">
-                    <h4>Сезон 1: Взлом системы</h4>
-                    <p>Нажал "Игнорировать" 3 раза</p>
-                </div>
-            </div>
-            <div class="achievement">
-                <div class="achievement-icon">🤝</div>
-                <div class="achievement-text">
-                    <h4>Сезон 1: Нашел своих</h4>
-                    <p>Собрал команду из 5 человек</p>
-                </div>
-            </div>
-            <div class="achievement" style="opacity: 0.5; filter: grayscale(100%);">
-                <div class="achievement-icon">🎭</div>
-                <div class="achievement-text">
-                    <h4>Сезон 2: Детектор лжи</h4>
-                    <p>Недоступно (Сезон в разработке)</p>
-                </div>
-            </div>
-            <div class="achievement" style="opacity: 0.5; filter: grayscale(100%);">
-                <div class="achievement-icon">🎄</div>
-                <div class="achievement-text">
-                    <h4>Сезон 3: Убийца Гринча</h4>
-                    <p>Недоступно (Сезон в разработке)</p>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div id="shop" class="tab-content">
-        <h2 style="color: #fff; margin-bottom: 30px; font-size: 32px;">Магазин мерча</h2>
-        <div class="balance-bar">
-            <span style="font-size: 18px; font-weight: 600; color: #fff;">Твой баланс:</span>
-            <span id="xp-balance" class="price" style="font-size: 32px; margin: 0;">5000 XP</span>
-        </div>
-        <div class="shop-grid" id="shop-grid"></div>
-    </div>
-</div>
-
 <script>
+    // --- ГЛОБАЛЬНЫЕ ПЕРЕМЕННЫЕ ---
+    let currentXP = 0;
+    let isIntern = false;
+    let shopFailCount = 0;
+    
+    // --- СТАРТ ПРИЛОЖЕНИЯ ---
+    function startAsIntern() {
+        isIntern = true;
+        currentXP = 0;
+        document.getElementById('role-selection').style.display = 'none';
+        document.getElementById('app-container').style.display = 'flex';
+        document.getElementById('xp-balance').innerText = currentXP + " XP";
+        
+        // Открываем протокол стажёра и блокируем остальное
+        openTab(null, 'intern-protocol');
+        
+        // Делаем активной кнопку в меню, если она есть
+        let sidebarBtns = document.querySelectorAll('.sidebar .nav-btn');
+        sidebarBtns.forEach(btn => btn.classList.remove('active'));
+        // В сайдбаре нет кнопки для стажёра, добавим её динамически или просто оставим квест активным по умолчанию.
+    }
+
+    function startAsEmployee() {
+        isIntern = false;
+        currentXP = 5000;
+        document.getElementById('role-selection').style.display = 'none';
+        document.getElementById('app-container').style.display = 'flex';
+        document.getElementById('xp-balance').innerText = currentXP + " XP";
+        
+        // Разблокируем всё
+        document.querySelectorAll('.nav-btn.locked').forEach(btn => btn.classList.remove('locked'));
+        
+        // Открываем стандартный квест
+        openTab(null, 'quest');
+    }
+
+    // --- НАВИГАЦИЯ ---
     function openTab(evt, tabName) {
         let i, tabcontent, tablinks;
         tabcontent = document.getElementsByClassName("tab-content");
@@ -636,15 +580,28 @@
             tabcontent[i].style.display = "none";
             tabcontent[i].classList.remove("active");
         }
-        tablinks = document.getElementsByTagName("nav")[0].getElementsByTagName("button");
-        for (i = 0; i < tablinks.length; i++) {
-            tablinks[i].className = tablinks[i].className.replace(" active", "");
-        }
+        
+        // Убираем активный класс со всех кнопок в сайдбаре и хедере
+        document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+        
         document.getElementById(tabName).style.display = "block";
         document.getElementById(tabName).classList.add("active");
-        if(evt) evt.currentTarget.className += " active";
+        
+        if(evt && evt.currentTarget) {
+            evt.currentTarget.classList.add("active");
+        }
+        
+        // Синхронизация активной кнопки между хедером и сайдбаром
+        if (tabName === 'quest' || tabName === 'tasks' || tabName === 'profile') {
+            document.querySelectorAll('header .nav-btn').forEach(btn => {
+                if(btn.innerText.toLowerCase().includes(tabName === 'quest' ? 'квест' : tabName === 'tasks' ? 'задачи' : 'профиль')) {
+                    btn.classList.add('active');
+                }
+            });
+        }
     }
 
+    // --- КВЕСТ (СТАРЫЙ) ---
     function nextSlide(slideNumber) {
         let slides = document.getElementsByClassName("quest-slide");
         for (let i = 0; i < slides.length; i++) {
@@ -675,7 +632,6 @@
     }
 
     let targetNextSlide = 0;
-
     function triggerSystem(title, text, nextSlideNum) {
         document.getElementById('modal-title').innerText = `[${title}]`;
         document.getElementById('modal-text').innerText = text;
@@ -700,7 +656,229 @@
         document.getElementById('sad-laki-screen').style.display = 'flex';
     }
 
-    // Обновленный форум
+    // --- СЕЗОН 0: ПРОТОКОЛ СТАЖЁРА ---
+    const internQuestions = [
+        {
+            text: "Ты на пороге бизнес-центра Midland Plaza на Арбате, 10. Турникеты, охрана. У тебя пока нет пропуска. Что делаешь?",
+            options: [
+                "Стоишь и ждёшь, пока кто-нибудь заметит и проведёт.",
+                "Пишешь в общий чат: «Я внизу, как пройти?».",
+                "Идёшь на ресепшн, называешь имя и отдел, говоришь: «Я стажёр, первый день, мне нужен пропуск»."
+            ],
+            correct: 2,
+            explanation: "Пропуск делают на ресепшене. Скажи, что ты стажёр ФСК, и тебе выпишут временный бейдж. Не стесняйся — тут так начинают все.",
+            img: "happylaki.png"
+        },
+        {
+            text: "Ты на месте, но ноутбук без интернета, корпоративная почта не открывается. Что делаешь в первую очередь?",
+            options: [
+                "Сидишь и ждёшь, пока IT-отдел сам заметит и напишет.",
+                "Пытаешься подключиться к открытому Wi-Fi «FREE_MIDLAND».",
+                "Пишешь своему наставнику: «Привет! Я на месте, но не могу подключиться к Wi-Fi и почте. Подскажи, к кому обратиться за доступами?»."
+            ],
+            correct: 2,
+            explanation: "Наставник — твой проводник. Он даст контакт IT или сам создаст заявку. В ФСК не нужно взламывать Систему — достаточно попросить.",
+            img: "happylaki.png"
+        },
+        {
+            text: "Тебе нужна ручка, блокнот и, возможно, второй монитор. Ты не знаешь, где это взять. Твои действия?",
+            options: [
+                "Заказываешь всё на Ozon за свои деньги, потому что «в компаниях не выдают».",
+                "Спрашиваешь у соседа по столу, где лежит «заветный шкаф».",
+                "Уточняешь у наставника, есть ли склад или человек, отвечающий за расходники."
+            ],
+            correct: 2,
+            explanation: "В офисе есть зона с расходниками (обычно на 3-м этаже, рядом с кухней). Если нужен монитор — это к администратору или в IT. Главное — спросить, а не покупать самому.",
+            img: "happylaki.png"
+        },
+        {
+            text: "12:30. Все встают и куда-то идут. Ты не знаешь, есть ли здесь столовая или кухня. Что делаешь?",
+            options: [
+                "Остаёшься за компьютером, потому что «надо работать».",
+                "Идёшь искать ближайшую шаурму на Арбате.",
+                "Спрашиваешь коллег: «Ребят, а вы куда обедать? Можно с вами?»."
+            ],
+            correct: 2,
+            explanation: "На 3-м этаже есть кухня с микроволновкой и кофемашиной. Если хочешь нормально поесть — в здании есть столовая. Но главное — обед с коллегами помогает влиться быстрее, чем любой регламент.",
+            img: "happylaki.png"
+        },
+        {
+            text: "Тебе дали задачу, но ты не понимаешь, с чего начать. Наставник в созвоне, а ты не хочешь его дёргать. Что делаешь?",
+            options: [
+                "Сидишь и «изучаешь» задачу 3 часа, чтобы не выглядеть глупо.",
+                "Пишешь в общий чат команды: «Ребят, кто-нибудь может подсказать по задаче?».",
+                "Пишешь наставнику: «Я посмотрел документацию по X, но застрял на шаге Y. Можешь подсказать, в какую сторону копать?»."
+            ],
+            correct: 2,
+            explanation: "Наставник ожидает вопросов — это его работа. Главное правило: перед вопросом покажи, что ты уже попробовал. Тогда это не «глупый вопрос», а «нормальный рабочий диалог».",
+            img: "happylaki.png"
+        },
+        {
+            text: "Ты хочешь написать коллеге из другого отдела. Не знаешь, писать в личку, в общий чат или идти ногами. Как поступить?",
+            options: [
+                "Тегаешь @all в общем чате на 50 человек.",
+                "Идёшь ногами, но не знаешь, где сидит этот отдел.",
+                "Пишешь в личку: «Привет! Я стажёр, подскажи, пожалуйста, по задаче...»."
+            ],
+            correct: 2,
+            explanation: "В ФСК нет жёсткого дресс-кода общения, но личка — это уважение к чужому времени. Если вопрос срочный и важный — можно и в общий чат, но лучше начать с лички.",
+            img: "happylaki.png"
+        },
+        {
+            text: "Ты случайно удалил тестовую ветку или залил что-то не туда. Паника. Твои действия?",
+            options: [
+                "Молчишь и надеешься, что никто не заметит.",
+                "Пытаешься починить сам втихую, пока не сломается ещё сильнее.",
+                "Сразу пишешь наставнику: «Я случайно сделал X, вот что я пробовал. Как лучше починить?»."
+            ],
+            correct: 2,
+            explanation: "Ошибки в тестовой среде — это нормально. В ФСК ценят тех, кто признаёт и чинит, а не тех, кто прячет. Наставник поможет, а не отругает.",
+            img: "happylaki.png"
+        },
+        {
+            text: "Прошла неделя. Ты сделал задачу, но не уверен, что она идеальна. Что делать?",
+            options: [
+                "Ждёшь, пока наставник сам заметит и похвалит.",
+                "Ничего не делаешь, потому что «и так сойдёт».",
+                "Просишь фидбек: «Я доделал задачу. Посмотри, пожалуйста, всё ли ок? Хочу убедиться, что двигаюсь в верном направлении»."
+            ],
+            correct: 2,
+            explanation: "В ФСК нет «тайных оценок». Если ты просишь фидбек — это не слабость, а зрелость. Наставник скажет, что хорошо, а что можно улучшить. Так ты растёшь быстрее.",
+            img: "happylaki.png"
+        }
+    ];
+
+    let currentQuestionIndex = 0;
+    let quizProgress = 0;
+    let correctAnswers = 0;
+
+    function renderQuiz() {
+        if (currentQuestionIndex >= internQuestions.length) {
+            // Квиз завершен
+            document.getElementById('quiz-container').style.display = 'none';
+            document.getElementById('quiz-success-modal').style.display = 'flex';
+            return;
+        }
+
+        const q = internQuestions[currentQuestionIndex];
+        
+        document.getElementById('quiz-img').src = q.img;
+        document.getElementById('quiz-question').innerText = q.text;
+        
+        const optionsContainer = document.getElementById('quiz-options');
+        optionsContainer.innerHTML = '';
+        
+        q.options.forEach((opt, index) => {
+            const btn = document.createElement('div');
+            btn.className = 'quiz-option';
+            btn.innerText = opt;
+            btn.onclick = () => checkAnswer(index, btn);
+            optionsContainer.appendChild(btn);
+        });
+
+        document.getElementById('quiz-explanation').style.display = 'none';
+        document.getElementById('quiz-next-btn').style.display = 'none';
+        
+        // Обновление прогресс-бара (0 в начале, 100 в конце)
+        document.getElementById('quiz-progress-fill').style.width = quizProgress + '%';
+        document.getElementById('quiz-progress-text').innerText = quizProgress + '%';
+    }
+
+    function checkAnswer(selectedIndex, btn) {
+        const q = internQuestions[currentQuestionIndex];
+        const options = document.querySelectorAll('.quiz-option');
+        
+        // Блокируем все кнопки
+        options.forEach(opt => opt.style.pointerEvents = 'none');
+
+        if (selectedIndex === q.correct) {
+            btn.classList.add('correct');
+            quizProgress += Math.ceil(100 / internQuestions.length);
+            if (quizProgress > 100) quizProgress = 100;
+            correctAnswers++;
+        } else {
+            btn.classList.add('incorrect');
+            // Подсвечиваем правильный
+            options[q.correct].classList.add('correct');
+        }
+
+        // Показываем пояснение
+        const expl = document.getElementById('quiz-explanation');
+        expl.innerText = q.explanation;
+        expl.style.display = 'block';
+        
+        // Обновляем прогресс
+        document.getElementById('quiz-progress-fill').style.width = quizProgress + '%';
+        document.getElementById('quiz-progress-text').innerText = quizProgress + '%';
+
+        // Показываем кнопку "Далее"
+        document.getElementById('quiz-next-btn').style.display = 'block';
+    }
+
+    function nextQuizQuestion() {
+        currentQuestionIndex++;
+        renderQuiz();
+    }
+
+    function finishInternProtocol() {
+        document.getElementById('quiz-success-modal').style.display = 'none';
+        
+        // Начисляем награду
+        currentXP += 500;
+        document.getElementById('xp-balance').innerText = currentXP + " XP";
+        
+        // Разблокируем остальные вкладки
+        document.querySelectorAll('.nav-btn.locked').forEach(btn => btn.classList.remove('locked'));
+        
+        // Добавляем ачивку
+        addAchievement("Сезон 0: Прошёл проверку", "Доказал, что не NPC", "🎓");
+        
+        // Перекидываем на профиль или квест
+        openTab(null, 'quest');
+    }
+
+    // --- ЗАДАЧИ ---
+    const tasksData = [
+        { id: 1, title: "Написать отчёт за неделю", desc: "Составь краткий список того, что ты сделал за первые дни. Это поможет наставнику оценить твой прогресс.", reward: 5 },
+        { id: 2, title: "Подготовить презентацию", desc: "Сделай 3 слайда о себе для знакомства с командой.", reward: 5 },
+        { id: 3, title: "Заполнить профиль в корп. сети", desc: "Добавь фото и пару слов о своих интересах.", reward: 5 },
+        { id: 4, title: "Познакомиться с коллегой из другого отдела", desc: "Напиши кому-нибудь из смежной команды и спроси, чем они занимаются.", reward: 5 },
+        { id: 5, title: "Настроить рабочее место", desc: "Обустрой стол так, чтобы было комфортно работать.", reward: 5 }
+    ];
+
+    function renderTasks() {
+        const grid = document.getElementById('tasks-grid');
+        grid.innerHTML = '';
+        tasksData.forEach(task => {
+            const card = document.createElement('div');
+            card.className = 'task-card';
+            card.innerHTML = `
+                <div>
+                    <h3>${task.title}</h3>
+                    <p>${task.desc}</p>
+                </div>
+                <div>
+                    <span class="task-reward">+${task.reward} XP</span>
+                    <button class="btn btn-gradient" id="task-btn-${task.id}" onclick="completeTask(${task.id}, ${task.reward})" style="width: 100%; padding: 10px; border-radius: 10px; font-size: 13px;">Выполнить</button>
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+    }
+
+    function completeTask(id, reward) {
+        currentXP += reward;
+        document.getElementById('xp-balance').innerText = currentXP + " XP";
+        
+        const btn = document.getElementById('task-btn-' + id);
+        btn.innerText = 'Выполнено';
+        btn.style.background = '#333';
+        btn.style.color = '#888';
+        btn.style.boxShadow = 'none';
+        btn.disabled = true;
+    }
+
+    // --- ФОРУМ ---
     const forumData = [
         { author: "@mikhail_pm", badge: "Плут", type: "base", time: "Сегодня, 10:02", avatar: "34535.jpg", text: "Кто-нибудь разгадал шифр из первого сезона? <code>Плу#е#стгфрсфхл#Тспсжлхи</code>. Я уже всю голову сломал.", replies: [
             { author: "@mari_dev", badge: "Бард", type: "base", time: "10:05", avatar: "rose.jpg", text: "Миша, там же картинка с римлянами. Это Цезарь, значит сдвиг букв! Попробуй вручную или в онлайн-дешифровщике." },
@@ -718,12 +896,10 @@
         { author: "@artem_rpg", badge: "Бард-Воин", type: "hybrid", time: "Вчера, 20:10", avatar: "gate.png", text: "Гибриды, объединяемся! Нас мало, но мы в тельняшках. Кто хочет собрать супер-команду из двух классов?", replies: [
             { author: "@sasha_mage", badge: "Провидец-Дипломат", type: "hybrid", time: "20:15", avatar: "ava1.jpeg", text: "Я с тобой! У меня как раз есть пассивка на убеждение боссов." }
         ]},
-        // Новые сообщения
         { author: "@space_ranger", badge: "Воин", type: "base", time: "Вчера, 15:40", avatar: "🚀", text: "ААааа, в параллельных мирах офис на Арбате выглядит как космический корабль. Мы с командой нашли секретный проход в кабинет 007. Там реально лежат награды! Забрали постер и вязаного корги." },
         { author: "@shopaholic", badge: "Бард", type: "base", time: "Вчера, 16:10", avatar: "🛍️", text: "Кстати, в магазине появились новые футболки! Кто-нибудь уже купил?" }
     ];
 
-    // Генерация 20 случайных сообщений
     const extraComments = [
         "Кто-нибудь нашел пасхалку в 3 сезоне?", "СИСТЕМА опять заблокировала мой доступ", "Лаки лучший!", 
         "А когда мерч придет?", "Я собрал все 5 букв!", "Мой тиммейт предатель...", 
@@ -759,27 +935,13 @@
             if (thread.author.includes('@admin_laki')) authorClass = 'admin-laki';
             if (thread.author === '@system_admin') authorClass = 'system-admin';
 
-            // Проверяем, является ли аватарка картинкой или эмодзи
             const isImg = thread.avatar.includes('.') && !thread.avatar.includes('🚀') && !thread.avatar.includes('🛍️');
             const avatarHtml = isImg ? `<img src="${thread.avatar}" alt="ava">` : thread.avatar;
 
             let badgeHtml = `<span class="badge badge-${thread.type}">${thread.badge}</span>`;
-            if (thread.type === 'creator') {
-                badgeHtml = `<span class="badge badge-creator">Создатель</span>`;
-            }
+            if (thread.type === 'creator') badgeHtml = `<span class="badge badge-creator">Создатель</span>`;
 
-            html += `<div class="forum-thread">
-                <div class="post">
-                    <div class="post-avatar">${avatarHtml}</div>
-                    <div class="post-content">
-                        <div class="post-header">
-                            <span class="post-author ${authorClass}">${thread.author}</span>
-                            ${badgeHtml}
-                            <span class="post-time">${thread.time}</span>
-                        </div>
-                        <div class="post-text">${thread.text}</div>
-                    </div>
-                </div>`;
+            html += `<div class="forum-thread"><div class="post"><div class="post-avatar">${avatarHtml}</div><div class="post-content"><div class="post-header"><span class="post-author ${authorClass}">${thread.author}</span>${badgeHtml}<span class="post-time">${thread.time}</span></div><div class="post-text">${thread.text}</div></div></div>`;
             
             if (thread.replies && thread.replies.length > 0) {
                 html += `<div class="replies">`;
@@ -790,62 +952,61 @@
 
                     const replyIsImg = reply.avatar.includes('.') && !reply.avatar.includes('🤖');
                     const replyAvatarHtml = replyIsImg ? `<img src="${reply.avatar}" alt="ava">` : reply.avatar;
-
                     let replyBadgeHtml = `<span class="badge badge-${reply.type}">${reply.badge}</span>`;
-                    if (reply.type === 'creator') {
-                        replyBadgeHtml = `<span class="badge badge-creator">Создатель</span>`;
-                    }
+                    if (reply.type === 'creator') replyBadgeHtml = `<span class="badge badge-creator">Создатель</span>`;
 
-                    html += `<div class="post">
-                        <div class="post-avatar">${replyAvatarHtml}</div>
-                        <div class="post-content">
-                            <div class="post-header">
-                                <span class="post-author ${replyAuthorClass}">${reply.author}</span>
-                                ${replyBadgeHtml}
-                                <span class="post-time">${reply.time}</span>
-                            </div>
-                            <div class="post-text">${reply.text}</div>
-                        </div>
-                    </div>`;
+                    html += `<div class="post"><div class="post-avatar">${replyAvatarHtml}</div><div class="post-content"><div class="post-header"><span class="post-author ${replyAuthorClass}">${reply.author}</span>${replyBadgeHtml}<span class="post-time">${reply.time}</span></div><div class="post-text">${reply.text}</div></div></div>`;
                 });
                 html += `</div>`;
             }
             html += `</div>`;
         });
-        
         container.innerHTML = html;
     }
 
+    // --- АРХИВ ---
     const archiveData = {
+        0: { title: "Сезон 0: Протокол Стажёра", logline: "Первый день. Ты на пороге компании. СИСТЕМА пытается превратить тебя в NPC с первой минуты. Докажи, что ты не винтик, а будущий Главный Герой.", villain: "СИСТЕМА (Бюрократия)", desc: "Вводный квиз-адаптация. Закрывает базовые вопросы новичка (пропуск, доступы, обед, общение) в игровом формате.", link: "intern-protocol" },
         1: { title: "Сезон 1: Перехват", logline: "Вы получили сигнал. Офис захвачен. Злодей превращает коллег в бездумных NPC. Соберите команду и докажите, что вы - Главные Герои.", villain: "СИСТЕМА", desc: "Классический квест на сплочение. Игроки разгадывают шифры (QR-коды и записки), находят союзников и сражаются с рутиной." },
-        2: { title: "Сезон 2: Разделение", logline: "Лаки разделился. Или всегда таким был, но притворялся? Интра пытается вас спасти, а Экстра - сломать. Но кто из них настоящий, а кто просто притворяется вашим другом?", villain: "Экстра-Лаки (Админ системы)", desc: "Детективный квест на доверие. Участники получают сообщения от двух разных Лаки. Один подсказывает верные пути, второй путает следы и дает ложные коды. Игрокам нужно вычислить, где подвох, и обезвредить Злую половину, не дав себя обмануть." },
-        3: { title: "Сезон 3: Гринч. Демонтаж", logline: "Праздник под угрозой! Бюджет украден, а ёлку хотят снести. Верните новогоднее настроение и спасите офисную вечеринку от полного провала.", villain: "Гринч", desc: "Новогодний ивент. Злодей развесил по офису наклейки 'Снос' и спрятал чертежи. Игроки ищут их и обезвреживают, чтобы спасти корпоратив." },
-        4: { title: "Сезон 4: Оптимизация", logline: "Идеальный порядок - отсутствие хаоса. Но что, если СИСТЕМА решит, что вы лишний элемент? Кофеварки отключены, доски объявлений пусты, а на ваших столах появляются графики вашей 'неэффективности'. Докажите, что вы - не просто строчка в отчете.", villain: "Аудитор", desc: "Злодей пытается сократить штат. Игроки находят скрытые уязвимости в системе, нестандартные ходы. Они должны заполнить 'Акт о незаменимости', доказав, что человеческое общение и креативность нельзя оптимизировать." },
-        5: { title: "Сезон 5: Параллельные миры", logline: "Сбой в матрице разорвал офис. В одной реальности тлен и мрак, в другой - вечный праздник. Найдите способ синхронизироваться, чтобы спасти Лаки.", villain: "Глитч", desc: "День Сурка. Одна команда получает вводные за 'утро', другая за 'вечер'. Они должны встретиться в определенное время, чтобы обменяться данными и собрать пазл." },
-        6: { title: "Сезон 6: ???", logline: "Данные засекречены Лаки. Скоро.", villain: "Неизвестно", desc: "Совершенно секретный проект. Подробности появятся позже." }
+        2: { title: "Сезон 2: Разделение", logline: "Лаки разделился. Или всегда таким был, но притворялся? Интра пытается вас спасти, а Экстра - сломать. Но кто из них настоящий?", villain: "Экстра-Лаки (Админ системы)", desc: "Детективный квест на доверие. Участники получают сообщения от двух разных Лаки. Один подсказывает, второй путает следы." },
+        3: { title: "Сезон 3: Гринч. Демонтаж", logline: "Праздник под угрозой! Бюджет украден, а ёлку хотят снести. Верните новогоднее настроение и спасите офисную вечеринку.", villain: "Гринч", desc: "Новогодний ивент. Злодей развесил по офису наклейки 'Снос' и спрятал чертежи." },
+        4: { title: "Сезон 4: Оптимизация", logline: "Идеальный порядок - отсутствие хаоса. Но что, если СИСТЕМА решит, что вы лишний элемент? Докажите, что вы - не просто строчка в отчете.", villain: "Аудитор", desc: "Злодей пытается сократить штат. Игроки находят скрытые уязвимости в системе, нестандартные ходы." },
+        5: { title: "Сезон 5: Параллельные миры", logline: "Сбой в матрице разорвал офис. В одной реальности тлен и мрак, в другой - вечный праздник.", villain: "Глитч", desc: "День Сурка. Одна команда получает вводные за 'утро', другая за 'вечер'." },
+        6: { title: "Сезон 6: ???", logline: "Данные засекречены Лаки. Скоро.", villain: "Неизвестно", desc: "Совершенно секретный проект." }
     };
 
-    const archiveGrid = document.getElementById('archive-grid');
-    
-    for (let i = 1; i <= 6; i++) {
-        let data = archiveData[i];
-        let statusClass = 'locked';
-        let statusText = 'Секретно';
+    function renderArchive() {
+        const grid = document.getElementById('archive-grid');
+        grid.innerHTML = '';
         
-        if (i === 1) { statusClass = 'active'; statusText = 'Доступен сейчас'; }
-        else if (i >= 2 && i <= 4) { statusClass = 'available'; statusText = 'Доступен'; }
-        else if (i === 5) { statusClass = 'active'; statusText = 'В процессе'; }
-        else if (i === 6) { statusClass = 'locked'; statusText = 'Секретно'; }
+        for (let i = 0; i <= 6; i++) {
+            let data = archiveData[i];
+            let statusClass = 'locked';
+            let statusText = 'Секретно';
+            
+            if (i === 0) { statusClass = 'active'; statusText = 'Обязателен'; }
+            else if (i === 1) { statusClass = 'active'; statusText = 'Доступен сейчас'; }
+            else if (i >= 2 && i <= 4) { statusClass = 'available'; statusText = 'Доступен'; }
+            else if (i === 5) { statusClass = 'active'; statusText = 'В процессе'; }
+            else if (i === 6) { statusClass = 'locked'; statusText = 'Секретно'; }
 
-        const card = document.createElement('div');
-        card.className = 'archive-card';
-        card.onclick = () => openArchiveModal(i);
-        card.innerHTML = `
-            <h3>${data.title}</h3>
-            <p>${data.logline}</p>
-            <span class="status ${statusClass}">${statusText}</span>
-        `;
-        archiveGrid.appendChild(card);
+            const card = document.createElement('div');
+            card.className = 'archive-card';
+            card.onclick = () => {
+                if (i === 0) {
+                    openTab(null, 'intern-protocol');
+                } else {
+                    openArchiveModal(i);
+                }
+            };
+            
+            card.innerHTML = `
+                <h3>${data.title}</h3>
+                <p>${data.logline}</p>
+                <span class="status ${statusClass}">${statusText}</span>
+            `;
+            grid.appendChild(card);
+        }
     }
 
     function openArchiveModal(id) {
@@ -860,26 +1021,58 @@
         document.getElementById('archive-modal').style.display = 'flex';
     }
 
-    const shopItems = [
-        { id: 1, name: 'Футболка "Лаки работает"', desc: 'Официальная форма команды. Для тех, кто всегда в деле.', price: 500, img: 'lakiworks.jpg' },
-        { id: 2, name: 'Футболка "Main Character"', desc: 'Статус: главный герой. Никаких сомнений.', price: 500, img: 'mainera.jpg' },
-        { id: 3, name: 'Футболка "Собака мечты"', desc: 'Для тех, кто верит в лучшее и не боится мечтать.', price: 500, img: 'dream.jpg' },
-        { id: 4, name: 'Футболка "Ставим цели"', desc: 'Планируй, действуй, достигай. Или просто носи.', price: 500, img: 'goal.jpg' },
-        { id: 5, name: 'Вязаный Корги-Магнит', desc: 'Два корги примагничиваются! Милота.', price: 300, img: 'together.jpg' },
-        { id: 6, name: 'Стикерпак "Laki"', desc: 'Обклей соседа.', price: 150, img: 'stikers.jpg' },
-        { id: 7, name: 'Постер "Панелька"', desc: 'Мотивация на каждый день.', price: 200, img: 'panel.jpg' },
-        { id: 8, name: 'Шоппер "The main character era"', desc: 'Удобно носить ноутбук и чувствовать себя главным героем.', price: 350, img: 'era.jpg' },
-        { id: 9, name: 'Значок "Базовый минимум"', desc: 'Значок-ачивка. Вы сделали базу.', price: 250, img: 'minimum.jpg' },
-        { id: 10, name: 'Право опоздать на 10 мин', desc: 'Один раз. Официально. Без осуждения.', price: 400, emoji: '⏰' },
-        { id: 11, name: 'Право принести идеи шефу', desc: 'Рассказать начальству ВСЕ идеи по улучшению. Босс обязан внимательно слушать и кивать.', price: 600, emoji: '💡' },
-        { id: 12, name: 'VIP-кофе с Лаки', desc: '15 минут болтовни ни о чем, но с классным кофе.', price: 300, emoji: '☕' },
-        { id: 13, name: 'Право уйти пораньше', desc: 'На 30 минут. Без вопросов.', price: 500, emoji: '🚪' },
-        { id: 14, name: 'Право выбрать музыку', desc: 'В офисе на весь день.', price: 450, emoji: '🎵' },
-        { id: 15, name: 'День без созвонов', desc: 'Полный цифровой детокс.', price: 700, emoji: '📵' }
+    // --- ПРОФИЛЬ ---
+    let userAchievements = [
+        { title: "Сезон 1: Первый шаг", desc: "Успешно решил шифр Цезаря", icon: "🌟" },
+        { title: "Сезон 1: Не NPC", desc: "Прошел тест на архетип", icon: "🛡️" },
+        { title: "Сезон 1: Взлом системы", desc: "Нажал 'Игнорировать' 3 раза", icon: "🧩" },
+        { title: "Сезон 1: Нашел своих", desc: "Собрал команду из 5 человек", icon: "🤝" }
     ];
 
-    let currentXP = 5000; 
-    let shopFailCount = 0; // Счетчик неудачных покупок
+    function renderAchievements() {
+        const grid = document.getElementById('achievements-grid');
+        grid.innerHTML = '';
+        userAchievements.forEach(ach => {
+            const div = document.createElement('div');
+            div.className = 'achievement';
+            div.innerHTML = `
+                <div class="achievement-icon">${ach.icon}</div>
+                <div class="achievement-text">
+                    <h4>${ach.title}</h4>
+                    <p>${ach.desc}</p>
+                </div>
+            `;
+            grid.appendChild(div);
+        });
+        document.getElementById('profile-ach-count').innerText = userAchievements.length;
+    }
+
+    function addAchievement(title, desc, icon) {
+        // Проверка, есть ли уже такая
+        if (!userAchievements.some(a => a.title === title)) {
+            userAchievements.push({ title, desc, icon });
+            renderAchievements();
+        }
+    }
+
+    // --- МАГАЗИН ---
+    const shopItems = [
+        { id: 1, name: 'Футболка "Лаки работает"', desc: 'Официальная форма команды.', price: 500, img: 'lakiworks.jpg' },
+        { id: 2, name: 'Футболка "Main Character"', desc: 'Статус: главный герой.', price: 500, img: 'mainera.jpg' },
+        { id: 3, name: 'Футболка "Собака мечты"', desc: 'Для тех, кто верит в лучшее.', price: 500, img: 'dream.jpg' },
+        { id: 4, name: 'Футболка "Ставим цели"', desc: 'Планируй, действуй, достигай.', price: 500, img: 'goal.jpg' },
+        { id: 5, name: 'Вязаный Корги-Магнит', desc: 'Два корги примагничиваются!', price: 300, img: 'together.jpg' },
+        { id: 6, name: 'Стикерпак "Laki"', desc: 'Обклей соседа.', price: 150, img: 'stikers.jpg' },
+        { id: 7, name: 'Постер "Панелька"', desc: 'Мотивация на каждый день.', price: 200, img: 'panel.jpg' },
+        { id: 8, name: 'Шоппер "The main character era"', desc: 'Удобно носить ноутбук.', price: 350, img: 'era.jpg' },
+        { id: 9, name: 'Значок "Базовый минимум"', desc: 'Вы сделали базу.', price: 250, img: 'minimum.jpg' },
+        { id: 10, name: 'Право опоздать на 10 мин', desc: 'Один раз. Официально.', price: 400, emoji: '⏰' },
+        { id: 11, name: 'Право принести идеи шефу', desc: 'Босс обязан выслушать.', price: 600, emoji: '💡' },
+        { id: 12, name: 'VIP-кофе с Лаки', desc: '15 минут болтовни.', price: 300, emoji: '☕' },
+        { id: 13, name: 'Право уйти пораньше', desc: 'На 30 минут.', price: 500, emoji: '🚪' },
+        { id: 14, name: 'Право выбрать музыку', desc: 'В офисе на весь день.', price: 450, emoji: '🎵' },
+        { id: 15, name: 'День без созвонов', desc: 'Цифровой детокс.', price: 700, emoji: '📵' }
+    ];
 
     function renderShop() {
         const grid = document.getElementById('shop-grid');
@@ -889,16 +1082,11 @@
             div.className = 'shop-item';
             
             let visualContent = '';
-            if (item.img) {
-                visualContent = `<img src="${item.img}" alt="${item.name}">`;
-            } else if (item.emoji) {
-                visualContent = `<div class="item-emoji">${item.emoji}</div>`;
-            }
+            if (item.img) visualContent = `<img src="${item.img}" alt="${item.name}">`;
+            else if (item.emoji) visualContent = `<div class="item-emoji">${item.emoji}</div>`;
 
             div.innerHTML = `
-                <div class="item-img-container">
-                    ${visualContent}
-                </div>
+                <div class="item-img-container">${visualContent}</div>
                 <h4>${item.name}</h4>
                 <p>${item.desc}</p>
                 <div class="price" id="price-${item.id}">${item.price} XP</div>
@@ -919,26 +1107,28 @@
             btn.style.color = '#888';
             btn.style.boxShadow = 'none';
             btn.disabled = true;
-            btn.style.cursor = 'not-allowed';
             
             const priceTag = document.getElementById('price-' + id);
             priceTag.style.textDecoration = 'line-through';
             priceTag.style.color = '#555';
 
-            shopFailCount = 0; // Сбрасываем счетчик при успехе
-            
+            shopFailCount = 0;
         } else {
             shopFailCount++;
-            if (shopFailCount === 1) {
-                document.getElementById('laki-shop-modal').style.display = 'flex';
-            } else {
-                document.getElementById('system-shop-modal').style.display = 'flex';
-            }
+            if (shopFailCount === 1) document.getElementById('laki-shop-modal').style.display = 'flex';
+            else document.getElementById('system-shop-modal').style.display = 'flex';
         }
     }
 
-    renderShop();
-    renderForum();
+    // --- ИНИЦИАЛИЗАЦИЯ ---
+    window.onload = () => {
+        renderQuiz();
+        renderTasks();
+        renderForum();
+        renderArchive();
+        renderAchievements();
+        renderShop();
+    };
 </script>
 
 </body>
