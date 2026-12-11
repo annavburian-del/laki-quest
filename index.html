@@ -243,6 +243,7 @@
         #sad-laki-screen h1 { color: var(--accent-red); font-size: 40px; margin-bottom: 15px; }
         #sad-laki-screen p { color: #666; font-size: 20px; margin-bottom: 40px; }
 
+        /* Модалка наград */
         #reward-modal {
             display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
             background: rgba(0,0,0,0.85); z-index: 1500; justify-content: center; align-items: center;
@@ -262,6 +263,29 @@
         .reward-window h2 { color: var(--accent-green); margin-top: 0; font-size: 32px; font-weight: 800; }
         .reward-window p { color: #fff; font-size: 20px; margin-bottom: 25px; line-height: 1.5; }
         .reward-window img { max-width: 100%; max-height: 250px; object-fit: contain; border-radius: 12px; margin-bottom: 25px; border: 1px solid var(--glass-border); }
+
+        /* Модалки магазина */
+        #laki-shop-modal, #system-shop-modal {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8); z-index: 1600; justify-content: center; align-items: center;
+            backdrop-filter: blur(12px);
+        }
+        
+        .laki-shop-window {
+            background: var(--bg-dark); border: 2px solid var(--accent-green); padding: 40px;
+            max-width: 500px; text-align: center; border-radius: 24px;
+            box-shadow: 0 0 50px rgba(16, 185, 129, 0.3); animation: fadeIn 0.4s;
+        }
+        .laki-shop-window h2 { color: var(--accent-green); margin-top: 0; font-size: 28px; }
+        .laki-shop-window p { color: #fff; font-size: 18px; margin-bottom: 25px; }
+        
+        .system-shop-window {
+            background: #0f0f0f; border: 2px solid var(--accent-red); padding: 40px;
+            max-width: 500px; text-align: center; border-radius: 24px;
+            box-shadow: 0 0 50px rgba(239, 68, 68, 0.3); animation: glitch 0.4s;
+        }
+        .system-shop-window h2 { color: var(--accent-red); margin-top: 0; font-size: 28px; text-shadow: 0 0 10px rgba(239,68,68,0.5);}
+        .system-shop-window p { color: #aaa; font-size: 18px; margin-bottom: 25px; }
 
         .forum-container { background: var(--glass-bg); backdrop-filter: blur(20px); border-radius: 24px; border: 1px solid var(--glass-border); padding: 30px; max-height: 800px; overflow-y: auto; }
         .forum-container::-webkit-scrollbar { width: 8px; }
@@ -412,6 +436,23 @@
     <h1>Вы подчинились СИСТЕМЕ...</h1>
     <p>Лаки разочарован. Вы больше не Главный Герой.</p>
     <button class="btn btn-gradient" onclick="location.reload()" style="margin-top: 30px;">Попробовать снова</button>
+</div>
+
+<!-- Новые модалки для магазина -->
+<div id="laki-shop-modal">
+    <div class="laki-shop-window">
+        <h2>Ой, не хватает XP!</h2>
+        <p>Но это не повод расстраиваться. Участвуй активнее в квестах, помогай команде, и всё обязательно получится! Я в тебя верю.</p>
+        <button class="btn" style="background: var(--accent-green); color: #000; border: none;" onclick="document.getElementById('laki-shop-modal').style.display='none'">Ок, я в деле</button>
+    </div>
+</div>
+
+<div id="system-shop-modal">
+    <div class="system-shop-window">
+        <h2>Хихихаха</h2>
+        <p>Возвращайся к работе. Зачем тебе эта бесполезная ерунда? Тратить виртуальные очки на картинки — неэффективно. Твой КПД падает.</p>
+        <button class="btn-ignore" style="border-color: var(--accent-red); color: var(--accent-red);" onclick="document.getElementById('system-shop-modal').style.display='none'; alert('СИСТЕМА ОТКЛЮЧЕНА. Доступ к магазину восстановлен.');">Отключить систему</button>
+    </div>
 </div>
 
 <div class="container">
@@ -659,6 +700,7 @@
         document.getElementById('sad-laki-screen').style.display = 'flex';
     }
 
+    // Обновленный форум
     const forumData = [
         { author: "@mikhail_pm", badge: "Плут", type: "base", time: "Сегодня, 10:02", avatar: "34535.jpg", text: "Кто-нибудь разгадал шифр из первого сезона? <code>Плу#е#стгфрсфхл#Тспсжлхи</code>. Я уже всю голову сломал.", replies: [
             { author: "@mari_dev", badge: "Бард", type: "base", time: "10:05", avatar: "rose.jpg", text: "Миша, там же картинка с римлянами. Это Цезарь, значит сдвиг букв! Попробуй вручную или в онлайн-дешифровщике." },
@@ -675,8 +717,38 @@
         ]},
         { author: "@artem_rpg", badge: "Бард-Воин", type: "hybrid", time: "Вчера, 20:10", avatar: "gate.png", text: "Гибриды, объединяемся! Нас мало, но мы в тельняшках. Кто хочет собрать супер-команду из двух классов?", replies: [
             { author: "@sasha_mage", badge: "Провидец-Дипломат", type: "hybrid", time: "20:15", avatar: "ava1.jpeg", text: "Я с тобой! У меня как раз есть пассивка на убеждение боссов." }
-        ]}
+        ]},
+        // Новые сообщения
+        { author: "@space_ranger", badge: "Воин", type: "base", time: "Вчера, 15:40", avatar: "🚀", text: "ААааа, в параллельных мирах офис на Арбате выглядит как космический корабль. Мы с командой нашли секретный проход в кабинет 007. Там реально лежат награды! Забрали постер и вязаного корги." },
+        { author: "@shopaholic", badge: "Бард", type: "base", time: "Вчера, 16:10", avatar: "🛍️", text: "Кстати, в магазине появились новые футболки! Кто-нибудь уже купил?" }
     ];
+
+    // Генерация 20 случайных сообщений
+    const extraComments = [
+        "Кто-нибудь нашел пасхалку в 3 сезоне?", "СИСТЕМА опять заблокировала мой доступ", "Лаки лучший!", 
+        "А когда мерч придет?", "Я собрал все 5 букв!", "Мой тиммейт предатель...", 
+        "Где взять подсказку на 4 уровень?", "Я так и не понял, как работает бот", 
+        "У меня 3000 XP, что купить?", "Давайте устроим бунт!", "Кто на Арбате, го в 007", 
+        "Кто-нибудь понял концовку 2 сезона?", "Обожаю этот форум", "А будет 8 сезон?", 
+        "СИСТЕМА, покажись!", "Я нашел секретный код в описании канала", "Кто хочет в команду?", 
+        "Я - Бард, ищу Воина", "Почему в магазине нет футболки с Лаки?", "Купил шоппер, очень крутой"
+    ];
+    
+    const emojis = ["👾", "🐱", "🦊", "🐸", "🐼", "🦄", "🐙", "🦉", "🐝", "🦖", "👻", "👽", "🤖"];
+    const names = ["user", "player", "npc", "hunter", "bard", "warrior", "mage", "rogue"];
+
+    extraComments.forEach((text, index) => {
+        const isHybrid = index % 3 === 0;
+        forumData.push({
+            author: `@${names[Math.floor(Math.random() * names.length)]}_${Math.floor(Math.random() * 9000) + 1000}`,
+            badge: isHybrid ? "Воин-Бард" : "Изобретатель",
+            type: isHybrid ? "hybrid" : "base",
+            time: `Вчера, ${10 + (index % 12)}:${10 + (index % 50)}`,
+            avatar: emojis[Math.floor(Math.random() * emojis.length)],
+            text: text,
+            replies: index % 5 === 0 ? [{ author: "@system_admin", badge: "СИСТЕМА", type: "system", time: "Сейчас", avatar: "🤖", text: "Обсуждение не по регламенту. Задача заблокирована." }] : []
+        });
+    });
 
     function renderForum() {
         const container = document.getElementById('forum-container');
@@ -687,7 +759,9 @@
             if (thread.author.includes('@admin_laki')) authorClass = 'admin-laki';
             if (thread.author === '@system_admin') authorClass = 'system-admin';
 
-            const avatarHtml = `<img src="${thread.avatar}" alt="ava">`;
+            // Проверяем, является ли аватарка картинкой или эмодзи
+            const isImg = thread.avatar.includes('.') && !thread.avatar.includes('🚀') && !thread.avatar.includes('🛍️');
+            const avatarHtml = isImg ? `<img src="${thread.avatar}" alt="ava">` : thread.avatar;
 
             let badgeHtml = `<span class="badge badge-${thread.type}">${thread.badge}</span>`;
             if (thread.type === 'creator') {
@@ -714,7 +788,8 @@
                     if (reply.author.includes('@admin_laki')) replyAuthorClass = 'admin-laki';
                     if (reply.author === '@system_admin') replyAuthorClass = 'system-admin';
 
-                    const replyAvatarHtml = `<img src="${reply.avatar}" alt="ava">`;
+                    const replyIsImg = reply.avatar.includes('.') && !reply.avatar.includes('🤖');
+                    const replyAvatarHtml = replyIsImg ? `<img src="${reply.avatar}" alt="ava">` : reply.avatar;
 
                     let replyBadgeHtml = `<span class="badge badge-${reply.type}">${reply.badge}</span>`;
                     if (reply.type === 'creator') {
@@ -804,6 +879,7 @@
     ];
 
     let currentXP = 5000; 
+    let shopFailCount = 0; // Счетчик неудачных покупок
 
     function renderShop() {
         const grid = document.getElementById('shop-grid');
@@ -848,9 +924,16 @@
             const priceTag = document.getElementById('price-' + id);
             priceTag.style.textDecoration = 'line-through';
             priceTag.style.color = '#555';
+
+            shopFailCount = 0; // Сбрасываем счетчик при успехе
             
         } else {
-            alert("Недостаточно XP! Участвуйте в квестах активнее.");
+            shopFailCount++;
+            if (shopFailCount === 1) {
+                document.getElementById('laki-shop-modal').style.display = 'flex';
+            } else {
+                document.getElementById('system-shop-modal').style.display = 'flex';
+            }
         }
     }
 
