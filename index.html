@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Квест Лаки | Центр управления</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap');
+
+        :root {
+            --bg-dark: #09090b;
+            --glass-bg: rgba(24, 24, 27, 0.6);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent-cyan: #06b6d4;
+            --accent-magenta: #d946ef;
+            --accent-red: #ef4444;
+            --accent-green: #10b981;
+            --font: 'Outfit', sans-serif;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: var(--font);
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(6, 182, 212, 0.15), transparent 40%),
+                radial-gradient(circle at 85% 30%, rgba(217, 70, 239, 0.15), transparent 40%),
+                radial-gradient(circle at 50% 80%, rgba(16, 185, 129, 0.05), transparent 50%);
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+
+        header {
+            background: rgba(9, 9, 11, 0.7);
+            backdrop-filter: blur(16px);
+            padding: 15px 0;
+            text-align: center;
+            border-bottom: 1px solid var(--glass-border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav button {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-family: var(--font);
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            margin: 0 5px;
+            padding: 12px 24px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 30px;
+        }
+
+        nav button:hover { color: var(--text-main); background: rgba(255,255,255,0.05); }
+
+        nav button.active {
+            color: #fff;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-magenta));
+            box-shadow: 0 4px 15px rgba(217, 70, 239, 0.3);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .tab-content.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .quest-slide {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            padding: 50px;
+            border-radius: 24px;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            display: none;
+            position: relative;
+            min-height: 450px;
+            flex-direction: column;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .quest-slide::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-magenta));
+        }
+
+        .quest-slide.active { display: flex; animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .quest-slide h2 { 
+            color: #fff; 
+            font-size: 36px;
+            font-weight: 800;
+            margin-top: 0; 
+            text-align: center;
+            letter-spacing: 1px;
+            background: linear-gradient(135deg, #fff, var(--text-muted));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .quest-slide p { 
+            line-height: 1.8; 
+            font-size: 19px;
+            font-weight: 300;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 20px;
+            color: #d1d5db;
+        }
+        .quest-slide p strong { color: var(--accent-cyan); font-weight: 600; }
+        
+        .img-wrapper {
+            position: relative;
+            margin: 30px auto;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--glass-border);
+            background: #000;
+            min-height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            max-width: 750px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .quest-img { 
+            width: 100%; 
+            max-height: 400px; 
+            object-fit: contain; 
+            display: block;
+        }
+
+        .controls { 
+            display: flex; 
+            justify-content: space-between; 
+            margin-top: 40px; 
+            border-top: 1px solid var(--glass-border);
+            padding-top: 30px;
+            width: 100%;
+        }
+        
+        .btn {
+            background: rgba(255,255,255,0.05);
+            color: #fff;
+            border: 1px solid var(--glass-border);
+            padding: 15px 40px;
+            font-family: var(--font);
+            font-weight: 600;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            font-size: 14px;
+            letter-spacing: 1px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .btn:hover { background: rgba(255,255,255,0.1); transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
+        .btn:disabled { opacity: 0.3; cursor: not-allowed; transform: none; box-shadow: none; }
+        
+        .btn-gradient {
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-magenta));
+            border: none;
+            color: #fff;
+            box-shadow: 0 4px 20px rgba(217, 70, 239, 0.4);
+        }
+        .btn-gradient:hover { box-shadow: 0 6px 25px rgba(217, 70, 239, 0.6); background: linear-gradient(135deg, #0891b2, #c026d3); }
+        
+        .btn-center-wrapper { display: flex; justify-content: center; width: 100%; margin-top: 20px; }
+        .btn-large { padding: 18px 60px; font-size: 18px; }
+
+        #system-modal {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8); z-index: 1000; justify-content: center; align-items: center;
+            backdrop-filter: blur(12px);
+        }
+        .system-window {
+            background: #0f0f0f; border: 1px solid rgba(239, 68, 68, 0.3); padding: 50px;
+            max-width: 650px; text-align: center; border-radius: 24px;
+            box-shadow: 0 0 80px rgba(239, 68, 68, 0.2); animation: glitch 0.4s;
+            position: relative; overflow: hidden;
+        }
+        .system-window::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(239, 68, 68, 0.03) 2px, rgba(239, 68, 68, 0.03) 4px);
+            pointer-events: none;
+        }
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            20% { transform: translate(-8px, 8px); }
+            40% { transform: translate(-8px, -8px); }
+            60% { transform: translate(8px, 8px); }
+            80% { transform: translate(8px, -8px); }
+            100% { transform: translate(0); }
+        }
+        .system-window h3 { color: var(--accent-red); margin-top: 0; font-size: 28px; font-weight: 800; letter-spacing: 1px; text-shadow: 0 0 10px rgba(239,68,68,0.5); }
+        .system-window p { color: #aaa; font-size: 17px; line-height: 1.6; font-weight: 300; }
+        .system-actions { display: flex; gap: 20px; justify-content: center; margin-top: 40px; }
+        .btn-obey { background: var(--accent-cyan); color: #000; border: none; padding: 16px 32px; cursor: pointer; border-radius: 30px; font-weight: 800; font-size: 16px; text-transform: uppercase; font-family: var(--font); transition: 0.3s; box-shadow: 0 0 20px rgba(6, 182, 212, 0.3); }
+        .btn-obey:hover { background: #0891b2; transform: scale(1.05); }
+        .btn-ignore { background: transparent; border: 2px solid #333; color: #888; padding: 14px 30px; cursor: pointer; border-radius: 30px; font-weight: 800; font-size: 16px; text-transform: uppercase; transition: 0.3s; font-family: var(--font); }
+        .btn-ignore:hover { border-color: #fff; color: #fff; }
+        
+        #sad-laki-screen {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #050505; z-index: 2000; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+        }
+        #sad-laki-screen img { width: 250px; height: 250px; object-fit: cover; border-radius: 50%; filter: grayscale(100%); margin-bottom: 30px; border: 4px solid #222; }
+        #sad-laki-screen h1 { color: var(--accent-red); font-size: 40px; margin-bottom: 15px; }
+        #sad-laki-screen p { color: #666; font-size: 20px; margin-bottom: 40px; }
+
+        #reward-modal {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85); z-index: 1500; justify-content: center; align-items: center;
+            backdrop-filter: blur(12px);
+        }
+        .reward-window {
+            background: var(--bg-dark); border: 2px solid var(--accent-green); padding: 40px;
+            max-width: 600px; text-align: center; border-radius: 24px;
+            box-shadow: 0 0 60px rgba(16, 185, 129, 0.3); animation: fadeIn 0.5s ease-out;
+            position: relative;
+        }
+        .reward-window .check-circle {
+            width: 80px; height: 80px; border-radius: 50%; background: var(--accent-green);
+            color: #000; font-size: 45px; display: flex; justify-content: center; align-items: center;
+            margin: -80px auto 20px; border: 6px solid var(--bg-dark); box-shadow: 0 0 20px rgba(16, 185, 129, 0.5);
+        }
+        .reward-window h2 { color: var(--accent-green); margin-top: 0; font-size: 32px; font-weight: 800; }
+        .reward-window p { color: #fff; font-size: 20px; margin-bottom: 25px; line-height: 1.5; }
+        .reward-window img { max-width: 100%; max-height: 250px; object-fit: contain; border-radius: 12px; margin-bottom: 25px; border: 1px solid var(--glass-border); }
+
+        .forum-container { background: var(--glass-bg); backdrop-filter: blur(20px); border-radius: 24px; border: 1px solid var(--glass-border); padding: 30px; max-height: 800px; overflow-y: auto; }
+        .forum-container::-webkit-scrollbar { width: 8px; }
+        .forum-container::-webkit-scrollbar-track { background: rgba(0,0,0,0.2); border-radius: 10px; }
+        .forum-container::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 10px; }
+        
+        .forum-thread { border-bottom: 1px solid rgba(255,255,255,0.05); padding: 25px 0; }
+        .forum-thread:last-child { border-bottom: none; }
+        .post { display: flex; gap: 20px; margin-bottom: 20px; }
+        .post-avatar { width: 50px; height: 50px; border-radius: 16px; background: rgba(255,255,255,0.05); display: flex; align-items: center; justify-content: center; font-size: 26px; border: 1px solid var(--glass-border); flex-shrink: 0; overflow: hidden; }
+        .post-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .post-content { flex-grow: 1; }
+        .post-header { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; flex-wrap: wrap; }
+        .post-author { font-weight: 800; font-size: 16px; color: #fff; }
+        .post-author.admin-laki { color: var(--accent-green); text-shadow: 0 0 10px rgba(16, 185, 129, 0.5); }
+        .post-author.system-admin { color: var(--accent-red); }
+        
+        .badge { font-size: 11px; padding: 4px 12px; border-radius: 20px; font-weight: 700; text-transform: uppercase; border: 1px solid; }
+        .badge-base { background: rgba(6, 182, 212, 0.1); color: var(--accent-cyan); border-color: rgba(6, 182, 212, 0.3); }
+        .badge-hybrid { background: rgba(217, 70, 239, 0.1); color: var(--accent-magenta); border-color: rgba(217, 70, 239, 0.3); }
+        .badge-system { background: rgba(239, 68, 68, 0.1); color: var(--accent-red); border-color: rgba(239, 68, 68, 0.3); }
+        .badge-creator { background: rgba(16, 185, 129, 0.1); color: var(--accent-green); border-color: var(--accent-green); box-shadow: 0 0 10px rgba(16, 185, 129, 0.3); }
+        
+        .post-time { font-size: 13px; color: var(--text-muted); margin-left: auto; font-weight: 300; }
+        .post-text { font-size: 15px; color: #cbd5e1; line-height: 1.6; font-weight: 300; }
+        .post-text code { background: rgba(0,0,0,0.5); padding: 4px 10px; border-radius: 8px; color: var(--accent-magenta); font-family: monospace; font-size: 14px; }
+        .replies { margin-left: 70px; border-left: 2px solid rgba(255,255,255,0.05); padding-left: 20px; }
+
+        .archive-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 25px; }
+        .archive-card {
+            background: var(--glass-bg); backdrop-filter: blur(20px); padding: 30px; border-radius: 20px;
+            border: 1px solid var(--glass-border); cursor: pointer; transition: all 0.3s;
+            display: flex; flex-direction: column; position: relative; overflow: hidden;
+        }
+        .archive-card::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, transparent 100%); pointer-events: none;
+        }
+        .archive-card:hover { border-color: rgba(255,255,255,0.2); box-shadow: 0 15px 35px rgba(0,0,0,0.5); transform: translateY(-5px); }
+        .archive-card h3 { color: #fff; margin-top: 0; font-size: 24px; margin-bottom: 15px; font-weight: 800; }
+        .archive-card p { color: var(--text-muted); font-size: 15px; line-height: 1.6; margin-bottom: 25px; flex-grow: 1; font-weight: 300; }
+        .archive-card .status { font-size: 12px; padding: 8px 16px; border-radius: 30px; font-weight: 800; display: inline-block; align-self: flex-start; text-transform: uppercase; letter-spacing: 1px; }
+        .archive-card .status.active { background: var(--accent-cyan); color: #000; box-shadow: 0 0 20px rgba(6, 182, 212, 0.4); }
+        .archive-card .status.locked { background: rgba(255,255,255,0.05); color: #666; border: 1px solid rgba(255,255,255,0.1); }
+        .archive-card .status.available { background: rgba(217, 70, 239, 0.1); color: var(--accent-magenta); border: 1px solid var(--accent-magenta); }
+
+        #archive-modal {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8); z-index: 1000; justify-content: center; align-items: center;
+            backdrop-filter: blur(12px);
+        }
+        .archive-window {
+            background: #111; border: 1px solid var(--glass-border); padding: 40px;
+            max-width: 700px; width: 90%; text-align: left; border-radius: 24px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.6); position: relative;
+            animation: fadeIn 0.3s ease-out;
+        }
+        .archive-window h2 { color: var(--accent-magenta); margin-top: 0; font-size: 32px; font-weight: 800; }
+        .archive-window h4 { color: var(--accent-cyan); margin-bottom: 5px; font-size: 16px; text-transform: uppercase; letter-spacing: 1px;}
+        .archive-window p { color: #ccc; font-size: 16px; line-height: 1.7; font-weight: 300; margin-bottom: 25px; }
+        .close-modal { position: absolute; top: 20px; right: 20px; background: none; border: none; color: #666; font-size: 30px; cursor: pointer; transition: 0.3s; }
+        .close-modal:hover { color: #fff; }
+
+        .profile-header { display: flex; align-items: center; gap: 40px; background: var(--glass-bg); backdrop-filter: blur(20px); padding: 40px; border-radius: 24px; border: 1px solid var(--glass-border); margin-bottom: 40px; }
+        .profile-avatar { width: 150px; height: 150px; border-radius: 50%; background: linear-gradient(135deg, rgba(6, 182, 212, 0.2), rgba(217, 70, 239, 0.2)); display: flex; align-items: center; justify-content: center; font-size: 80px; border: 2px solid rgba(255,255,255,0.1); box-shadow: 0 0 40px rgba(217, 70, 239, 0.2); }
+        .profile-info h2 { margin: 0 0 10px; color: #fff; display: flex; align-items: center; gap: 15px; font-size: 36px; font-weight: 800; }
+        .profile-info .badge { font-size: 14px; padding: 6px 16px; }
+        .profile-stats { display: flex; gap: 20px; margin-top: 25px; }
+        .profile-stat { background: rgba(0,0,0,0.3); padding: 15px 25px; border-radius: 16px; border: 1px solid var(--glass-border); min-width: 120px; }
+        .profile-stat span { display: block; color: var(--text-muted); font-size: 12px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 5px; font-weight: 600;}
+        .profile-stat strong { font-size: 24px; color: var(--accent-cyan); }
+
+        .achievements { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; margin-top: 20px;}
+        .achievement { background: rgba(255,255,255,0.03); padding: 20px; border-radius: 16px; border: 1px solid var(--glass-border); display: flex; align-items: center; gap: 20px; transition: 0.3s; }
+        .achievement:hover { background: rgba(255,255,255,0.05); transform: scale(1.02); }
+        .achievement-icon { font-size: 40px; filter: drop-shadow(0 0 10px rgba(255,255,255,0.2)); }
+        .achievement-text h4 { margin: 0 0 5px; font-size: 16px; color: #fff; font-weight: 600;}
+        .achievement-text p { margin: 0; font-size: 13px; color: var(--text-muted); font-weight: 300;}
+
+        .shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 25px; }
+        .shop-item { background: var(--glass-bg); backdrop-filter: blur(20px); border-radius: 20px; padding: 20px; text-align: center; border: 1px solid var(--glass-border); display: flex; flex-direction: column; transition: 0.3s; }
+        .shop-item:hover { transform: translateY(-5px); border-color: rgba(255,255,255,0.2); box-shadow: 0 10px 25px rgba(0,0,0,0.4); }
+        .item-img-container { width: 100%; height: 180px; background: #000; border-radius: 12px; margin-bottom: 20px; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; border: 1px dashed rgba(255,255,255,0.1); }
+        .item-img-container img { width: 100%; height: 100%; object-fit: cover; }
+        .item-emoji { font-size: 70px; }
+        .shop-item h4 { margin: 0 0 10px; color: #fff; font-size: 16px; font-weight: 600; }
+        .shop-item p { font-size: 13px; color: var(--text-muted); margin: 0 0 20px; flex-grow: 1; font-weight: 300; }
+        .price { color: var(--accent-magenta); font-weight: 800; font-size: 22px; margin-bottom: 20px; }
+        .balance-bar { background: linear-gradient(90deg, rgba(6, 182, 212, 0.1), rgba(217, 70, 239, 0.1)); padding: 25px 40px; border-radius: 20px; margin-bottom: 40px; display: flex; justify-content: space-between; align-items: center; border: 1px solid var(--glass-border); backdrop-filter: blur(10px);}
+        
+        .final-input {
+            padding: 18px 30px; border-radius: 30px; border: 1px solid rgba(255,255,255,0.2); 
+            background: rgba(0,0,0,0.5); color: #fff; font-size: 20px; text-align: center; 
+            width: 350px; outline: none; transition: 0.3s; margin-bottom: 20px; font-family: var(--font); letter-spacing: 2px;
+        }
+        .final-input:focus { border-color: var(--accent-cyan); box-shadow: 0 0 25px rgba(6, 182, 212, 0.3); }
+    </style>
+</head>
+<body>
+
+<header>
+    <nav>
+        <button class="active" onclick="openTab(event, 'quest')">Квест</button>
+        <button onclick="openTab(event, 'forum')">Форум</button>
+        <button onclick="openTab(event, 'archive')">Архив</button>
+        <button onclick="openTab(event, 'shop')">Магазин</button>
+        <button onclick="openTab(event, 'profile')">Профиль</button>
+    </nav>
+</header>
+
+<div id="system-modal">
+    <div class="system-window">
+        <h3 id="modal-title">[СИСТЕМА: ОШИБКА]</h3>
+        <p id="modal-text">Обнаружена попытка несанкционированного перехода. Продолжение миссии заблокировано. Рекомендуем вернуться к стандартному режиму работы.</p>
+        <p style="font-size: 12px; color: #555; font-family: monospace;">Код ошибки: 0xNPC_87</p>
+        <div class="system-actions">
+            <button class="btn-obey" onclick="obeySystem()">Подчиниться</button>
+            <button class="btn-ignore" onclick="closeModal()">Игнорировать</button>
+        </div>
+    </div>
+</div>
+
+<div id="archive-modal">
+    <div class="archive-window">
+        <button class="close-modal" onclick="document.getElementById('archive-modal').style.display='none'">&times;</button>
+        <h2 id="arch-title">Сезон</h2>
+        <h4>Логлайн</h4>
+        <p id="arch-logline">...</p>
+        <h4>Главный Злодей</h4>
+        <p id="arch-villain" style="color: var(--accent-red); font-weight: 600;">...</p>
+        <h4>Механика и суть</h4>
+        <p id="arch-desc">...</p>
+    </div>
+</div>
+
+<div id="reward-modal">
+    <div class="reward-window">
+        <div class="check-circle">✓</div>
+        <h2>ДОСТУП РАЗРЕШЕН</h2>
+        <img src="connect.png" alt="Награды">
+        <p>Можете проникнуть в кабинет <strong>007</strong>, чтобы забрать заслуженные награды! До новых встреч!</p>
+        <button class="btn btn-gradient" onclick="location.reload()">Завершить квест</button>
+    </div>
+</div>
+
+<div id="sad-laki-screen">
+    <img src="sadlaki.png" alt="Sad Laki">
+    <h1>Вы подчинились СИСТЕМЕ...</h1>
+    <p>Лаки разочарован. Вы больше не Главный Герой.</p>
+    <button class="btn btn-gradient" onclick="location.reload()" style="margin-top: 30px;">Попробовать снова</button>
+</div>
+
+<div class="container">
+    <div id="quest" class="tab-content active">
+        <div class="quest-slide active" id="slide-0">
+            <h2>Привет! Я Лаки.</h2>
+            <p>И я в беде. В нашем мире завёлся Злодей, который превращает людей в <strong>NPC</strong>. Тех, кто живёт по расписанию, закрывает задачи и не замечает, что рядом есть жизнь.</p>
+            <p>Я нашёл способ дать отпор, но в одиночку не справлюсь. Мне нужна команда.</p>
+            <p style="color: var(--accent-cyan); font-weight: 600;">Что нужно от вас? Только любопытство! И да, в конце все получат памятные призы.</p>
+            <div class="img-wrapper">
+                <img src="coffee.png" alt="Лаки" class="quest-img">
+            </div>
+            <div class="controls" style="justify-content: center;">
+                <button class="btn btn-gradient btn-large" onclick="nextSlide(1)">Начать</button>
+            </div>
+        </div>
+
+        <div class="quest-slide" id="slide-1">
+            <h2>Экспозиция: [СИГНАЛ ПЕРЕХВАЧЕН]</h2>
+            <p>Обнаружено 87% NPC-активности. Защита пробита, в офисе завёлся Злодей. Мне нужны союзники!</p>
+            <p>Для этого пройдите проверку - решите загадку и заберите букву.</p>
+            <p style="font-size: 28px; color: var(--accent-cyan); letter-spacing: 3px; font-family: monospace;"><strong>Плу#е#стгфрсфхл#Тспсжлх<u>и</u></strong></p>
+            <div class="img-wrapper">
+                <img src="ceasar.jpg" alt="Римляне" class="quest-img">
+            </div>
+            <div class="controls">
+                <button class="btn" onclick="nextSlide(0)">Назад</button>
+                <button class="btn btn-gradient" onclick="triggerSystem('ОБНАРУЖЕНА НЕСАНКЦИОНИРОВАННАЯ АКТИВНОСТЬ', 'С.И.С.Т.Е.М.А считает подобную вариативность нецелесообразной. Выполнена корректировка данных. Все сотрудники будут направлены по единому сценарию.', 2)">Далее</button>
+            </div>
+        </div>
+
+        <div class="quest-slide" id="slide-2">
+            <h2>[UNLOCK YOUR POTENTIAL]</h2>
+            <p>Враг становится сильнее! Чтобы понять, как точно победить, выберите свой архетип.</p>
+            <p>Покажите результат в комментариях и присмотритесь к другим - вы можете отлично друг друга дополнить!</p>
+            <div class="btn-center-wrapper" style="margin-top: 40px; margin-bottom: 40px;">
+                <a href="https://annavburian-del.github.io/index.html/" target="_blank" class="btn btn-gradient btn-large">Пройти тест на архетип</a>
+            </div>
+            <div class="controls">
+                <button class="btn" onclick="nextSlide(1)">Назад</button>
+                <button class="btn btn-gradient" onclick="triggerSystem('С.И.С.Т.Е.М.А: РЕКОМЕНДАЦИЯ', 'Уважаемые коллеги! На будущее: участие в мероприятиях не является обязательным. Зачем вам идти, если можно закрыть ещё несколько задач? Дедлайны - нет.', 3)">Далее</button>
+            </div>
+        </div>
+
+        <div class="quest-slide" id="slide-3">
+            <h2>[НАЙДИ СВОЮ КОМАНДУ]</h2>
+            <p>Окей, я немного недооценил С.И.С.Т.Е.М.У. Оказывается, она умеет не только отправлять уведомления, но и изолировать людей.</p>
+            <p>Но решение есть! Собирайте команду, пишите название и состав в комменты. Я проверю, не взломала ли нас Система. Если чисто - получите часть кода!</p>
+            <div class="controls">
+                <button class="btn" onclick="nextSlide(2)">Назад</button>
+                <button class="btn btn-gradient" onclick="nextSlide(4)">Далее</button>
+            </div>
+        </div>
+
+        <div class="quest-slide" id="slide-4">
+            <h2>Срочное сообщение от Лаки!</h2>
+            <p>Я нашёл способ окончательно нарушить сценарий! Нам нужно встретиться, перезагрузиться и восстановить связь с собой.</p>
+            <p><strong>ВЕДУЩИЙ будет повторять одну фразу. Считайте, сколько раз он её скажет!</strong></p>
+            <p>Что за фраза? Узнать поможет пароль <strong style="color: var(--accent-magenta);">#@$%&!?</strong>. Отправьте его в сообщения канала и получите следующую букву!</p>
+            <div class="img-wrapper">
+                <img src="lakipra.png" alt="Встреча" class="quest-img">
+            </div>
+            <div class="controls">
+                <button class="btn" onclick="nextSlide(3)">Назад</button>
+                <button class="btn btn-gradient" onclick="triggerSystem('ВНИМАНИЕ: СБОЙ ПРОТОКОЛА', 'Попытка несанкционированной встречи пресечена. Система не одобряет оффлайн-активность. Оставайтесь на рабочих местах.', 5)">Далее</button>
+            </div>
+        </div>
+
+        <div class="quest-slide" id="slide-5">
+            <h2>Финал: TO BE CONTINUED</h2>
+            <div id="final-text-block">
+                <p>Вы вышли из режима NPC. Вы - Главные герои. Но Злодей не побежден окончательно. Будут ли новые квесты? Будут ли ещё загадки? Будут ли награды? Ответ – оставшиеся две буквы.</p>
+            </div>
+            <div class="btn-center-wrapper" style="flex-direction: column; align-items: center; margin-top: 30px;" id="final-input-container">
+                <input type="text" id="final-code-input" class="final-input" placeholder="Введите разгадку...">
+                <button class="btn btn-gradient" onclick="checkFinalCode()">Проверить</button>
+            </div>
+            <div class="img-wrapper" style="margin-top: 30px;">
+                <img src="throne.jpg" alt="Трон" class="quest-img">
+            </div>
+            <div class="controls">
+                <button class="btn" onclick="nextSlide(4)">Назад</button>
+                <button class="btn" disabled>Конец</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="forum" class="tab-content">
+        <h2 style="color: #fff; margin-bottom: 30px; font-size: 32px;">Форум искателей приключений</h2>
+        <div class="forum-container" id="forum-container"></div>
+    </div>
+
+    <div id="archive" class="tab-content">
+        <h2 style="color: #fff; margin-bottom: 30px; font-size: 32px;">Архив квестов</h2>
+        <div class="archive-grid" id="archive-grid"></div>
+    </div>
+
+    <div id="profile" class="tab-content">
+        <div class="profile-header">
+            <div class="profile-avatar">🧙‍♂️</div>
+            <div class="profile-info">
+                <h2>
+                    @main_character 
+                    <span class="badge badge-base">Бард</span>
+                </h2>
+                <p style="color: var(--text-muted); margin: 0; font-size: 16px; font-weight: 300;">Участник квеста с Сезона 1. Спас офис от NPC.</p>
+                <div class="profile-stats">
+                    <div class="profile-stat">
+                        <span>Ачивки</span>
+                        <strong>4</strong>
+                    </div>
+                    <div class="profile-stat">
+                        <span>Команда</span>
+                        <strong>Альфа</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <h3 style="color: #fff; margin-bottom: 25px; font-size: 24px;">Мои достижения</h3>
+        <div class="achievements">
+            <div class="achievement">
+                <div class="achievement-icon">🌟</div>
+                <div class="achievement-text">
+                    <h4>Сезон 1: Первый шаг</h4>
+                    <p>Успешно решил шифр Цезаря</p>
+                </div>
+            </div>
+            <div class="achievement">
+                <div class="achievement-icon">🛡️</div>
+                <div class="achievement-text">
+                    <h4>Сезон 1: Не NPC</h4>
+                    <p>Прошел тест на архетип</p>
+                </div>
+            </div>
+            <div class="achievement">
+                <div class="achievement-icon">🧩</div>
+                <div class="achievement-text">
+                    <h4>Сезон 1: Взлом системы</h4>
+                    <p>Нажал "Игнорировать" 3 раза</p>
+                </div>
+            </div>
+            <div class="achievement">
+                <div class="achievement-icon">🤝</div>
+                <div class="achievement-text">
+                    <h4>Сезон 1: Нашел своих</h4>
+                    <p>Собрал команду из 5 человек</p>
+                </div>
+            </div>
+            <div class="achievement" style="opacity: 0.5; filter: grayscale(100%);">
+                <div class="achievement-icon">🎭</div>
+                <div class="achievement-text">
+                    <h4>Сезон 2: Детектор лжи</h4>
+                    <p>Недоступно (Сезон в разработке)</p>
+                </div>
+            </div>
+            <div class="achievement" style="opacity: 0.5; filter: grayscale(100%);">
+                <div class="achievement-icon">🎄</div>
+                <div class="achievement-text">
+                    <h4>Сезон 3: Убийца Гринча</h4>
+                    <p>Недоступно (Сезон в разработке)</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="shop" class="tab-content">
+        <h2 style="color: #fff; margin-bottom: 30px; font-size: 32px;">Магазин мерча</h2>
+        <div class="balance-bar">
+            <span style="font-size: 18px; font-weight: 600; color: #fff;">Твой баланс:</span>
+            <span id="xp-balance" class="price" style="font-size: 32px; margin: 0;">5000 XP</span>
+        </div>
+        <div class="shop-grid" id="shop-grid"></div>
+    </div>
+</div>
+
+<script>
+    function openTab(evt, tabName) {
+        let i, tabcontent, tablinks;
+        tabcontent = document.getElementsByClassName("tab-content");
+        for (i = 0; i < tabcontent.length; i++) {
+            tabcontent[i].style.display = "none";
+            tabcontent[i].classList.remove("active");
+        }
+        tablinks = document.getElementsByTagName("nav")[0].getElementsByTagName("button");
+        for (i = 0; i < tablinks.length; i++) {
+            tablinks[i].className = tablinks[i].className.replace(" active", "");
+        }
+        document.getElementById(tabName).style.display = "block";
+        document.getElementById(tabName).classList.add("active");
+        if(evt) evt.currentTarget.className += " active";
+    }
+
+    function nextSlide(slideNumber) {
+        let slides = document.getElementsByClassName("quest-slide");
+        for (let i = 0; i < slides.length; i++) {
+            slides[i].classList.remove("active");
+        }
+        document.getElementById("slide-" + slideNumber).classList.add("active");
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function checkFinalCode() {
+        const input = document.getElementById('final-code-input');
+        const code = input.value.trim().toUpperCase();
+        
+        if (code === 'СРЕДА') {
+            document.getElementById('reward-modal').style.display = 'flex';
+        } else {
+            document.getElementById('modal-title').innerText = '[СИСТЕМА: ХА-ХА-ХА]';
+            document.getElementById('modal-text').innerText = 'Вы думали, что сможете обойти меня? Вы ошиблись. Попытка ввода неверного кода зафиксирована. Доступ заблокирован навсегда. Лаки вас не спасет.';
+            
+            const actions = document.querySelector('.system-actions');
+            actions.innerHTML = `<button class="btn-ignore" style="border-color: var(--accent-red); color: var(--accent-red);" onclick="location.reload()">Сдаться</button>
+                                 <button class="btn-ignore" onclick="document.getElementById('system-modal').style.display='none'; document.getElementById('final-code-input').value=''; document.getElementById('final-code-input').focus();">Попробовать еще</button>`;
+            
+            document.getElementById('system-modal').style.display = 'flex';
+            input.style.borderColor = 'var(--accent-red)';
+            input.style.boxShadow = '0 0 25px rgba(239, 68, 68, 0.5)';
+        }
+    }
+
+    let targetNextSlide = 0;
+
+    function triggerSystem(title, text, nextSlideNum) {
+        document.getElementById('modal-title').innerText = `[${title}]`;
+        document.getElementById('modal-text').innerText = text;
+        
+        document.querySelector('.system-actions').innerHTML = `
+            <button class="btn-obey" onclick="obeySystem()">Подчиниться</button>
+            <button class="btn-ignore" onclick="closeModal()">Игнорировать</button>
+        `;
+        
+        document.getElementById('system-modal').style.display = 'flex';
+        targetNextSlide = nextSlideNum;
+    }
+
+    function closeModal() {
+        document.getElementById('system-modal').style.display = 'none';
+        if(targetNextSlide > 0) nextSlide(targetNextSlide);
+        targetNextSlide = 0;
+    }
+
+    function obeySystem() {
+        document.getElementById('system-modal').style.display = 'none';
+        document.getElementById('sad-laki-screen').style.display = 'flex';
+    }
+
+    const forumData = [
+        { author: "@mikhail_pm", badge: "Плут", type: "base", time: "Сегодня, 10:02", avatar: "34535.jpg", text: "Кто-нибудь разгадал шифр из первого сезона? <code>Плу#е#стгфрсфхл#Тспсжлхи</code>. Я уже всю голову сломал.", replies: [
+            { author: "@mari_dev", badge: "Бард", type: "base", time: "10:05", avatar: "rose.jpg", text: "Миша, там же картинка с римлянами. Это Цезарь, значит сдвиг букв! Попробуй вручную или в онлайн-дешифровщике." },
+            { author: "@mikhail_pm", badge: "Плут", type: "base", time: "10:10", avatar: "34535.jpg", text: "Аааа, точно! Спасибо, Мари, ты гений! У меня получилось СРЕДА, я ввел в бота, и он выдал букву!" }
+        ]},
+        { author: "@kate_pro", badge: "Дипломат", type: "base", time: "Вчера, 18:30", avatar: "mmu.png", text: "Ребят, второй сезон с двумя Лаки — это вообще жесть. Добрый (Интра) пишет милые подсказки, а Злой (Экстра) скидывает фейковые коды! Мы всей командой вычисляли, кто из них кто. В итоге поняли, что Экстра — это взломанный админ Системы.", replies: [
+            { author: "@system_admin", badge: "СИСТЕМА", type: "system", time: "18:35", avatar: "systemm.jpg", text: "Разоблачение административных аккаунтов нарушает политику конфиденциальности корпорации. Рекомендую вернуться к работе." },
+            { author: "@kate_pro", badge: "Дипломат", type: "base", time: "18:36", avatar: "mmu.png", text: "@system_admin, иди своей дорогой, мы тут в прятки играем 😂" }
+        ]},
+        { author: "@team_alpha_lead", badge: "Воин", type: "base", time: "Позавчера, 14:20", avatar: "ava2.jpg", text: "СПОЙЛЕР К СЕЗОНУ 4! В оптимизации мы искали 'скрытые уязвимости'. Нашли 5 стикеров с ошибкой на обратной стороне стульев. Доказали Аудитору, что мы не просто строчки в отчете!" },
+        { author: "@student_olya", badge: "Изобретатель", type: "base", time: "Позавчера, 09:15", avatar: "fox.png", text: "А есть те, кто ждет 6 сезон? Лаки сказал, что данные засекречены. Может, соберем команду для взлома базы СИСТЕМЫ до официального анонса? 👀", replies: [
+            { author: "@hacker_boi", badge: "Плут-Изобретатель", type: "hybrid", time: "09:20", avatar: "ava3.jpg", text: "Я в деле. Уже подобрал пароль к админке. Осталось найти того, кто отвлечет СИСТЕМУ." },
+            { author: "@admin_laki 🍀", badge: "Создатель", type: "creator", time: "09:30", avatar: "lakiheart.png", text: "Так, ребята, не ломайте мне сервер раньше времени. Сезон 6 выйдет, когда придет время." }
+        ]},
+        { author: "@artem_rpg", badge: "Бард-Воин", type: "hybrid", time: "Вчера, 20:10", avatar: "gate.png", text: "Гибриды, объединяемся! Нас мало, но мы в тельняшках. Кто хочет собрать супер-команду из двух классов?", replies: [
+            { author: "@sasha_mage", badge: "Провидец-Дипломат", type: "hybrid", time: "20:15", avatar: "ava1.jpeg", text: "Я с тобой! У меня как раз есть пассивка на убеждение боссов." }
+        ]}
+    ];
+
+    function renderForum() {
+        const container = document.getElementById('forum-container');
+        let html = '';
+        
+        forumData.forEach(thread => {
+            let authorClass = '';
+            if (thread.author.includes('@admin_laki')) authorClass = 'admin-laki';
+            if (thread.author === '@system_admin') authorClass = 'system-admin';
+
+            const avatarHtml = `<img src="${thread.avatar}" alt="ava">`;
+
+            let badgeHtml = `<span class="badge badge-${thread.type}">${thread.badge}</span>`;
+            if (thread.type === 'creator') {
+                badgeHtml = `<span class="badge badge-creator">Создатель</span>`;
+            }
+
+            html += `<div class="forum-thread">
+                <div class="post">
+                    <div class="post-avatar">${avatarHtml}</div>
+                    <div class="post-content">
+                        <div class="post-header">
+                            <span class="post-author ${authorClass}">${thread.author}</span>
+                            ${badgeHtml}
+                            <span class="post-time">${thread.time}</span>
+                        </div>
+                        <div class="post-text">${thread.text}</div>
+                    </div>
+                </div>`;
+            
+            if (thread.replies && thread.replies.length > 0) {
+                html += `<div class="replies">`;
+                thread.replies.forEach(reply => {
+                    let replyAuthorClass = '';
+                    if (reply.author.includes('@admin_laki')) replyAuthorClass = 'admin-laki';
+                    if (reply.author === '@system_admin') replyAuthorClass = 'system-admin';
+
+                    const replyAvatarHtml = `<img src="${reply.avatar}" alt="ava">`;
+
+                    let replyBadgeHtml = `<span class="badge badge-${reply.type}">${reply.badge}</span>`;
+                    if (reply.type === 'creator') {
+                        replyBadgeHtml = `<span class="badge badge-creator">Создатель</span>`;
+                    }
+
+                    html += `<div class="post">
+                        <div class="post-avatar">${replyAvatarHtml}</div>
+                        <div class="post-content">
+                            <div class="post-header">
+                                <span class="post-author ${replyAuthorClass}">${reply.author}</span>
+                                ${replyBadgeHtml}
+                                <span class="post-time">${reply.time}</span>
+                            </div>
+                            <div class="post-text">${reply.text}</div>
+                        </div>
+                    </div>`;
+                });
+                html += `</div>`;
+            }
+            html += `</div>`;
+        });
+        
+        container.innerHTML = html;
+    }
+
+    const archiveData = {
+        1: { title: "Сезон 1: Перехват", logline: "Вы получили сигнал. Офис захвачен. Злодей превращает коллег в бездумных NPC. Соберите команду и докажите, что вы - Главные Герои.", villain: "СИСТЕМА (Фоновый антагонист)", desc: "Классический квест на сплочение. Игроки проходят шифры (QR-коды и записки), находят союзников и сражаются с рутиной." },
+        2: { title: "Сезон 2: Разделение (Экстра/Интра)", logline: "Внутри Лаки идет война. Добрая половина (Интра) пытается вас спасти, а злая (Экстра) — сломать. Но кто из них настоящий, а кто просто притворяется вашим другом?", villain: "Экстра-Лаки (Админ Системы)", desc: "Детективный квест на доверие. Участники получают сообщения от двух разных Лаки. Один подсказывает верные пути, второй путает следы и дает ложные коды. Игрокам нужно вычислить, где подвох, и обезвредить 'злую' половину, не дав себя обмануть." },
+        3: { title: "Сезон 3: Гринч-Демонтаж", logline: "Праздник под угрозой! Бюджет украден, а елку хотят снести. Верните новогоднее настроение и спасите офисную вечеринку от полного провала.", villain: "Гринч-Демонтаж", desc: "Новогодний ивент. Злодей развесил по офису наклейки 'Снос' и спрятал 'чертежи'. Игроки ищут их и обезвреживают, чтобы спасти корпоратив." },
+        4: { title: "Сезон 4: Оптимизация", logline: "Идеальный порядок — это отсутствие хаоса. Но что, если СИСТЕМА решит, что вы — лишний элемент? Кофеварки отключены, доски объявлений пусты, а на ваших столах появляются графики вашей «неэффективности». Докажите, что вы — не просто строчка в отчете.", villain: "Аудитор (Бюро Оптимизации)", desc: "Злодей пытается сократить штат. Игроки находят 'скрытые уязвимости' в системе — нестандартные ходы. Они должны заполнить «Акт о незаменимости», доказав, что человеческое общение и креативность нельзя оптимизировать." },
+        5: { title: "Сезон 5: Параллельные миры", logline: "Сбой в матрице разорвал офис на куски. В одной реальности идет война, в другой - вечный праздник. Найдите способ синхронизироваться, чтобы спасти Лаки.", villain: "Глитч", desc: "День Сурка. Одна команда получает вводные за 'утро', другая за 'вечер'. Они должны встретиться в определенное время, чтобы обменяться данными и собрать пазл." },
+        6: { title: "Сезон 6: ???", logline: "Данные засекречены Лаки. Скоро.", villain: "Неизвестно", desc: "Совершенно секретный проект. Подробности появятся позже." }
+    };
+
+    const archiveGrid = document.getElementById('archive-grid');
+    
+    for (let i = 1; i <= 6; i++) {
+        let data = archiveData[i];
+        let statusClass = 'locked';
+        let statusText = 'Секретно';
+        
+        if (i === 1) { statusClass = 'active'; statusText = 'Доступен сейчас'; }
+        else if (i >= 2 && i <= 4) { statusClass = 'available'; statusText = 'Доступен'; }
+        else if (i === 5) { statusClass = 'active'; statusText = 'В процессе'; }
+        else if (i === 6) { statusClass = 'locked'; statusText = 'Секретно'; }
+
+        const card = document.createElement('div');
+        card.className = 'archive-card';
+        card.onclick = () => openArchiveModal(i);
+        card.innerHTML = `
+            <h3>${data.title}</h3>
+            <p>${data.logline}</p>
+            <span class="status ${statusClass}">${statusText}</span>
+        `;
+        archiveGrid.appendChild(card);
+    }
+
+    function openArchiveModal(id) {
+        const data = archiveData[id];
+        if (!data) return;
+        
+        document.getElementById('arch-title').innerText = data.title;
+        document.getElementById('arch-logline').innerText = data.logline;
+        document.getElementById('arch-villain').innerText = data.villain;
+        document.getElementById('arch-desc').innerText = data.desc;
+        
+        document.getElementById('archive-modal').style.display = 'flex';
+    }
+
+    const shopItems = [
+        { id: 1, name: 'Футболка "Laki работает"', desc: 'Официальная форма команды. Для тех, кто всегда в деле.', price: 500, img: 'lakiworks.jpg' },
+        { id: 2, name: 'Футболка "Main Character"', desc: 'Статус: Главный герой. Никаких сомнений.', price: 500, img: 'mainera.jpg' },
+        { id: 3, name: 'Футболка "Собака мечты"', desc: 'Для тех, кто верит в лучшее и не боится мечтать.', price: 500, img: 'dream.jpg' },
+        { id: 4, name: 'Футболка "Ставим цели"', desc: 'Планируй, действуй, достигай. Или просто носи.', price: 500, img: 'goal.jpg' },
+        { id: 5, name: 'Вязаный Корги-Магнит', desc: 'Два корги примагничиваются в лапках! Милота.', price: 300, img: 'together.jpg' },
+        { id: 6, name: 'Стикерпак "Laki"', desc: 'Набор стикеров с эмоциями Лаки для Telegram.', price: 150, img: 'stikers.jpg' },
+        { id: 7, name: 'Постер "Панелька"', desc: 'Лаки на панельке. Мотивация на каждый день.', price: 200, img: 'panel.jpg' },
+        { id: 8, name: 'Шоппер "The main character era"', desc: 'Удобно носить макбук и чувствовать себя главным героем.', price: 350, img: 'era.jpg' },
+        { id: 9, name: 'Значок "Базовый минимум"', desc: 'Металлический значок-ачивка. Вы сделали базу.', price: 250, img: 'minimum.jpg' },
+        { id: 10, name: 'Право опоздать на 10 мин', desc: 'Один раз. Официально. Без осуждения.', price: 400, emoji: '⏰' },
+        { id: 11, name: 'Право принести идеи шефу', desc: 'Рассказать начальству ВСЕ идеи по улучшению.', price: 600, emoji: '💡' },
+        { id: 12, name: 'VIP-кофе с Лаки', desc: '15 минут болтовни ни о чем, но с классным кофе.', price: 300, emoji: '☕' },
+        { id: 13, name: 'Право уйти пораньше', desc: 'На 30 минут. Без вопросов.', price: 500, emoji: '🚪' },
+        { id: 14, name: 'Право выбрать музыку', desc: 'В офисе на весь день.', price: 450, emoji: '🎵' },
+        { id: 15, name: 'День без созвонов', desc: 'Полный цифровой детокс.', price: 700, emoji: '📵' }
+    ];
+
+    let currentXP = 5000; 
+
+    function renderShop() {
+        const grid = document.getElementById('shop-grid');
+        grid.innerHTML = '';
+        shopItems.forEach(item => {
+            const div = document.createElement('div');
+            div.className = 'shop-item';
+            
+            let visualContent = '';
+            if (item.img) {
+                visualContent = `<img src="${item.img}" alt="${item.name}">`;
+            } else if (item.emoji) {
+                visualContent = `<div class="item-emoji">${item.emoji}</div>`;
+            }
+
+            div.innerHTML = `
+                <div class="item-img-container">
+                    ${visualContent}
+                </div>
+                <h4>${item.name}</h4>
+                <p>${item.desc}</p>
+                <div class="price" id="price-${item.id}">${item.price} XP</div>
+                <button class="btn btn-gradient" id="btn-${item.id}" onclick="buyItem(${item.price}, ${item.id})" style="padding: 12px 20px; font-size: 13px; width: 100%; border-radius: 12px;">Купить</button>
+            `;
+            grid.appendChild(div);
+        });
+    }
+
+    function buyItem(price, id) {
+        if (currentXP >= price) {
+            currentXP -= price;
+            document.getElementById("xp-balance").innerText = currentXP + " XP";
+            
+            const btn = document.getElementById('btn-' + id);
+            btn.innerText = 'Куплено';
+            btn.style.background = '#333';
+            btn.style.color = '#888';
+            btn.style.boxShadow = 'none';
+            btn.disabled = true;
+            btn.style.cursor = 'not-allowed';
+            
+            const priceTag = document.getElementById('price-' + id);
+            priceTag.style.textDecoration = 'line-through';
+            priceTag.style.color = '#555';
+            
+        } else {
+            alert("Недостаточно XP! Участвуйте в квестах активнее.");
+        }
+    }
+
+    renderShop();
+    renderForum();
+</script>
+
+</body>
+</html>
