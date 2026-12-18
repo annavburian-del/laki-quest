@@ -554,6 +554,154 @@
     .q-roadmap, .q-missions { padding: 22px 18px; }
     .q-step-card { flex-direction: column; align-items: flex-start; gap: 10px; }
 }
+
+/* ====== ФУЛЛ-ЭКРАН ДЛЯ КВЕСТА ====== */
+.container { max-width: none; margin: 0; padding: 0; }
+#tasks, #intern-protocol, #archive, #forum, #profile, #shop {
+    max-width: 1250px; margin: 0 auto; padding: 30px 24px; width: 100%;
+}
+
+#quest {
+    width: 100%;
+    min-height: calc(100vh - 64px);
+    display: none;
+    flex-direction: column;
+    background: var(--bg-dark);
+}
+#quest.active { display: flex; }
+
+.q-step { display: none; width: 100%; flex: 1; min-height: calc(100vh - 64px); }
+.q-step.active { display: flex; flex-direction: column; flex: 1; animation: fadeIn 0.35s ease; }
+
+/* Hero */
+.q-hero {
+    background: #838abd;
+    border-radius: 0;
+    padding: 50px 6vw;
+    text-align: center;
+    color: #fff;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+/* Интро "Привет, я Лаки" */
+.q-intro-full {
+    background: #e9f4fd;
+    color: #17224d;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 50px 6vw;
+    width: 100%;
+}
+.q-intro-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 40px;
+    align-items: center;
+    flex: 1;
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* Диагностика */
+.q-diag-full {
+    background: #e9f4fd;
+    color: #17224d;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 45px 6vw;
+    width: 100%;
+}
+.q-diag-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 40px;
+    align-items: center;
+    flex: 1;
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* Миссии */
+.q-missions-full {
+    background: #17224d;
+    color: #e9f4fd;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 45px 6vw;
+    width: 100%;
+}
+.q-missions-center {
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Встроенные кнопки внизу экрана */
+.q-screen-controls {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(128,128,128,0.25);
+    max-width: 1400px;
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%;
+}
+.q-intro-full .q-screen-controls,
+.q-diag-full .q-screen-controls { border-top-color: rgba(23,34,77,0.15); }
+
+/* Карточки союзников (cards.png) */
+.ally-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin: 24px 0;
+    align-items: stretch;
+}
+.ally-card {
+    background: repeating-linear-gradient(90deg, #4E7CC5 0 12px, #FFF0D4 12px 24px);
+    padding: 12px;
+    border-radius: 24px;
+    overflow: visible;
+    position: relative;
+}
+.ally-card-inner {
+    background: #FFF0D4;
+    border-radius: 16px;
+    height: 360px;
+    background-image: url('cards.png');
+    background-size: 300% 100%;
+    background-repeat: no-repeat;
+    margin-top: -18px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+.ally-card:nth-child(1) .ally-card-inner { background-position: 0% 0; }
+.ally-card:nth-child(2) .ally-card-inner { background-position: 50% 0; }
+.ally-card:nth-child(3) .ally-card-inner { background-position: 100% 0; }
+
+@media (max-width: 960px) {
+    .q-intro-grid, .q-diag-grid { grid-template-columns: 1fr; }
+    .ally-grid { grid-template-columns: 1fr; }
+}
         
     </style>
 </head>
@@ -629,272 +777,231 @@
             <p class="q-hero-text">
                 Система решила, что твоя роль - просто выполнять задачи. Но кто сказал, что ты не сможешь стать <strong>главным героем</strong>?
             </p>
+            <p class="q-hero-text">
+                От вас нужно только любопытство. А в конце все, кто дойдёт, получат памятные призы.
+            </p>
             <button class="q-hero-btn" onclick="goToStep(1)">Выйти из режима NPC</button>
         </div>
     </div>
 
     <!-- ШАГ 1: ПРИВЕТ, Я ЛАКИ -->
     <div class="q-step" id="q-step-1">
-        <div class="q-intro" style="background:#e9f4fd; border-radius:28px; padding:40px; display:grid; grid-template-columns:1.1fr 0.9fr; gap:30px; align-items:center; color:#17224d;">
-            <div>
-                <h2 style="font-size:34px; font-weight:800; margin:0 0 16px; color:#17224d;">Привет, я Лаки</h2>
-                <p style="font-size:20px; line-height:1.7; color:#24305e; margin:0 0 16px;">
-                    В нашем мире завёлся <strong>Злодей</strong>, который превращает людей в <strong>NPC</strong> - тех, кто живёт по расписанию, закрывает задачи и не замечает, что рядом есть жизнь.
-                </p>
-                <p style="font-size:20px; line-height:1.7; color:#24305e; margin:0 0 20px;">
-                    Я нашёл способ дать отпор, но в одиночку не справлюсь. Мне нужна команда!
-                </p>
-                <div class="controls" style="border:none; padding-top:10px;">
-                    <button class="q-btn-navy" onclick="goToStep(0)">Назад</button>
-                    <button class="q-btn-orange" onclick="goToStep(2)">Далее</button>
+        <div class="q-intro-full">
+            <div class="q-intro-grid">
+                <div>
+                    <h2 style="font-size:38px; font-weight:800; margin:0 0 18px; color:#17224d;">Привет, я Лаки</h2>
+                    <p style="font-size:21px; line-height:1.7; color:#24305e; margin:0 0 16px;">
+                        В нашем мире завёлся <strong>Злодей</strong>, который превращает людей в <strong>NPC</strong> — тех, кто живёт по расписанию, закрывает задачи и не замечает, что рядом есть жизнь.
+                    </p>
+                    <p style="font-size:21px; line-height:1.7; color:#24305e; margin:0;">
+                        Я нашёл способ дать отпор, но в одиночку не справлюсь. Мне нужна команда!
+                    </p>
+                </div>
+                <div style="background:#838abd; border-radius:24px; padding:20px; display:flex; justify-content:center;">
+                    <img src="lakipra.png" alt="Лаки" style="max-width:100%; max-height:440px; object-fit:contain; border-radius:16px;">
                 </div>
             </div>
-            <div style="background:#838abd; border-radius:24px; padding:20px; display:flex; justify-content:center;">
-                <img src="lakipra.png" alt="Лаки" style="max-width:100%; max-height:400px; object-fit:contain; border-radius:16px;">
+            <div class="q-screen-controls">
+                <button class="q-btn-navy" onclick="goToStep(0)">Назад</button>
+                <button class="q-btn-orange" onclick="goToStep(2)">Далее</button>
             </div>
         </div>
     </div>
-    
-    <!-- ШАГ 1: ДИАГНОСТИКА -->
-    <div class="q-step" id="q-step-1">
-        <div class="q-diag" id="q-diag-section">
-            <div>
-                <h2>Насколько ты готов выйти из системы?</h2>
-                <p class="q-diag-sub">Три параметра описывают твой игровой профиль.</p>
 
-                <div class="q-slider-block">
-                    <div class="q-slider-head">
-                        <span class="q-slider-title">Гибкость</span>
-                        <span class="q-slider-val" id="val-flex">50 %</span>
-                    </div>
-                    <input type="range" min="0" max="100" value="50" class="q-range" id="sl-flex" oninput="updateDiagnostics()">
-                    <div class="q-slider-labels"><span>Лучше по привычке</span><span>Хочу попробовать всё</span></div>
-                    <div class="q-slider-desc" id="desc-flex">Иногда сворачиваю с маршрута</div>
-                </div>
-
-                <div class="q-slider-block">
-                    <div class="q-slider-head">
-                        <span class="q-slider-title">Командный дух</span>
-                        <span class="q-slider-val" id="val-team">50 %</span>
-                    </div>
-                    <input type="range" min="0" max="100" value="50" class="q-range" id="sl-team" oninput="updateDiagnostics()">
-                    <div class="q-slider-labels"><span>Сам по себе</span><span>Вместе веселее</span></div>
-                    <div class="q-slider-desc" id="desc-team">Иногда захожу в чат</div>
-                </div>
-
-                <div class="q-slider-block">
-                    <div class="q-slider-head">
-                        <span class="q-slider-title">Инициативность</span>
-                        <span class="q-slider-val" id="val-init">50 %</span>
-                    </div>
-                    <input type="range" min="0" max="100" value="50" class="q-range" id="sl-init" oninput="updateDiagnostics()">
-                    <div class="q-slider-labels"><span>Жду задания</span><span>Создаю возможности</span></div>
-                    <div class="q-slider-desc" id="desc-init">Подхвачу, если заметят</div>
-                </div>
-            </div>
-
-            <div class="q-diag-card">
-                <div class="q-ring-wrap">
-                    <svg class="q-ring-svg" viewBox="0 0 150 150">
-                        <circle class="q-ring-bg" cx="75" cy="75" r="62"></circle>
-                        <circle class="q-ring-fg" id="diag-ring" cx="75" cy="75" r="62" stroke-dasharray="389.6" stroke-dashoffset="194.8"></circle>
-                    </svg>
-                    <div class="q-ring-num" id="diag-num">50</div>
-                </div>
-                <div class="q-diag-card-label">Готовность к выходу из системы</div>
-                <h3 class="q-diag-card-status" id="diag-status">На пороге</h3>
-                <p class="q-diag-card-desc" id="diag-desc">Ты замечаешь, когда игра перестаёт быть выбором. Обычно хватает одного осознанного переключения. Даже если пока не готов - не страшно, поможем!</p>
-                <button class="q-reset-btn" onclick="resetDiagnostics()">Сбросить параметры</button>
-            </div>
-        </div>
-
-        <div class="controls" style="border:none; padding-top:0;">
-            <button class="q-btn-navy" onclick="goToStep(0)">Назад</button>
-            <button class="q-btn-orange" onclick="goToStep(2)">Далее</button>
-        </div>
-    </div>
-
-    <!-- ШАГ 2: МИССИЯ 01 -->
+    <!-- ШАГ 2: ДИАГНОСТИКА -->
     <div class="q-step" id="q-step-2">
-        <div class="q-missions">
-            <div class="q-missions-header">
-                <div class="q-missions-kicker">THE MAIN CHARACTER ERA / МИССИЯ 01</div>
-                <h2>ТВОЙ ПУТЬ НАЧИНАЕТСЯ ЗДЕСЬ</h2>
-                <div class="q-missions-sub">Каждая миссия приближает тебя к новому уровню</div>
-            </div>
-            <div class="q-progress-label">
-                <span>ОБЩИЙ ПРОГРЕСС</span>
-                <span id="quest-progress-pct">10%</span>
-            </div>
-            <div class="q-progress-track">
-                <div class="q-progress-fill" id="quest-progress-fill"></div>
+        <div class="q-diag-full" id="q-diag-section">
+            <div class="q-diag-grid">
+                <div>
+                    <h2>Насколько ты готов выйти из системы?</h2>
+                    <p class="q-diag-sub">Три параметра описывают твой игровой профиль.</p>
+
+                    <div class="q-slider-block">
+                        <div class="q-slider-head">
+                            <span class="q-slider-title">Гибкость</span>
+                            <span class="q-slider-val" id="val-flex">50 %</span>
+                        </div>
+                        <input type="range" min="0" max="100" value="50" class="q-range" id="sl-flex" oninput="updateDiagnostics()">
+                        <div class="q-slider-labels"><span>Лучше по привычке</span><span>Хочу попробовать всё</span></div>
+                        <div class="q-slider-desc" id="desc-flex">Иногда сворачиваю с маршрута</div>
+                    </div>
+
+                    <div class="q-slider-block">
+                        <div class="q-slider-head">
+                            <span class="q-slider-title">Командный дух</span>
+                            <span class="q-slider-val" id="val-team">50 %</span>
+                        </div>
+                        <input type="range" min="0" max="100" value="50" class="q-range" id="sl-team" oninput="updateDiagnostics()">
+                        <div class="q-slider-labels"><span>Сам по себе</span><span>Вместе веселее</span></div>
+                        <div class="q-slider-desc" id="desc-team">Иногда захожу в чат</div>
+                    </div>
+
+                    <div class="q-slider-block">
+                        <div class="q-slider-head">
+                            <span class="q-slider-title">Инициативность</span>
+                            <span class="q-slider-val" id="val-init">50 %</span>
+                        </div>
+                        <input type="range" min="0" max="100" value="50" class="q-range" id="sl-init" oninput="updateDiagnostics()">
+                        <div class="q-slider-labels"><span>Жду задания</span><span>Создаю возможности</span></div>
+                        <div class="q-slider-desc" id="desc-init">Подхвачу, если заметят</div>
+                    </div>
+                </div>
+
+                <div class="q-diag-card">
+                    <div class="q-ring-wrap">
+                        <svg class="q-ring-svg" viewBox="0 0 150 150">
+                            <circle class="q-ring-bg" cx="75" cy="75" r="62"></circle>
+                            <circle class="q-ring-fg" id="diag-ring" cx="75" cy="75" r="62" stroke-dasharray="389.6" stroke-dashoffset="194.8"></circle>
+                        </svg>
+                        <div class="q-ring-num" id="diag-num">50</div>
+                    </div>
+                    <div class="q-diag-card-label">Готовность к выходу из системы</div>
+                    <h3 class="q-diag-card-status" id="diag-status">На пороге</h3>
+                    <p class="q-diag-card-desc" id="diag-desc">Ты замечаешь, когда игра перестаёт быть выбором. Обычно хватает одного осознанного переключения. Даже если пока не готов — не страшно, поможем!</p>
+                    <button class="q-reset-btn" onclick="resetDiagnostics()">Сбросить параметры</button>
+                </div>
             </div>
 
-            <div class="q-mission-body">
-                <p>Обнаружено 87% NPC-активности. Защита пробита, в офисе завёлся Злодей. Мне нужны союзники!</p>
-                <p>Для этого пройдите проверку - решите загадку и заберите букву.</p>
-                <p style="font-size: 26px; color: #FFF0D4; letter-spacing: 3px; font-family: monospace;"><strong>Плу#е#стгфрсфхл#Тспсжлх<u>и</u></strong></p>
-                <div class="img-wrapper"><img src="ceasar.jpg" alt="Римляне"></div>
-                <div class="controls">
-                    <button class="q-btn-navy" onclick="goToStep(2)">Назад</button>
-                    <button class="q-btn-orange" onclick="triggerSystem('ОБНАРУЖЕНА НЕСАНКЦИОНИРОВАННАЯ АКТИВНОСТЬ', 'С.И.С.Т.Е.М.А считает подобную вариативность нецелесообразной. Выполнена корректировка данных. Все сотрудники будут направлены по единому сценарию.', 2)">Далее</button>
-                </div>
+            <div class="q-screen-controls">
+                <button class="q-btn-navy" onclick="goToStep(1)">Назад</button>
+                <button class="q-btn-orange" onclick="goToStep(3)">Далее</button>
             </div>
         </div>
     </div>
 
-    <!-- ШАГ 3: МИССИЯ 02 -->
+    <!-- ШАГ 3: МИССИЯ 01 -->
     <div class="q-step" id="q-step-3">
-        <div class="q-missions">
-            <div class="q-missions-header">
-                <div class="q-missions-kicker">THE MAIN CHARACTER ERA / МИССИЯ 02</div>
-                <h2>UNLOCK YOUR POTENTIAL</h2>
-                <div class="q-missions-sub">Разблокируй свой рабочий архетип по кьюар-коржику</div>
+        <div class="q-missions-full">
+            <div class="q-missions-center">
+                <div class="q-missions-header">
+                    <div class="q-missions-kicker">THE MAIN CHARACTER ERA / МИССИЯ 01</div>
+                    <h2>ТВОЙ ПУТЬ НАЧИНАЕТСЯ ЗДЕСЬ</h2>
+                    <div class="q-missions-sub">Первый шаг. Познакомься с Лаки и разгадай сигнал!</div>
+                </div>
+                <p><strong>[СИГНАЛ ПЕРЕХВАЧЕН]</strong> Обнаружено 87% NPC-активности. Защита пробита, в офисе завёлся Злодей. Мне нужны союзники!</p>
+                <p>Для этого пройдите проверку — решите загадку и заберите букву.</p>
+                <p style="font-size: 30px; color: #FFF0D4; letter-spacing: 3px; font-family: monospace; text-align:center;"><strong>Плу#е#стгфрсфхл#Тспсжлх<u>и</u></strong></p>
+                <div class="img-wrapper"><img src="ceasar.jpg" alt="Римляне"></div>
             </div>
-            <div class="q-progress-label">
-                <span>ОБЩИЙ ПРОГРЕСС</span>
-                <span id="quest-progress-pct-2">10%</span>
+            <div class="q-screen-controls">
+                <button class="q-btn-navy" onclick="goToStep(2)">Назад</button>
+                <button class="q-btn-orange" onclick="triggerSystem('ОБНАРУЖЕНА НЕСАНКЦИОНИРОВАННАЯ АКТИВНОСТЬ', 'С.И.С.Т.Е.М.А считает подобную вариативность нецелесообразной. Выполнена корректировка данных. Все сотрудники будут направлены по единому сценарию.', 2)">Далее</button>
             </div>
-            <div class="q-progress-track">
-                <div class="q-progress-fill" id="quest-progress-fill-2"></div>
-            </div>
+        </div>
+    </div>
 
-            <div class="q-mission-body">
+    <!-- ШАГ 4: МИССИЯ 02 -->
+    <div class="q-step" id="q-step-4">
+        <div class="q-missions-full">
+            <div class="q-missions-center">
+                <div class="q-missions-header">
+                    <div class="q-missions-kicker">THE MAIN CHARACTER ERA / МИССИЯ 02</div>
+                    <h2>UNLOCK YOUR POTENTIAL</h2>
+                    <div class="q-missions-sub">Разблокируй свой рабочий архетип по кьюар-коржику</div>
+                </div>
                 <p>Враг становится сильнее! Чтобы понять, как точно победить, выберите свой архетип.</p>
                 <div class="img-wrapper"><img src="qrcorgi.png" alt="QR Корги"></div>
-                <div class="btn-center-wrapper" style="margin: 18px 0;">
+                <div class="btn-center-wrapper" style="margin: 14px 0;">
                     <a href="https://annavburian-del.github.io/index.html/" target="_blank" class="q-btn-navy">Пройти тест на архетип</a>
                 </div>
-                <p>Покажите результат и присмотритесь к другим - вы можете отлично друг друга дополнить!</p>
-                <div class="controls">
-                    <button class="q-btn-navy" onclick="goToStep(3)">Назад</button>
-                    <button class="q-btn-orange" onclick="triggerSystem('С.И.С.Т.Е.М.А: РЕКОМЕНДАЦИЯ', 'Уважаемые коллеги! На будущее: участие в мероприятиях не является обязательным. Зачем вам идти, если можно закрыть ещё несколько задач? Дедлайны - нет.', 3)">Далее</button>
-                </div>
+                <p>Покажите результат и присмотритесь к другим — вы можете отлично друг друга дополнить!</p>
+            </div>
+            <div class="q-screen-controls">
+                <button class="q-btn-navy" onclick="goToStep(3)">Назад</button>
+                <button class="q-btn-orange" onclick="triggerSystem('С.И.С.Т.Е.М.А: РЕКОМЕНДАЦИЯ', 'Уважаемые коллеги! На будущее: участие в мероприятиях не является обязательным. Зачем вам идти, если можно закрыть ещё несколько задач? Дедлайны - нет.', 3)">Далее</button>
             </div>
         </div>
     </div>
 
-    <!-- ШАГ 4: МИССИЯ 03 -->
-    <div class="q-step" id="q-step-4">
-        <div class="q-missions">
-            <div class="q-missions-header">
-                <div class="q-missions-kicker">THE MAIN CHARACTER ERA / МИССИЯ 03</div>
-                <h2>FIND YOUR SQUAD</h2>
-                <div class="q-missions-sub">Твои возможные союзники. Собери команду!</div>
-            </div>
-            <div class="q-progress-label">
-                <span>ОБЩИЙ ПРОГРЕСС</span>
-                <span id="quest-progress-pct-3">10%</span>
-            </div>
-            <div class="q-progress-track">
-                <div class="q-progress-fill" id="quest-progress-fill-3"></div>
-            </div>
-
-            <div class="q-mission-body">
-                <p>Окей, я немного недооценил С.И.С.Т.Е.М.У. Оказывается, она умеет не только отправлять уведомления, но и изолировать людей.</p>
-                <div style="background:#FFF0D4; border-radius:24px; padding:24px; margin:20px 0;">
-    <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:20px; align-items:end;">
-        <div style="background:repeating-linear-gradient(90deg,#4E7CC5 0 12px,#FFF0D4 12px 24px); padding:10px; border-radius:20px; overflow:visible;">
-            <div style="background:#FFF0D4; border-radius:14px; padding:6px; text-align:center; overflow:visible;">
-                <img src="cards.png" style="width:100%; height:240px; object-fit:cover; object-position:0% top; margin-top:-26px; border-radius:12px; display:block;" alt="Человек-воин">
-            </div>
-        </div>
-        <div style="background:repeating-linear-gradient(90deg,#4E7CC5 0 12px,#FFF0D4 12px 24px); padding:10px; border-radius:20px; overflow:visible;">
-            <div style="background:#FFF0D4; border-radius:14px; padding:6px; text-align:center; overflow:visible;">
-                <img src="cards.png" style="width:100%; height:240px; object-fit:cover; object-position:50% top; margin-top:-26px; border-radius:12px; display:block;" alt="Гном-изобретатель">
-            </div>
-        </div>
-        <div style="background:repeating-linear-gradient(90deg,#4E7CC5 0 12px,#FFF0D4 12px 24px); padding:10px; border-radius:20px; overflow:visible;">
-            <div style="background:#FFF0D4; border-radius:14px; padding:6px; text-align:center; overflow:visible;">
-                <img src="cards.png" style="width:100%; height:240px; object-fit:cover; object-position:100% top; margin-top:-26px; border-radius:12px; display:block;" alt="Дроу-провидец">
-            </div>
-        </div>
-    </div>
-</div>
-                <p>Но решение есть! Собирайте команду, пишите название и состав в бота. Если Система нас не взломала, вы получите часть кода!</p>
-                <div class="controls">
-                    <button class="q-btn-navy" onclick="goToStep(4)">Назад</button>
-                    <button class="q-btn-orange" onclick="nextSlide(4)">Далее</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ШАГ 5: МИССИЯ 04 -->
+    <!-- ШАГ 5: МИССИЯ 03 -->
     <div class="q-step" id="q-step-5">
-        <div class="q-missions">
-            <div class="q-missions-header">
-                <div class="q-missions-kicker">THE MAIN CHARACTER ERA / МИССИЯ 04</div>
-                <h2>BREAK THE ROUTINE</h2>
-                <div class="q-missions-sub">Встреча с ведущим в реальном мире</div>
-            </div>
-            <div class="q-progress-label">
-                <span>ОБЩИЙ ПРОГРЕСС</span>
-                <span id="quest-progress-pct-4">10%</span>
-            </div>
-            <div class="q-progress-track">
-                <div class="q-progress-fill" id="quest-progress-fill-4"></div>
-            </div>
+        <div class="q-missions-full">
+            <div class="q-missions-center">
+                <div class="q-missions-header">
+                    <div class="q-missions-kicker">THE MAIN CHARACTER ERA / МИССИЯ 03</div>
+                    <h2>FIND YOUR SQUAD</h2>
+                    <div class="q-missions-sub">Твои возможные союзники. Собери команду!</div>
+                </div>
+                <p>Окей, я немного недооценил С.И.С.Т.Е.М.У. Оказывается, она умеет не только отправлять уведомления, но и изолировать людей.</p>
 
-            <div class="q-mission-body">
-                <p><strong>Срочное сообщение от Лаки!</strong><br>Я нашёл способ окончательно нарушить сценарий! Нам нужно встретиться в реальном мире на йоге, перезагрузиться и восстановить связь с собой.</p>
-                <div style="background:#e9f4fd; border-radius:24px; padding:24px; margin:20px 0; display:grid; grid-template-columns:1fr 1fr; gap:24px; align-items:center;">
-    <div style="border-radius:16px; overflow:hidden;">
-        <img src="map.png" alt="Карта" style="width:100%; max-height:340px; object-fit:contain; display:block; border-radius:16px;">
-    </div>
-    <div style="background:#FFF0D4; color:#17224d; border-radius:20px; padding:24px; text-align:left; border:2px solid #bea883;">
-        <h4 style="margin:0 0 12px; font-size:22px; font-weight:800; color:#17224d;">ТАЙНОЕ ПРИГЛАШЕНИЕ</h4>
-        <div style="margin-bottom:10px; font-size:17px; font-weight:600;">
-            <span style="display:block; font-size:11px; text-transform:uppercase; color:#6b5f46; font-weight:700;">Место проведения</span>
-            Офис компании
-        </div>
-        <div style="margin-bottom:10px; font-size:17px; font-weight:600;">
-            <span style="display:block; font-size:11px; text-transform:uppercase; color:#6b5f46; font-weight:700;">Дата</span>
-            Уже скоро!
-        </div>
-        <div style="font-size:17px; font-weight:600;">
-            <span style="display:block; font-size:11px; text-transform:uppercase; color:#6b5f46; font-weight:700;">Адрес</span>
-            Секретно ;)
+                <div style="background:#FFF0D4; border-radius:24px; padding:20px; margin:12px 0;">
+                    <div class="ally-grid">
+                        <div class="ally-card"><div class="ally-card-inner"></div></div>
+                        <div class="ally-card"><div class="ally-card-inner"></div></div>
+                        <div class="ally-card"><div class="ally-card-inner"></div></div>
+                    </div>
+                </div>
+
+                <p>Но решение есть! Собирайте команду, пишите название и состав в бота. Если Система нас не взломала, вы получите часть кода!</p>
+            </div>
+            <div class="q-screen-controls">
+                <button class="q-btn-navy" onclick="goToStep(4)">Назад</button>
+                <button class="q-btn-orange" onclick="nextSlide(4)">Далее</button>
+            </div>
         </div>
     </div>
-</div>
+
+    <!-- ШАГ 6: МИССИЯ 04 -->
+    <div class="q-step" id="q-step-6">
+        <div class="q-missions-full">
+            <div class="q-missions-center">
+                <div class="q-missions-header">
+                    <div class="q-missions-kicker">THE MAIN CHARACTER ERA / МИССИЯ 04</div>
+                    <h2>BREAK THE ROUTINE</h2>
+                    <div class="q-missions-sub">Встреча с ведущим в реальном мире</div>
+                </div>
+                <p><strong>Срочное сообщение от Лаки!</strong> Я нашёл способ окончательно нарушить сценарий! Нам нужно встретиться в реальном мире на йоге, перезагрузиться и восстановить связь с собой.</p>
+
+                <div style="background:#e9f4fd; border-radius:24px; padding:24px; margin:16px 0; display:grid; grid-template-columns:1fr 1fr; gap:24px; align-items:center;">
+                    <div style="border-radius:16px; overflow:hidden; background:#838abd; padding:10px;">
+                        <img src="map.png" alt="Карта" style="width:100%; max-height:320px; object-fit:contain; display:block; border-radius:12px;">
+                    </div>
+                    <div style="background:#FFF0D4; color:#17224d; border-radius:20px; padding:24px; text-align:left; border:2px solid #bea883;">
+                        <h4 style="margin:0 0 12px; font-size:22px; font-weight:800; color:#17224d;">ТАЙНОЕ ПРИГЛАШЕНИЕ</h4>
+                        <div style="margin-bottom:10px; font-size:17px; font-weight:600;">
+                            <span style="display:block; font-size:11px; text-transform:uppercase; color:#6b5f46; font-weight:700;">Место проведения</span>
+                            Офис компании
+                        </div>
+                        <div style="margin-bottom:10px; font-size:17px; font-weight:600;">
+                            <span style="display:block; font-size:11px; text-transform:uppercase; color:#6b5f46; font-weight:700;">Дата</span>
+                            Уже скоро!
+                        </div>
+                        <div style="font-size:17px; font-weight:600;">
+                            <span style="display:block; font-size:11px; text-transform:uppercase; color:#6b5f46; font-weight:700;">Адрес</span>
+                            Секретно ;)
+                        </div>
+                    </div>
+                </div>
+
                 <p><strong>ТРЕНЕР будет повторять одну фразу. Считайте, сколько раз он её скажет!</strong></p>
                 <p>Что за фраза? Узнать поможет пароль <strong style="color: #ec5a12;">#@$%&!?</strong>. Отправьте его в бота и получите следующую букву!</p>
-                <div class="controls">
-                    <button class="q-btn-navy" onclick="goToStep(5)">Назад</button>
-                    <button class="q-btn-orange" onclick="triggerSystem('ВНИМАНИЕ: СБОЙ ПРОТОКОЛА', 'Попытка несанкционированной встречи пресечена. Система не одобряет оффлайн-активность. Оставайтесь на рабочих местах.', 5)">Далее</button>
-                </div>
+            </div>
+            <div class="q-screen-controls">
+                <button class="q-btn-navy" onclick="goToStep(5)">Назад</button>
+                <button class="q-btn-orange" onclick="triggerSystem('ВНИМАНИЕ: СБОЙ ПРОТОКОЛА', 'Попытка несанкционированной встречи пресечена. Система не одобряет оффлайн-активность. Оставайтесь на рабочих местах.', 5)">Далее</button>
             </div>
         </div>
     </div>
 
-    <!-- ШАГ 6: МИССИЯ 05 (ФИНАЛ) -->
-    <div class="q-step" id="q-step-6">
-        <div class="q-missions">
-            <div class="q-missions-header">
-                <div class="q-missions-kicker">THE MAIN CHARACTER ERA / МИССИЯ 05</div>
-                <h2>FINAL: TO BE CONTINUED</h2>
-                <div class="q-missions-sub">Финал и заслуженные награды</div>
-            </div>
-            <div class="q-progress-label">
-                <span>ОБЩИЙ ПРОГРЕСС</span>
-                <span id="quest-progress-pct-5">10%</span>
-            </div>
-            <div class="q-progress-track">
-                <div class="q-progress-fill" id="quest-progress-fill-5"></div>
-            </div>
-
-            <div class="q-mission-body">
+    <!-- ШАГ 7: МИССИЯ 05 (ФИНАЛ) -->
+    <div class="q-step" id="q-step-7">
+        <div class="q-missions-full">
+            <div class="q-missions-center">
+                <div class="q-missions-header">
+                    <div class="q-missions-kicker">THE MAIN CHARACTER ERA / МИССИЯ 05</div>
+                    <h2>FINAL: TO BE CONTINUED</h2>
+                    <div class="q-missions-sub">Финал и заслуженные награды</div>
+                </div>
                 <p>Вы вышли из режима NPC. Вы Главные герои. Но Злодей не побеждён окончательно. Будут ли новые квесты? Будут ли ещё загадки? Будут ли награды? Ответ — оставшиеся две буквы.</p>
-                <div class="btn-center-wrapper" style="flex-direction: column; align-items: center; margin-top: 18px;">
+                <div class="btn-center-wrapper" style="flex-direction: column; align-items: center; margin-top: 12px;">
                     <input type="text" id="final-code-input" class="final-input" placeholder="Введите разгадку..." style="background:#0e1530; color:#FFF0D4; border-color:#bea883;">
                     <button class="q-btn-orange" onclick="checkFinalCode()">Проверить</button>
                 </div>
-                <div class="img-wrapper" style="margin-top: 20px;"><img src="throne.jpg" alt="Трон"></div>
-                <div class="controls">
-                    <button class="q-btn-navy" onclick="goToStep(6)">Назад</button>
-                    <button class="q-btn-navy" disabled>Конец</button>
-                </div>
+                <div class="img-wrapper" style="margin-top: 16px;"><img src="throne.jpg" alt="Трон"></div>
+            </div>
+            <div class="q-screen-controls">
+                <button class="q-btn-navy" onclick="goToStep(6)">Назад</button>
+                <button class="q-btn-navy" disabled>Конец</button>
             </div>
         </div>
     </div>
