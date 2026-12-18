@@ -877,6 +877,27 @@
     max-height: 36vh !important;
     width: auto;
 }
+        /* Отступы для трекера в профиле, чтобы бейджи не липли к краям */
+.pm-card { padding: 30px 36px !important; }
+.pm-status-pill { top: 26px !important; right: 34px !important; }
+.pm-row {
+    padding: 14px 20px !important;
+    border-radius: 14px;
+    margin-bottom: 10px;
+}
+.pm-badge { margin-right: 6px !important; margin-left: 12px !important; }
+
+/* Миссия 04: фон всего этапа #838abd и увеличенная карта */
+#q-step-6 .q-missions-full {
+    background: #838abd !important;
+    color: #17224d !important;
+}
+#q-step-6 .q-missions-kicker { color: #17224d !important; opacity: 0.85; }
+#q-step-6 .q-missions h2 { color: #fff !important; }
+#q-step-6 .q-missions-sub { color: #17224d !important; font-weight: 600; }
+#q-step-6 .q-missions-center p { color: #17224d !important; }
+#q-step-6 .q-missions-center strong { color: #17224d !important; }
+#q-step-6 .q-screen-controls { border-top-color: rgba(23,34,77,0.25) !important; }
         
     </style>
 </head>
@@ -1116,36 +1137,36 @@
         </div>
     </div>
 
-       <!-- ШАГ 6: МИССИЯ 04 -->
+          <!-- ШАГ 6: МИССИЯ 04 -->
     <div class="q-step" id="q-step-6">
-        <div class="q-missions-full">
-            <div class="q-missions-center" style="justify-content:space-between; gap:12px;">
+        <div class="q-missions-full" style="background:#838abd; color:#17224d;">
+            <div class="q-missions-center" style="justify-content:space-between; gap:10px;">
 
-                <div class="q-missions-header">
-                    <div class="q-missions-kicker">THE MAIN CHARACTER ERA / МИССИЯ 04</div>
-                    <h2>BREAK THE ROUTINE</h2>
-                    <div class="q-missions-sub">Встреча с ведущим в реальном мире</div>
+                <div class="q-missions-header" style="flex-shrink:0;">
+                    <div class="q-missions-kicker" style="color:#17224d; font-weight:700;">THE MAIN CHARACTER ERA / МИССИЯ 04</div>
+                    <h2 style="color:#fff; margin:4px 0;">BREAK THE ROUTINE</h2>
+                    <div class="q-missions-sub" style="color:#17224d; font-weight:600;">Встреча с ведущим в реальном мире</div>
                 </div>
 
-                <div style="flex:1; min-height:0; width:100%; display:grid; grid-template-columns:1fr 1.8fr 1fr; gap:20px; align-items:center;">
-                    <div style="text-align:left; font-size:18px; line-height:1.45; color:#e9f4fd;">
-                        <p style="margin:0 0 10px; font-size:19px;"><strong>Срочное сообщение от Лаки!</strong></p>
-                        <p style="margin:0 0 10px; font-size:18px;">Я нашёл способ окончательно нарушить сценарий! Нам нужно встретиться в реальном мире на йоге, перезагрузиться и восстановить связь с собой.</p>
-                        <p style="margin:0; font-size:18px;"><strong>ТРЕНЕР будет повторять одну фразу. Считайте, сколько раз он её скажет!</strong></p>
+                <div style="flex:1; min-height:0; width:100%; display:grid; grid-template-columns:0.9fr 2.2fr 0.9fr; gap:16px; align-items:center;">
+                    <div style="text-align:left; font-size:17px; line-height:1.4; color:#17224d;">
+                        <p style="margin:0 0 8px; font-size:18px; color:#17224d;"><strong>Срочное сообщение от Лаки!</strong></p>
+                        <p style="margin:0 0 8px; font-size:16px; color:#17224d;">Я нашёл способ окончательно нарушить сценарий! Нам нужно встретиться в реальном мире на йоге, перезагрузиться и восстановить связь с собой.</p>
+                        <p style="margin:0; font-size:16px; color:#17224d;"><strong>ТРЕНЕР будет повторять одну фразу. Считайте, сколько раз он её скажет!</strong></p>
                     </div>
 
                     <div style="height:100%; min-height:0; display:flex; align-items:center; justify-content:center;">
-                        <img src="map.png" alt="Тайное приглашение" style="max-height:100%; max-width:100%; width:auto; height:auto; object-fit:contain; display:block; border-radius:16px;">
+                        <img src="map.png" alt="Тайное приглашение" style="max-height:100%; max-width:112%; width:auto; height:auto; object-fit:contain; display:block; background:transparent; transform:scale(1.08);">
                     </div>
 
-                    <div style="text-align:left; font-size:18px; line-height:1.45; color:#e9f4fd;">
-                        <p style="margin:0 0 10px; font-size:19px;">Что за фраза? Узнать поможет пароль <strong style="color: #ec5a12;">#@$%&!?</strong>.</p>
-                        <p style="margin:0; font-size:18px;">Отправьте его в бота и получите следующую букву!</p>
+                    <div style="text-align:left; font-size:17px; line-height:1.4; color:#17224d;">
+                        <p style="margin:0 0 8px; font-size:17px; color:#17224d;">Что за фраза? Узнать поможет пароль <strong style="color:#fff; background:#17224d; padding:2px 8px; border-radius:6px;">#@$%&!?</strong></p>
+                        <p style="margin:0; font-size:16px; color:#17224d;">Отправьте его в бота и получите следующую букву!</p>
                     </div>
                 </div>
 
             </div>
-            <div class="q-screen-controls">
+            <div class="q-screen-controls" style="border-top-color:rgba(23,34,77,0.25);">
                 <button class="q-btn-navy" onclick="goToStep(5)">Назад</button>
                 <button class="q-btn-orange" onclick="triggerSystem('ВНИМАНИЕ: СБОЙ ПРОТОКОЛА', 'Попытка несанкционированной встречи пресечена. Система не одобряет оффлайн-активность. Оставайтесь на рабочих местах.', 5)">Далее</button>
             </div>
@@ -1330,49 +1351,6 @@
         <div class="pm-badge" id="pm-badge-5">LOCKED</div>
     </div>
 </div>
-
-                <!-- Перенесённые 4 шага -->
-                <div class="q-roadmap" style="margin-bottom:24px;">
-                    <h2>Четыре шага: от знакомства до битвы</h2>
-                    <p class="q-roadmap-sub">План Лаки для победы над Системой!</p>
-                    <div class="q-step-card active" id="road-step-1">
-                        <div class="q-step-num">01</div>
-                        <div class="q-step-body">
-                            <h4>Знакомство</h4>
-                            <p>Создай своего персонажа, найди свою роль и познакомься с другими участниками.</p>
-                            <span class="q-step-pill" id="road-pill-1">7 дней, доступен</span>
-                        </div>
-                    </div>
-                    <div class="q-step-card" id="road-step-2">
-                        <div class="q-step-num">02</div>
-                        <div class="q-step-body">
-                            <h4>Пробуждение</h4>
-                            <p>Выйди за пределы привычного сценария и разблокируй свой архетип.</p>
-                            <span class="q-step-pill" id="road-pill-2">Закрыто до шага 01</span>
-                        </div>
-                    </div>
-                    <div class="q-step-card" id="road-step-3">
-                        <div class="q-step-num">03</div>
-                        <div class="q-step-body">
-                            <h4>Объединение</h4>
-                            <p>Найди союзников. Впереди испытание, которое не пройти в одиночку.</p>
-                            <span class="q-step-pill" id="road-pill-3">Закрыто до шага 02</span>
-                        </div>
-                    </div>
-                    <div class="q-step-card" id="road-step-4">
-                        <div class="q-step-num">04</div>
-                        <div class="q-step-body">
-                            <h4>Финальный уровень</h4>
-                            <p>Последнее испытание. Время встретиться лицом к лицу с Системой и ведущим!</p>
-                            <span class="q-step-pill" id="road-pill-4">Закрыто до шага 03</span>
-                        </div>
-                    </div>
-                </div>
-                <h3 style="color: var(--text-main); margin-bottom: 25px; font-size: 24px;">Мои достижения</h3>
-                <div class="achievements" id="achievements-grid">
-                    <!-- Сюда добавляются ачивки -->
-                </div>
-            </div>
 
             <!-- МАГАЗИН -->
             <div id="shop" class="tab-content">
@@ -1616,13 +1594,20 @@ ava.style.display = 'block';
     let questFinished = false;
     let currentQuestStep = 0;
 
-    function goToStep(stepIndex) {
+        function goToStep(stepIndex) {
         currentQuestStep = stepIndex;
         document.querySelectorAll('.q-step').forEach((s, idx) => {
             s.classList.toggle('active', idx === stepIndex);
         });
+
         if (stepIndex >= 3) {
-            currentMission = stepIndex - 2;
+            const missionNum = stepIndex - 2; // 3->1, 4->2, 5->3, 6->4, 7->5
+            currentMission = missionNum;
+            unlockMission(missionNum);
+            // Все предыдущие миссии считаются пройденными
+            for (let m = 1; m < missionNum; m++) {
+                markMissionDone(m);
+            }
         }
         updateQuestProgress();
         const questEl = document.getElementById('quest');
@@ -1647,42 +1632,56 @@ ava.style.display = 'block';
         if (!completedMissions.includes(n)) completedMissions.push(n);
     }
 
-    function updateQuestProgress() {
-        let pct = 10;
-        if (completedMissions.length > 0) {
-            pct = 10 + completedMissions.length * 18;
-            if (pct > 100) pct = 100;
+       function updateQuestProgress() {
+        let pct = 0;
+        if (questFinished) {
+            pct = 100;
+        } else if (completedMissions.length > 0) {
+            pct = Math.min(100, completedMissions.length * 20);
         }
-        if (questFinished) pct = 100;
 
-        document.querySelectorAll('[id^="quest-progress-pct"]').forEach(el => el.innerText = pct + '%');
-        document.querySelectorAll('[id^="quest-progress-fill"]').forEach(el => el.style.width = pct + '%');
+        document.querySelectorAll('#quest-progress-pct, .pm-progress-pct').forEach(el => el.innerText = pct + '%');
+        document.querySelectorAll('#quest-progress-fill, .pm-progress-fill').forEach(el => el.style.width = pct + '%');
 
-        for (let i = 1; i <= 4; i++) {
-            const step = document.getElementById('road-step-' + i);
-            const pill = document.getElementById('road-pill-' + i);
-            if (!step || !pill) continue;
-            step.classList.remove('active', 'done');
+        for (let i = 1; i <= 5; i++) {
+            const row = document.getElementById('pm-row-' + i);
+            const kicker = document.getElementById('pm-kicker-' + i);
+            const desc = document.getElementById('pm-desc-' + i);
+            const badge = document.getElementById('pm-badge-' + i);
+            if (!row || !badge) continue;
 
-            if (i === 1) {
-                if (completedMissions.includes(1)) { step.classList.add('done'); pill.innerText = 'Пройдено'; }
-                else { step.classList.add('active'); pill.innerText = '7 дней, доступен'; }
-            } else if (i === 2) {
-                if (unlockedMissions.includes(2)) {
-                    if (completedMissions.includes(2)) { step.classList.add('done'); pill.innerText = 'Пройдено'; }
-                    else { step.classList.add('active'); pill.innerText = 'Доступен сейчас'; }
-                } else pill.innerText = 'Закрыто до шага 01';
-            } else if (i === 3) {
-                if (unlockedMissions.includes(3)) {
-                    if (completedMissions.includes(3)) { step.classList.add('done'); pill.innerText = 'Пройдено'; }
-                    else { step.classList.add('active'); pill.innerText = 'Доступен сейчас'; }
-                } else pill.innerText = 'Закрыто до шага 02';
-            } else if (i === 4) {
-                if (unlockedMissions.includes(4)) {
-                    if (completedMissions.includes(4) || questFinished) { step.classList.add('done'); pill.innerText = 'Пройдено'; }
-                    else { step.classList.add('active'); pill.innerText = 'Финальный уровень'; }
-                } else pill.innerText = 'Закрыто до шага 03';
+            const isDone = questFinished || completedMissions.includes(i);
+            const isUnlocked = questFinished || unlockedMissions.includes(i) || (i === 1);
+
+            row.classList.remove('locked', 'done');
+
+            if (isDone) {
+                row.classList.add('done');
+                row.querySelector('.pm-icon').innerText = '✓';
+                kicker.innerText = `0${i} / ПРОЙДЕНО`;
+                badge.innerText = 'DONE';
+            } else if (isUnlocked) {
+                kicker.innerText = `0${i} / ТЕКУЩАЯ МИССИЯ`;
+                badge.innerText = 'START';
+                if (desc && i === 1) desc.innerText = 'Первый шаг. Познакомься с Лаки и начни свое приключение!';
+                if (desc && i === 2) desc.innerText = 'Разблокируй свой рабочий архетип по кьюар-коржику';
+                if (desc && i === 3) desc.innerText = 'Собери команду союзников';
+                if (desc && i === 4) desc.innerText = 'Встреча с ведущим в реальном мире';
+                if (desc && i === 5) desc.innerText = 'Финал и заслуженные награды';
+                row.querySelector('.pm-icon').innerText = '⚡';
+            } else {
+                row.classList.add('locked');
+                row.querySelector('.pm-icon').innerText = '🔒';
+                kicker.innerText = `0${i} / НЕТ ДОСТУПА`;
+                badge.innerText = 'LOCKED';
+                if (desc) desc.innerText = 'Следующая миссия пока недоступна';
             }
+        }
+
+        const statusPill = document.getElementById('pm-overall-status');
+        if (statusPill) {
+            if (questFinished) statusPill.innerText = 'COMPLETED';
+            else statusPill.innerText = 'IN PROGRESS';
         }
     }
 
