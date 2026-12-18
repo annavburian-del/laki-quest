@@ -218,7 +218,9 @@
         .category-btn:hover { background: rgba(128,128,128,0.2); }
         .category-btn.active { background: var(--accent-cyan); color: #000; border-color: var(--accent-cyan); }
 
-        .shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 25px; }
+        .shop-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+        @media (max-width: 1024px) { .shop-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 600px) { .shop-grid { grid-template-columns: 1fr; } }
         .shop-item { background: var(--glass-bg); backdrop-filter: blur(20px); border-radius: 20px; padding: 20px; text-align: center; border: 1px solid var(--glass-border); display: flex; flex-direction: column; transition: 0.3s; }
         .shop-item:hover { transform: translateY(-5px); border-color: var(--accent-magenta); box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
         
@@ -532,7 +534,7 @@
 
                         <div class="profile-stats">
                             <div class="profile-stat"><span>Ачивки</span><strong id="profile-ach-count">0</strong></div>
-                            <div class="profile-stat"><span>Команда</span><strong id="profile-team">Альфа (автораспределение)</strong></div>
+                            <div class="profile-stat"><span>Команда</span><strong id="profile-team">—</strong></div>
                         </div>
                     </div>
                 </div>
@@ -632,6 +634,23 @@
     </div>
 </div>
 
+<!-- МОДАЛКА КОНТАКТОВ (Сезон 0) -->
+<div id="contacts-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 10000; justify-content: center; align-items: center; backdrop-filter: blur(12px);">
+    <div class="archive-window">
+        <button class="close-modal" onclick="document.getElementById('contacts-modal').style.display='none'">&times;</button>
+        <h2>Сезон 0: Твоя шпаргалка</h2>
+        <h4>Наставник</h4>
+        <p><strong>Мари (@mari_dev)</strong> - твой проводник в мир ФСК. Пиши ей по любым рабочим вопросам, не стесняйся.</p>
+        <h4>IT-поддержка</h4>
+        <p><strong>@it_help</strong> доступы, Wi-Fi, сломался ноутбук? Сюда.</p>
+        <h4>Офис-менеджер</h4>
+        <p><strong>@office_manager</strong> - ручки, блокноты, второй монитор и прочая бытовуха.</p>
+        <h4>HR и адаптация</h4>
+        <p><strong>@hr_fsk</strong> - вопросы по отпуску, больничному и корпоративной культуре.</p>
+        <p style="color: var(--accent-green); font-weight: 600; margin-top: 30px;">Удачи, стажёр! Помни: ты не NPC. Лаки в тебя верит. 🍀</p>
+    </div>
+</div>
+    
 <div id="laki-shop-modal">
     <div class="laki-shop-window">
         <h2>Ой, не хватает XP!</h2>
@@ -680,6 +699,7 @@
     // --- СТАРТ ПРИЛОЖЕНИЯ ---
     function startAsIntern() {
         isIntern = true;
+        document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.add('locked'));
         currentXP = 0;
         userAchievements = []; 
         renderAchievements();
@@ -692,7 +712,7 @@
         document.getElementById('profile-name').innerText = "@intern_01";
         
         document.getElementById('profile-badge').style.display = 'none';
-        document.getElementById('profile-team').innerText = "Альфа (автораспределение)";
+        document.getElementById('profile-team').innerText = "—";
         
         updateLevelUI();
         openTab(null, 'intern-protocol');
@@ -986,18 +1006,18 @@
 
     // --- ЗАДАЧИ ---
       const internTasks = [
-        { id: 1, title: "Написать отчёт за неделю", desc: "Составь краткий список того, что ты сделал за первые дни. Это поможет наставнику оценить твой прогресс.", reward: 5, deadline: "до пятницы" },
-        { id: 2, title: "Подготовить презентацию", desc: "Сделай 3 слайда о себе для знакомства с командой.", reward: 5, deadline: "без дедлайна" },
+        { id: 6, title: "Пройти тест на архетип", desc: 'Узнай, кто ты в команде ФСК. <a href="https://annavburian-del.github.io/index.html/" target="_blank" style="color: var(--accent-cyan); text-decoration: underline;">Пройти тест</a>', reward: 10, deadline: "сегодня" },
+        { id: 7, title: "Выбрать команду", desc: "Найди свою команду по архетипу для совместных квестов.", reward: 10, deadline: "до конца недели" } { id: 1, title: "Написать отчёт за неделю", desc: "Составь краткий список того, что ты сделал за первые дни. Это поможет наставнику оценить твой прогресс.", reward: 5, deadline: "до пятницы" },
         { id: 4, title: "Познакомиться с коллегами", desc: "Напиши кому-нибудь из смежной команды и спроси, чем они занимаются.", reward: 5, deadline: "без дедлайна" },
         { id: 5, title: "Настроить рабочее место", desc: "Обустрой стол так, чтобы было комфортно работать.", reward: 5, deadline: "сегодня" },
-        { id: 6, title: "Пройти тест на архетип", desc: 'Узнай, кто ты в команде ФСК. <a href="https://annavburian-del.github.io/index.html/" target="_blank" style="color: var(--accent-cyan); text-decoration: underline;">Пройти тест</a>', reward: 10, deadline: "сегодня" },
-        { id: 7, title: "Выбрать команду", desc: "Найди свою стаю по архетипу для совместных квестов.", reward: 10, deadline: "до конца недели" }
+        { id: 1, title: "Написать отчёт за неделю", desc: "Составь краткий список того, что ты сделал за первые дни. Это поможет наставнику оценить твой прогресс.", reward: 5, deadline: "до пятницы" },
+        
     ];
 
     const employeeTasks = [
         { id: 11, title: "Закрыть квартальный отчёт", desc: "Свести все метрики по проекту и отправить на проверку Аудитору. Внимание: СИСТЕМА следит за дедлайнами.", reward: 10, deadline: "до 18:00 сегодня" },
         { id: 12, title: "Провести код-ревью", desc: "Проверить ветку стажера, дать развернутый фидбек и не сломать билд.", reward: 30, deadline: "до завтра" },
-        { id: 13, title: "Подготовить презентацию для клиента", desc: "Сделать 10 слайдов о проекте.", reward: 5, deadline: "до конца недели" },
+        { id: 13, title: "Подготовить презентацию для клиента", desc: "Сделать 10 слайдов о проекте.", reward: 5, deadline: "вчера" },
         { id: 14, title: "Спасти планерку", desc: "Провести встречу вместо заболевшего тимлида. Не дать СИСТЕМЕ захватить умы.", reward: 20, deadline: "завтра в 10:00" },
         { id: 15, title: "Найти баг в продакшене", desc: "Легенда гласит, что он существует. Проверь логи.", reward: 50, deadline: "до конца дня" },
         { id: 16, title: "Познакомиться с коллегами", desc: "Даже если ты сеньор, иногда полезно выйти из зоны комфорта и спросить у соседа, где кофе.", reward: 10, deadline: "без дедлайна" }
@@ -1138,7 +1158,7 @@
     const archiveData = {
         0: { title: "Сезон 0: Протокол Стажёра", logline: "Первый день. Ты на пороге компании. СИСТЕМА пытается превратить тебя в NPC с первой минуты. Докажи, что ты не винтик, а будущий Главный Герой.", villain: "СИСТЕМА", desc: "Вводный квиз-адаптация. Закрывает базовые вопросы новичка в игровом формате." },
         1: { title: "Сезон 1: Перехват", logline: "Вы получили сигнал. Офис захвачен. Злодей превращает коллег в бездумных NPC. Соберите команду и докажите, что вы - Главные Герои.", villain: "СИСТЕМА", desc: "Классический квест на сплочение. Игроки разгадывают шифры (QR-коды и записки), находят союзников и сражаются с рутиной." },
-        2: { title: "Сезон 2: Разделение", logline: "Лаки разделился. Или всегда таким был, но притворялся? Интра пытается вас спасти, а Экстра - сломать. Но кто из них настоящий?", villain: "Экстра-Лаки (Админ системы)", desc: "Детективный квест на доверие. Участники получают сообщения от двух разных Лаки. Один подсказывает, второй путает следы." },
+        2: { title: "Сезон 2: Разделение", logline: "Лаки разделился. Или всегда таким был, но притворялся? Интра пытается вас спасти, а Экстра - сломать. Но кто из них настоящий?", villain: "Экстра Лаки", desc: "Детективный квест на доверие. Участники получают сообщения от двух разных Лаки. Один подсказывает, второй путает следы." },
         3: { title: "Сезон 3: Гринч. Демонтаж", logline: "Праздник под угрозой! Бюджет украден, а ёлку хотят снести. Верните новогоднее настроение и спасите офисную вечеринку.", villain: "Гринч", desc: "Новогодний ивент. Злодей развесил по офису наклейки 'Снос' и спрятал чертежи." },
         4: { title: "Сезон 4: Оптимизация", logline: "Идеальный порядок - отсутствие хаоса. Но что, если СИСТЕМА решит, что вы лишний элемент? Докажите, что вы - не просто строчка в отчете.", villain: "Аудитор", desc: "Злодей пытается сократить штат. Игроки находят скрытые уязвимости в системе, нестандартные ходы." },
         5: { title: "Сезон 5: ???", logline: "Данные засекречены Лаки. Скоро.", villain: "Неизвестно", desc: "Совершенно секретный проект." }
@@ -1167,7 +1187,7 @@
             const card = document.createElement('div');
             card.className = 'archive-card';
             card.onclick = () => {
-                if (i === 0 && isIntern) openTab(null, 'intern-protocol');
+                if (i === 0) openContactsModal();
                 else openArchiveModal(i);
             };
             
@@ -1247,14 +1267,12 @@
         { id: 16, name: 'Блокнот "Идеи"', desc: 'Для гениальных мыслей.', price: 150, img: 'notebook2.jpg', cat: 'Офис' },
         { id: 17, name: 'Блокнот "Планы"', desc: 'Для захвата мира.', price: 150, img: 'notebook1.jpg', cat: 'Офис' },
         { id: 18, name: 'Обложка для пропуска', desc: 'Стиль ФСК.', price: 100, img: 'badgecase1.jpg', cat: 'Офис' },
-        { id: 19, name: 'Обложка для пропуска', desc: 'Стиль ФСК.', price: 100, img: 'badgecase2.jpg', cat: 'Офис' },
         { id: 20, name: 'Обложка для пропуска', desc: 'Стиль ФСК.', price: 100, img: 'badgecase3.jpg', cat: 'Офис' },
         { id: 21, name: 'Настенный календарь', desc: 'Планируй квесты на жизнь вперед.', price: 200, img: 'calendar.jpg', cat: 'Офис' },
         { id: 22, name: 'Обложка на паспорт', desc: 'Стильный аксессуар для главного героя.', price: 250, img: 'passport.jpeg', cat: 'Офис' },
 
         // Дом
         { id: 23, name: 'Вязаный корги', desc: 'Два корги примагничиваются!', price: 300, img: 'together.jpg', cat: 'Дом' },
-        { id: 13, name: 'Постер "Панелька"', desc: 'Мотивация на каждый день.', price: 200, img: 'panel.jpg', cat: 'Дом' },
         { id: 24, name: 'Гирлянда', desc: 'Праздник всегда с тобой.', price: 250, img: 'garland.jpg', cat: 'Дом' },
         { id: 25, name: 'Фигурка со светом', desc: 'Свет в конце тоннеля.', price: 700, img: 'figurinewithlighting.jpg', cat: 'Дом' },
         { id: 26, name: 'Антистресс', desc: 'Для тех, кто устал от СИСТЕМЫ.', price: 200, img: 'antistress.jpg', cat: 'Дом' },
@@ -1268,9 +1286,11 @@
         { id: 29, name: 'Брелок', desc: 'Талисман удачи.', price: 150, img: 'brelok.jpg', cat: 'Сувениры' },
         { id: 30, name: 'Право опоздать на 10 мин', desc: 'Один раз. Официально.', price: 400, emoji: '⏰', cat: 'Сувениры' },
         { id: 31, name: 'Право принести идеи шефу', desc: 'Босс обязан выслушать.', price: 600, emoji: '💡', cat: 'Сувениры' },
-        { id: 32, name: 'VIP-кофе с Лаки', desc: '15 минут болтовни.', price: 300, emoji: '☕', cat: 'Сувениры' },
+        { id: 32, name: 'Кофе с амбассадором', desc: 'Амбассадор выслушает вас за чашечкой кофе. 15 минут, чтобы выговориться о дедлайнах и жизни.', price: 300, emoji: '☕', cat: 'Сувениры' },
+        { id: 34, name: 'Экстраверт напрокат', desc: 'Амбассадор поговорит за вас на встрече или созвоне.', price: 500, emoji: '🗣️', cat: 'Сувениры' },
         { id: 33, name: 'Мерч по моей идее', desc: 'Воплотим твой самый безумный корпоративный мерч в жизнь.', price: 2000, emoji: '🌟', cat: 'Сувениры' },
         { id: 12, name: 'Стикерпак "Lucky"', desc: 'Обклей соседа.', price: 150, img: 'stikers.jpg', cat: 'Сувениры' },
+        { id: 13, name: 'Постер "Панелька"', desc: 'Мотивация на каждый день.', price: 200, img: 'panel.jpg', cat: 'Сувениры' },
     ];
 
     let currentShopCategory = 'Все';
@@ -1349,7 +1369,11 @@
     }
 
         // --- СЕКРЕТНЫЙ ФОРУМ ---
-    function openRiddle() {
+   function openRiddle() {
+        if (isIntern && document.getElementById('nav-quest').classList.contains('locked')) {
+            alert('Сначала пройди Протокол Стажёра! 🎓');
+            return;
+        }
         document.getElementById('riddle-modal').style.display = 'flex';
         document.getElementById('riddle-input').focus();
     }
@@ -1380,7 +1404,9 @@
             setTimeout(() => { inputField.style.borderColor = 'var(--glass-border)'; }, 1000);
         }
     }
-
+function openContactsModal() {
+        document.getElementById('contacts-modal').style.display = 'flex';
+    }
     // --- ИНИЦИАЛИЗАЦИЯ ---
     window.onload = () => {
         renderQuiz();
