@@ -576,22 +576,19 @@
             <!-- КВЕСТ -->
             <div id="quest" class="tab-content active">
 
-                 <!-- ШАГ 0: HERO -->
-    <div class="q-step active" id="q-step-0">
-        <div class="q-hero">
-            <div class="q-hero-gif-wrap">
-                <img src="gifka.gif" alt="MYSTERY CORGI" class="q-hero-gif">
-            </div>
-            <h1>THE MAIN CHARACTER ERA</h1>
-            <p class="q-hero-text" id="hero-text-1">
-                Система решила, что твоя роль — просто выполнять задачи. Но кто сказал, что ты не сможешь стать <strong>главным героем</strong>?
-            </p>
-            <p class="q-hero-text" id="hero-text-2">
-                От вас нужно только любопытство. А в конце все, кто дойдёт, получат памятные призы.
-            </p>
-            <button class="q-hero-btn" id="hero-btn" onclick="goToStep(1)">Выйти из режима NPC</button>
-        </div>
-    </div>
+                              <!-- ШАГ 0: HERO -->
+                <div class="q-step active" id="q-step-0">
+                    <div class="q-hero">
+                        <div class="q-hero-gif-wrap">
+                            <img src="gifka.gif" alt="MYSTERY CORGI" class="q-hero-gif">
+                        </div>
+                        <h1>THE MAIN CHARACTER ERA</h1>
+                        <p class="q-hero-text">
+                            Система решила, что твоя роль - просто выполнять задачи. Но кто сказал, что ты не сможешь стать <strong>главным героем</strong>?
+                        </p>
+                        <button class="q-hero-btn" onclick="goToStep(1)">Выйти из режима NPC</button>
+                    </div>
+                </div>
 
                 <!-- ШАГ 1: ПРИВЕТ, Я ЛАКИ -->
                 <div class="q-step" id="q-step-1">
@@ -1107,7 +1104,7 @@
     }
 
     // --- СТАРТ ПРИЛОЖЕНИЯ ---
-       function startAsIntern() {
+           function startAsIntern() {
         isIntern = true;
         document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.add('locked'));
         currentXP = 0;
@@ -1126,17 +1123,11 @@
         document.getElementById('profile-badge').style.display = 'none';
         document.getElementById('profile-team').innerText = "—";
 
-        document.getElementById('hero-text-1').innerHTML = 'Система решила, что твоя роль — просто выполнять задачи. Но кто сказал, что ты не сможешь стать <strong>главным героем</strong>?';
-        document.getElementById('hero-text-2').innerHTML = 'От вас нужно только любопытство. А в конце все, кто дойдёт, получат памятные призы.';
-        const hb = document.getElementById('hero-btn');
-        hb.innerText = 'Выйти из режима NPC';
-        hb.onclick = () => goToStep(1);
-
         updateLevelUI();
         openTab(null, 'intern-protocol');
     }
 
-    function startAsEmployee() {
+       function startAsEmployee() {
         isIntern = false;
         currentXP = 3256;
         userAchievements = [
@@ -1160,15 +1151,9 @@
         document.getElementById('profile-badge').innerText = 'ВОИН';
         document.getElementById('profile-team').innerText = "Альфа";
 
-        const heroText = document.querySelector('#q-step-0 .q-hero-text');
-        if (heroText) heroText.innerHTML = 'Ты уже сотрудник, все испытания пройдены. Ты молодец! Продолжай в том же духе.';
-        const hb = document.querySelector('#q-step-0 .q-hero-btn');
-        if (hb) { hb.innerText = 'К миссиям →'; hb.onclick = () => goToStep(3); }
-        
         updateLevelUI();
         document.querySelectorAll('.nav-btn.locked').forEach(btn => btn.classList.remove('locked'));
         renderTasks();
-        renderArchive();
         openTab(null, 'tasks');
     }
 
