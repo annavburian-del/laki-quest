@@ -329,7 +329,7 @@
         .final-input:focus { border-color: var(--accent-cyan); box-shadow: 0 0 25px rgba(6, 182, 212, 0.3); }
 
         #sad-laki-screen {
-            display: none !important; 
+            display: none;
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
             background: #050505; z-index: 9999; flex-direction: column; justify-content: center; align-items: center; text-align: center;
         }
@@ -362,436 +362,188 @@
     --q-cream: #FFF0D4;
     --q-blue: #4E7CC5;
     color: var(--q-navy);
+    scroll-margin-top: 90px;
 }
+
+.q-step { display: none; }
+.q-step.active { display: block; animation: fadeIn 0.4s ease; }
 
 /* Hero */
 .q-hero {
-    background: linear-gradient(160deg, #838abd 0%, #4E7CC5 55%, #17224d 100%);
+    background: #838abd;
     border-radius: 28px;
-    padding: 40px 30px 50px;
+    padding: 40px 30px 45px;
     text-align: center;
     color: #fff;
-    margin-bottom: 30px;
-    box-shadow: 0 20px 45px rgba(23, 34, 77, 0.35);
+    margin-bottom: 20px;
+    box-shadow: 0 18px 40px rgba(23, 34, 77, 0.25);
 }
-.q-hero-gif-wrap {
-    display: flex;
-    justify-content: center;
-    margin-bottom: 15px;
-}
-.q-hero-gif {
-    max-height: 240px;
-    max-width: 100%;
-    border-radius: 16px;
-    image-rendering: pixelated;
-    transition: opacity 0.4s ease;
-}
+.q-hero-gif-wrap { display: flex; justify-content: center; margin-bottom: 14px; }
+.q-hero-gif { max-height: 230px; max-width: 100%; border-radius: 16px; image-rendering: pixelated; }
 .q-hero h1 {
-    font-size: 42px;
-    font-weight: 800;
-    letter-spacing: 2px;
-    margin: 10px 0 16px;
-    color: #fff;
-    text-transform: uppercase;
+    font-size: 42px; font-weight: 800; letter-spacing: 2px;
+    margin: 10px 0 16px; color: #fff; text-transform: uppercase;
 }
 .q-hero-text {
-    max-width: 760px;
-    margin: 0 auto 16px;
-    font-size: 18px;
-    line-height: 1.6;
-    color: #e9f4fd;
+    max-width: 760px; margin: 0 auto 14px; font-size: 18px;
+    line-height: 1.6; color: #e9f4fd;
 }
 .q-hero-text strong { color: #FFF0D4; }
 .q-hero-btn {
-    background: var(--q-navy);
-    color: #e9f4fd;
-    border: 2px solid #bea883;
-    padding: 15px 38px;
-    border-radius: 40px;
-    font-weight: 800;
-    font-size: 16px;
-    cursor: pointer;
-    transition: 0.3s;
-    margin-top: 10px;
+    background: var(--q-navy); color: #e9f4fd;
+    border: none; padding: 16px 40px; border-radius: 40px;
+    font-weight: 800; font-size: 16px; cursor: pointer;
+    transition: 0.25s; margin-top: 12px;
 }
-.q-hero-btn:hover {
-    background: var(--q-orange);
-    border-color: var(--q-orange);
-    color: #fff;
-    transform: translateY(-2px);
-}
+.q-hero-btn:hover { background: var(--q-orange); color: #fff; transform: translateY(-2px); }
 
-/* Диагностика (ползунки) */
+/* Диагностика */
 .q-diag {
-    background: #e9f4fd;
-    border-radius: 24px;
-    padding: 35px;
-    margin-bottom: 30px;
-    display: grid;
-    grid-template-columns: 1.4fr 1fr;
-    gap: 30px;
-    border: 1px solid rgba(23,34,77,0.12);
+    background: #e9f4fd; border-radius: 24px; padding: 35px;
+    margin-bottom: 20px; display: grid; grid-template-columns: 1.35fr 1fr;
+    gap: 30px; border: 1px solid rgba(23,34,77,0.1);
 }
 .q-diag h2 {
-    font-size: 28px;
-    font-weight: 800;
-    color: #17224d;
-    margin: 0 0 10px;
-    text-transform: uppercase;
+    font-size: 28px; font-weight: 800; color: #17224d;
+    margin: 0 0 10px; text-transform: uppercase; line-height: 1.2;
 }
-.q-diag-sub {
-    color: #4b5675;
-    font-size: 15px;
-    margin-bottom: 25px;
-}
-.q-slider-block {
-    border-top: 2px solid #17224d;
-    padding-top: 18px;
-    margin-bottom: 22px;
-}
-.q-slider-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 10px;
-}
-.q-slider-title {
-    font-weight: 800;
-    font-size: 18px;
-    text-transform: uppercase;
-    color: #17224d;
-}
+.q-diag-sub { color: #4b5675; font-size: 15px; margin-bottom: 24px; }
+.q-slider-block { border-top: 2px solid #17224d; padding-top: 16px; margin-bottom: 22px; }
+.q-slider-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.q-slider-title { font-weight: 800; font-size: 18px; text-transform: uppercase; color: #17224d; }
 .q-slider-val {
-    background: #fff;
-    border: 1px solid #17224d;
-    color: #17224d;
-    font-weight: 800;
-    padding: 3px 10px;
-    border-radius: 6px;
-    font-size: 14px;
+    background: #fff; border: 1px solid #17224d; color: #17224d;
+    font-weight: 800; padding: 3px 10px; border-radius: 6px; font-size: 14px;
 }
 .q-range {
-    -webkit-appearance: none;
-    appearance: none;
-    width: 100%;
-    height: 8px;
-    border-radius: 10px;
+    -webkit-appearance: none; appearance: none; width: 100%; height: 8px;
+    border-radius: 10px; outline: none; cursor: pointer;
     background: linear-gradient(90deg, #4E7CC5 var(--p, 50%), #d7e1f0 var(--p, 50%));
-    outline: none;
-    cursor: pointer;
 }
 .q-range::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    width: 22px; height: 22px;
-    border-radius: 6px;
-    background: #fff;
-    border: 2px solid #17224d;
-    box-shadow: 0 2px 6px rgba(23,34,77,0.25);
-    cursor: pointer;
+    -webkit-appearance: none; width: 20px; height: 20px; border-radius: 5px;
+    background: #fff; border: 2px solid #17224d; cursor: pointer;
+    box-shadow: 0 2px 5px rgba(23,34,77,0.25);
 }
 .q-range::-moz-range-thumb {
-    width: 22px; height: 22px;
-    border-radius: 6px;
-    background: #fff;
-    border: 2px solid #17224d;
-}
+    width: 20px; height: 20px; border-radius: 5px;
+    background: #fff; border: 2px solid #17224d; cursor: pointer;
 }
 .q-slider-labels {
-    display: flex;
-    justify-content: space-between;
-    font-size: 12px;
-    color: #5b6788;
-    margin-top: 4px;
+    display: flex; justify-content: space-between; gap: 12px;
+    width: 100%; font-size: 12px; color: #5b6788; margin-top: 6px;
 }
 .q-slider-desc {
-    font-size: 14px;
-    font-weight: 600;
-    color: #17224d;
-    margin-top: 8px;
-    display: flex;
-    align-items: center;
-    gap: 6px;
+    font-size: 14px; font-weight: 700; color: #17224d;
+    margin-top: 8px; display: flex; align-items: center; gap: 6px;
 }
-.q-slider-desc::before {
-    content: "•";
-    color: #4E7CC5;
-    font-size: 20px;
-}
+.q-slider-desc::before { content: "•"; color: #4E7CC5; font-size: 18px; }
+
 .q-diag-card {
-    background: #17224d;
-    border-radius: 20px;
-    padding: 30px 25px;
-    color: #e9f4fd;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
+    background: #17224d; border-radius: 20px; padding: 26px 22px;
+    color: #e9f4fd; display: flex; flex-direction: column;
+    justify-content: center; align-items: center; text-align: center;
 }
-.q-ring-wrap {
-    position: relative;
-    width: 150px;
-    height: 150px;
-    margin-bottom: 16px;
-}
-.q-ring-svg {
-    transform: rotate(-90deg);
-    width: 150px;
-    height: 150px;
-}
-.q-ring-bg { fill: none; stroke: #2a3768; stroke-width: 12; }
-.q-ring-fg { fill: none; stroke: #4E7CC5; stroke-width: 12; stroke-linecap: round; transition: stroke-dashoffset 0.4s ease; }
+.q-ring-wrap { position: relative; width: 140px; height: 140px; margin-bottom: 12px; }
+.q-ring-svg { transform: rotate(-90deg); width: 140px; height: 140px; }
+.q-ring-bg { fill: none; stroke: #2a3768; stroke-width: 11; }
+.q-ring-fg { fill: none; stroke: #4E7CC5; stroke-width: 11; stroke-linecap: round; transition: stroke-dashoffset 0.35s ease; }
 .q-ring-num {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 44px;
-    font-weight: 800;
-    color: #fff;
+    position: absolute; inset: 0; display: flex; align-items: center;
+    justify-content: center; font-size: 42px; font-weight: 800; color: #fff;
 }
-.q-diag-card-label { font-size: 13px; color: #838abd; margin-bottom: 8px; }
-.q-diag-card-status { font-size: 28px; font-weight: 800; color: #4E7CC5; margin: 0 0 10px; }
-.q-diag-card-desc { font-size: 14px; color: #e9f4fd; line-height: 1.5; margin-bottom: 20px; }
+.q-diag-card-label { font-size: 13px; color: #838abd; margin-bottom: 6px; }
+.q-diag-card-status { font-size: 26px; font-weight: 800; color: #4E7CC5; margin: 0 0 8px; }
+.q-diag-card-desc { font-size: 14px; color: #e9f4fd; line-height: 1.5; margin-bottom: 18px; }
 .q-reset-btn {
-    background: transparent;
-    border: 2px solid #838abd;
-    color: #e9f4fd;
-    padding: 10px 22px;
-    border-radius: 10px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: 0.2s;
+    background: transparent; border: 2px solid #5b6788; color: #e9f4fd;
+    padding: 10px 20px; border-radius: 10px; font-weight: 700; cursor: pointer;
 }
 .q-reset-btn:hover { border-color: #ec5a12; color: #FFF0D4; }
 
 /* Дорожная карта 4 шага */
 .q-roadmap {
-    background: #FFF0D4;
-    border-radius: 24px;
-    padding: 35px;
-    margin-bottom: 30px;
-    color: #17224d;
+    background: #FFF0D4; border-radius: 24px; padding: 34px;
+    margin-bottom: 20px; color: #17224d;
 }
-.q-roadmap h2 {
-    font-size: 30px;
-    font-weight: 800;
-    margin: 0 0 6px;
-}
-.q-roadmap-sub { color: #5c5540; margin-bottom: 25px; font-size: 15px; }
-.q-step {
-    background: #fff;
-    border-radius: 18px;
-    padding: 22px 26px;
-    display: flex;
-    align-items: center;
-    gap: 25px;
-    margin-bottom: 16px;
+.q-roadmap h2 { font-size: 30px; font-weight: 800; margin: 0 0 6px; line-height: 1.15; }
+.q-roadmap-sub { color: #5c5540; margin-bottom: 22px; font-size: 15px; }
+.q-step-card {
+    background: #fff; border-radius: 18px; padding: 20px 24px;
+    display: flex; align-items: center; gap: 22px; margin-bottom: 14px;
     border: 1px solid rgba(23,34,77,0.08);
-    transition: 0.3s;
 }
-.q-step-num {
-    font-size: 46px;
-    font-weight: 800;
-    color: #17224d;
-    min-width: 65px;
-}
-.q-step-body h4 {
-    margin: 0 0 6px;
-    font-size: 20px;
-    font-weight: 800;
-    text-transform: uppercase;
-}
-.q-step-body p { margin: 0 0 10px; font-size: 14px; color: #44506b; }
+.q-step-num { font-size: 44px; font-weight: 800; color: #17224d; min-width: 60px; }
+.q-step-body h4 { margin: 0 0 5px; font-size: 20px; font-weight: 800; text-transform: uppercase; }
+.q-step-body p { margin: 0 0 8px; font-size: 14px; color: #44506b; }
 .q-step-pill {
-    display: inline-block;
-    font-size: 12px;
-    font-weight: 700;
-    padding: 4px 12px;
-    border-radius: 20px;
-    background: #e9f4fd;
-    color: #17224d;
-    border: 1px solid #4E7CC5;
+    display: inline-block; font-size: 12px; font-weight: 700;
+    padding: 4px 12px; border-radius: 20px;
+    background: #e9f4fd; color: #17224d; border: 1px solid #4E7CC5;
 }
-.q-step.done .q-step-pill { background: #d7f5e7; border-color: #10b981; color: #065f46; }
-.q-step.active .q-step-num { color: #ec5a12; }
+.q-step-card.done .q-step-pill { background: #d7f5e7; border-color: #10b981; color: #065f46; }
+.q-step-card.active .q-step-num { color: #ec5a12; }
 
-/* Миссии (тёмный блок) */
+/* Обёртка миссий */
 .q-missions {
-    background: #17224d;
-    border-radius: 24px;
-    padding: 35px 30px;
-    color: #e9f4fd;
-    border: 1px solid #bea883;
+    background: #17224d; border-radius: 24px; padding: 32px 28px;
+    color: #e9f4fd; border: 1px solid #bea883; margin-bottom: 20px;
 }
-.q-missions-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    margin-bottom: 18px;
-    flex-wrap: wrap;
-    gap: 10px;
-}
-.q-missions-kicker {
-    font-size: 12px;
-    letter-spacing: 1px;
-    color: #838abd;
-    text-transform: uppercase;
-}
-.q-missions h2 {
-    margin: 4px 0 4px;
-    font-size: 30px;
-    font-weight: 800;
-    color: #fff;
-    background: none;
-    -webkit-text-fill-color: #fff;
-}
+.q-missions-header { margin-bottom: 14px; }
+.q-missions-kicker { font-size: 12px; letter-spacing: 1px; color: #838abd; text-transform: uppercase; }
+.q-missions h2 { margin: 4px 0; font-size: 28px; font-weight: 800; color: #fff; }
 .q-missions-sub { color: #838abd; font-size: 14px; }
 .q-progress-label {
-    display: flex;
-    justify-content: space-between;
-    font-weight: 800;
-    font-size: 15px;
-    margin-bottom: 8px;
-    color: #FFF0D4;
+    display: flex; justify-content: space-between; font-weight: 800;
+    font-size: 14px; margin: 14px 0 6px; color: #FFF0D4;
 }
 .q-progress-track {
-    width: 100%;
-    height: 14px;
-    background: #2a3768;
-    border-radius: 20px;
-    overflow: hidden;
-    margin-bottom: 28px;
+    width: 100%; height: 12px; background: #2a3768;
+    border-radius: 20px; overflow: hidden; margin-bottom: 22px;
 }
 .q-progress-fill {
-    height: 100%;
-    width: 10%;
+    height: 100%; width: 10%;
     background: linear-gradient(90deg, #bea883, #FFF0D4);
-    border-radius: 20px;
-    transition: width 0.4s ease;
+    border-radius: 20px; transition: width 0.4s ease;
 }
 
-/* Карточка миссии / слайд */
-.q-mission {
-    background: rgba(233, 244, 253, 0.05);
-    border: 1px solid rgba(190, 168, 131, 0.35);
-    border-radius: 18px;
-    margin-bottom: 14px;
-    overflow: hidden;
-    transition: 0.3s;
-}
-.q-mission-head {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    padding: 18px 22px;
-    cursor: pointer;
-}
-.q-mission-icon {
-    width: 52px;
-    height: 52px;
-    border-radius: 14px;
-    background: #bea883;
-    color: #17224d;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 24px;
-    font-weight: 800;
-    flex-shrink: 0;
-}
-.q-mission.locked .q-mission-icon { background: #3a4775; color: #838abd; }
-.q-mission-meta { flex: 1; }
-.q-mission-kicker { font-size: 12px; color: #bea883; text-transform: uppercase; letter-spacing: 1px; }
-.q-mission-title { font-size: 20px; font-weight: 800; color: #fff; margin: 2px 0; }
-.q-mission-desc-short { font-size: 13px; color: #838abd; }
-.q-mission-badge {
-    padding: 6px 14px;
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: 800;
-    text-transform: uppercase;
-    background: #bea883;
-    color: #17224d;
-}
-.q-mission.locked .q-mission-badge { background: #2a3768; color: #838abd; }
-.q-mission.done .q-mission-badge { background: #10b981; color: #062f22; }
-
-.q-mission-body {
-    display: none;
-    padding: 10px 25px 30px;
-    border-top: 1px solid rgba(190, 168, 131, 0.25);
-    background: rgba(9, 14, 34, 0.35);
-}
-.q-mission.active .q-mission-body { display: block; }
+/* Тело миссии-слайда */
 .q-mission-body p {
-    color: #e9f4fd;
-    font-size: 17px;
-    line-height: 1.65;
-    text-align: center;
-    max-width: 820px;
-    margin: 0 auto 16px;
+    color: #e9f4fd; font-size: 17px; line-height: 1.65;
+    text-align: center; max-width: 820px; margin: 0 auto 14px;
 }
 .q-mission-body .img-wrapper {
-    background: #0e1530;
-    border-color: #bea883;
-    margin: 20px auto;
+    background: #0e1530; border: 1px solid #bea883;
+    margin: 18px auto; border-radius: 16px; overflow: hidden;
+    display: flex; justify-content: center; align-items: center; max-width: 720px;
 }
+.q-mission-body .img-wrapper img { max-width: 100%; max-height: 380px; object-fit: contain; display: block; }
 .q-mission-body .controls {
-    border-top-color: rgba(190, 168, 131, 0.25);
+    display: flex; justify-content: space-between; gap: 15px;
+    margin-top: 26px; padding-top: 20px;
+    border-top: 1px solid rgba(190, 168, 131, 0.3);
 }
+
 .q-btn-orange {
-    background: #ec5a12;
-    color: #fff;
-    border: none;
-    padding: 14px 34px;
-    border-radius: 30px;
-    font-weight: 800;
-    cursor: pointer;
-    text-transform: uppercase;
-    font-size: 14px;
-    transition: 0.25s;
+    background: #ec5a12; color: #fff; border: none;
+    padding: 13px 32px; border-radius: 30px; font-weight: 800;
+    cursor: pointer; text-transform: uppercase; font-size: 13px;
+    transition: 0.2s;
 }
 .q-btn-orange:hover { background: #d44a08; transform: translateY(-2px); }
 .q-btn-navy {
-    background: #17224d;
-    color: #FFF0D4;
-    border: 2px solid #bea883;
-    padding: 13px 30px;
-    border-radius: 30px;
-    font-weight: 800;
-    cursor: pointer;
-    text-transform: uppercase;
-    font-size: 14px;
+    background: #17224d; color: #FFF0D4; border: 2px solid #bea883;
+    padding: 12px 28px; border-radius: 30px; font-weight: 800;
+    cursor: pointer; text-transform: uppercase; font-size: 13px;
+    text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
 }
 .q-btn-navy:hover { border-color: #ec5a12; color: #fff; }
 
-/* Тайное приглашение внутри 4 миссии */
-.q-invite-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-    align-items: center;
-    margin: 18px 0;
-}
-.q-invite-card {
-    background: #FFF0D4;
-    color: #17224d;
-    border-radius: 18px;
-    padding: 22px;
-    text-align: left;
-    border: 2px solid #bea883;
-}
-.q-invite-card h4 { margin: 0 0 12px; font-size: 18px; font-weight: 800; color: #17224d; }
-.q-invite-row { margin-bottom: 10px; font-size: 15px; }
-.q-invite-row span { display: block; font-size: 11px; text-transform: uppercase; color: #6b5f46; font-weight: 700; }
-.q-invite-card img { width: 100%; border-radius: 12px; margin-top: 10px; }
-
 @media (max-width: 900px) {
-    .q-diag { grid-template-columns: 1fr; }
-    .q-invite-grid { grid-template-columns: 1fr; }
+    .q-diag { grid-template-columns: 1fr; padding: 22px; }
     .q-hero h1 { font-size: 30px; }
+    .q-roadmap, .q-missions { padding: 22px 18px; }
+    .q-step-card { flex-direction: column; align-items: flex-start; gap: 10px; }
 }
         
     </style>
@@ -855,275 +607,287 @@
 
         <div class="container">
             
-            <!-- КВЕСТ -->
+           <!-- КВЕСТ -->
 <div id="quest" class="tab-content active">
 
-    <!-- 1. HERO / ЭКСПОЗИЦИЯ -->
-    <div class="q-hero">
-        <div class="q-hero-gif-wrap">
-            <img src="gifka.gif" id="heroGif" alt="MYSTERY CORGI" class="q-hero-gif">
-        </div>
-        <h1>THE MAIN CHARACTER ERA</h1>
-        <p class="q-hero-text">
-            Система решила, что твоя роль — просто выполнять задачи. Но кто сказал, что ты не сможешь стать <strong>главным героем</strong>?
-        </p>
-        <p class="q-hero-text">
-            Привет, я <strong>Лаки</strong>. В нашем мире завёлся Злодей, который превращает людей в <strong>NPC</strong> — тех, кто живёт по расписанию, закрывает задачи и не замечает, что рядом есть жизнь. Я нашёл способ дать отпор, но в одиночку не справлюсь. Мне нужна команда!
-        </p>
-        <p class="q-hero-text">
-            От вас нужно только любопытство. А в конце все, кто дойдёт, получат памятные призы.
-        </p>
-        <button class="q-hero-btn" onclick="scrollToDiag()">Выйти из режима NPC</button>
-    </div>
-
-    <!-- 2. ДИАГНОСТИКА / ПОЛЗУНКИ -->
-    <div class="q-diag" id="q-diag-section">
-        <div>
-            <h2>Насколько ты готов выйти из системы?</h2>
-            <p class="q-diag-sub">Три параметра описывают твой игровой профиль. Двигай ползунки — система пересчитает готовность на лету.</p>
-
-            <div class="q-slider-block">
-                <div class="q-slider-head">
-                    <span class="q-slider-title">Гибкость</span>
-                    <span class="q-slider-val" id="val-flex">50 %</span>
-                </div>
-                <input type="range" min="0" max="100" value="50" class="q-range" id="sl-flex" oninput="updateDiagnostics()">
-                <div class="q-slider-labels"><span>Лучше по привычке</span><span>Хочу попробовать всё</span></div>
-                <div class="q-slider-desc" id="desc-flex">Иногда сворачиваю с маршрута</div>
+    <!-- ШАГ 0: HERO -->
+    <div class="q-step active" id="q-step-0">
+        <div class="q-hero">
+            <div class="q-hero-gif-wrap">
+                <img src="gifka.gif" alt="MYSTERY CORGI" class="q-hero-gif">
             </div>
-
-            <div class="q-slider-block">
-                <div class="q-slider-head">
-                    <span class="q-slider-title">Командный дух</span>
-                    <span class="q-slider-val" id="val-team">50 %</span>
-                </div>
-                <input type="range" min="0" max="100" value="50" class="q-range" id="sl-team" oninput="updateDiagnostics()">
-                <div class="q-slider-labels"><span>Сам по себе</span><span>Вместе веселее</span></div>
-                <div class="q-slider-desc" id="desc-team">Иногда захожу в голосовой чат</div>
-            </div>
-
-            <div class="q-slider-block">
-                <div class="q-slider-head">
-                    <span class="q-slider-title">Инициативность</span>
-                    <span class="q-slider-val" id="val-init">50 %</span>
-                </div>
-                <input type="range" min="0" max="100" value="50" class="q-range" id="sl-init" oninput="updateDiagnostics()">
-                <div class="q-slider-labels"><span>Жду задания</span><span>Создаю возможности</span></div>
-                <div class="q-slider-desc" id="desc-init">Подхвачу, если заметят</div>
-            </div>
-        </div>
-
-        <div class="q-diag-card">
-            <div class="q-ring-wrap">
-                <svg class="q-ring-svg" viewBox="0 0 150 150">
-                    <circle class="q-ring-bg" cx="75" cy="75" r="62"></circle>
-                    <circle class="q-ring-fg" id="diag-ring" cx="75" cy="75" r="62" stroke-dasharray="389.6" stroke-dashoffset="194.8"></circle>
-                </svg>
-                <div class="q-ring-num" id="diag-num">50</div>
-            </div>
-            <div class="q-diag-card-label">Готовность к выходу из системы</div>
-            <h3 class="q-diag-card-status" id="diag-status">На пороге</h3>
-            <p class="q-diag-card-desc" id="diag-desc">Ты замечаешь, когда игра перестаёт быть выбором. Обычно хватает одного осознанного переключения — и система закрывается. Даже если пока не готов — не страшно, поможем!</p>
-            <button class="q-reset-btn" onclick="resetDiagnostics()">Сбросить параметры</button>
+            <h1>THE MAIN CHARACTER ERA</h1>
+            <p class="q-hero-text">
+                Система решила, что твоя роль — просто выполнять задачи. Но кто сказал, что ты не сможешь стать <strong>главным героем</strong>?
+            </p>
+            <p class="q-hero-text">
+                Привет, я <strong>Лаки</strong>. В нашем мире завёлся Злодей, который превращает людей в <strong>NPC</strong> — тех, кто живёт по расписанию, закрывает задачи и не замечает, что рядом есть жизнь. Я нашёл способ дать отпор, но в одиночку не справлюсь. Мне нужна команда!
+            </p>
+            <p class="q-hero-text">
+                От вас нужно только любопытство. А в конце все, кто дойдёт, получат памятные призы.
+            </p>
+            <button class="q-hero-btn" onclick="goToStep(1)">Выйти из режима NPC</button>
         </div>
     </div>
 
-    <!-- 3. ДОРОЖНАЯ КАРТА (4 ШАГА) -->
-    <div class="q-roadmap">
-        <h2>Четыре шага: от знакомства до битвы</h2>
-        <p class="q-roadmap-sub">План Лаки для победы над Системой!</p>
-
-        <div class="q-step active" id="road-step-1">
-            <div class="q-step-num">01</div>
-            <div class="q-step-body">
-                <h4>Знакомство</h4>
-                <p>Создай своего персонажа, найди свою роль и познакомься с другими участниками.</p>
-                <span class="q-step-pill" id="road-pill-1">7 дней, доступен</span>
-            </div>
-        </div>
-
-        <div class="q-step" id="road-step-2">
-            <div class="q-step-num">02</div>
-            <div class="q-step-body">
-                <h4>Пробуждение</h4>
-                <p>Выйди за пределы привычного сценария и разблокируй свой архетип.</p>
-                <span class="q-step-pill" id="road-pill-2">Закрыто до шага 01</span>
-            </div>
-        </div>
-
-        <div class="q-step" id="road-step-3">
-            <div class="q-step-num">03</div>
-            <div class="q-step-body">
-                <h4>Объединение</h4>
-                <p>Найди союзников. Впереди испытание, которое не пройти в одиночку.</p>
-                <span class="q-step-pill" id="road-pill-3">Закрыто до шага 02</span>
-            </div>
-        </div>
-
-        <div class="q-step" id="road-step-4">
-            <div class="q-step-num">04</div>
-            <div class="q-step-body">
-                <h4>Финальный уровень</h4>
-                <p>Последнее испытание. Время встретиться лицом к лицу с Системой и ведущим!</p>
-                <span class="q-step-pill" id="road-pill-4">Закрыто до шага 03</span>
-            </div>
-        </div>
-    </div>
-
-    <!-- 4. МИССИИ (5 СЛАЙДОВ) -->
-    <div class="q-missions">
-        <div class="q-missions-header">
+    <!-- ШАГ 1: ДИАГНОСТИКА -->
+    <div class="q-step" id="q-step-1">
+        <div class="q-diag" id="q-diag-section">
             <div>
+                <h2>Насколько ты готов выйти из системы?</h2>
+                <p class="q-diag-sub">Три параметра описывают твой игровой профиль. Двигай ползунки — система пересчитает готовность на лету.</p>
+
+                <div class="q-slider-block">
+                    <div class="q-slider-head">
+                        <span class="q-slider-title">Гибкость</span>
+                        <span class="q-slider-val" id="val-flex">50 %</span>
+                    </div>
+                    <input type="range" min="0" max="100" value="50" class="q-range" id="sl-flex" oninput="updateDiagnostics()">
+                    <div class="q-slider-labels"><span>Лучше по привычке</span><span>Хочу попробовать всё</span></div>
+                    <div class="q-slider-desc" id="desc-flex">Иногда сворачиваю с маршрута</div>
+                </div>
+
+                <div class="q-slider-block">
+                    <div class="q-slider-head">
+                        <span class="q-slider-title">Командный дух</span>
+                        <span class="q-slider-val" id="val-team">50 %</span>
+                    </div>
+                    <input type="range" min="0" max="100" value="50" class="q-range" id="sl-team" oninput="updateDiagnostics()">
+                    <div class="q-slider-labels"><span>Сам по себе</span><span>Вместе веселее</span></div>
+                    <div class="q-slider-desc" id="desc-team">Иногда захожу в голосовой чат</div>
+                </div>
+
+                <div class="q-slider-block">
+                    <div class="q-slider-head">
+                        <span class="q-slider-title">Инициативность</span>
+                        <span class="q-slider-val" id="val-init">50 %</span>
+                    </div>
+                    <input type="range" min="0" max="100" value="50" class="q-range" id="sl-init" oninput="updateDiagnostics()">
+                    <div class="q-slider-labels"><span>Жду задания</span><span>Создаю возможности</span></div>
+                    <div class="q-slider-desc" id="desc-init">Подхвачу, если заметят</div>
+                </div>
+            </div>
+
+            <div class="q-diag-card">
+                <div class="q-ring-wrap">
+                    <svg class="q-ring-svg" viewBox="0 0 150 150">
+                        <circle class="q-ring-bg" cx="75" cy="75" r="62"></circle>
+                        <circle class="q-ring-fg" id="diag-ring" cx="75" cy="75" r="62" stroke-dasharray="389.6" stroke-dashoffset="194.8"></circle>
+                    </svg>
+                    <div class="q-ring-num" id="diag-num">50</div>
+                </div>
+                <div class="q-diag-card-label">Готовность к выходу из системы</div>
+                <h3 class="q-diag-card-status" id="diag-status">На пороге</h3>
+                <p class="q-diag-card-desc" id="diag-desc">Ты замечаешь, когда игра перестаёт быть выбором. Обычно хватает одного осознанного переключения — и система закрывается. Даже если пока не готов — не страшно, поможем!</p>
+                <button class="q-reset-btn" onclick="resetDiagnostics()">Сбросить параметры</button>
+            </div>
+        </div>
+
+        <div class="controls" style="border:none; padding-top:0;">
+            <button class="q-btn-navy" onclick="goToStep(0)">Назад</button>
+            <button class="q-btn-orange" onclick="goToStep(2)">Далее</button>
+        </div>
+    </div>
+
+    <!-- ШАГ 2: ДОРОЖНАЯ КАРТА -->
+    <div class="q-step" id="q-step-2">
+        <div class="q-roadmap">
+            <h2>Четыре шага: от знакомства до битвы</h2>
+            <p class="q-roadmap-sub">План Лаки для победы над Системой!</p>
+
+            <div class="q-step-card active" id="road-step-1">
+                <div class="q-step-num">01</div>
+                <div class="q-step-body">
+                    <h4>Знакомство</h4>
+                    <p>Создай своего персонажа, найди свою роль и познакомься с другими участниками.</p>
+                    <span class="q-step-pill" id="road-pill-1">7 дней, доступен</span>
+                </div>
+            </div>
+
+            <div class="q-step-card" id="road-step-2">
+                <div class="q-step-num">02</div>
+                <div class="q-step-body">
+                    <h4>Пробуждение</h4>
+                    <p>Выйди за пределы привычного сценария и разблокируй свой архетип.</p>
+                    <span class="q-step-pill" id="road-pill-2">Закрыто до шага 01</span>
+                </div>
+            </div>
+
+            <div class="q-step-card" id="road-step-3">
+                <div class="q-step-num">03</div>
+                <div class="q-step-body">
+                    <h4>Объединение</h4>
+                    <p>Найди союзников. Впереди испытание, которое не пройти в одиночку.</p>
+                    <span class="q-step-pill" id="road-pill-3">Закрыто до шага 02</span>
+                </div>
+            </div>
+
+            <div class="q-step-card" id="road-step-4">
+                <div class="q-step-num">04</div>
+                <div class="q-step-body">
+                    <h4>Финальный уровень</h4>
+                    <p>Последнее испытание. Время встретиться лицом к лицу с Системой и ведущим!</p>
+                    <span class="q-step-pill" id="road-pill-4">Закрыто до шага 03</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls" style="border:none; padding-top:0;">
+            <button class="q-btn-navy" onclick="goToStep(1)">Назад</button>
+            <button class="q-btn-orange" onclick="goToStep(3)">К миссиям →</button>
+        </div>
+    </div>
+
+    <!-- ШАГ 3: МИССИЯ 01 -->
+    <div class="q-step" id="q-step-3">
+        <div class="q-missions">
+            <div class="q-missions-header">
                 <div class="q-missions-kicker">THE MAIN CHARACTER ERA / МИССИЯ 01</div>
                 <h2>ТВОЙ ПУТЬ НАЧИНАЕТСЯ ЗДЕСЬ</h2>
                 <div class="q-missions-sub">Каждая миссия приближает тебя к новому уровню</div>
             </div>
-        </div>
-
-        <div class="q-progress-label">
-            <span>ОБЩИЙ ПРОГРЕСС</span>
-            <span id="quest-progress-pct">10%</span>
-        </div>
-        <div class="q-progress-track">
-            <div class="q-progress-fill" id="quest-progress-fill"></div>
-        </div>
-
-        <!-- Миссия 01 -->
-        <div class="q-mission active" id="slide-1">
-            <div class="q-mission-head" onclick="openMission(1)">
-                <div class="q-mission-icon">⚡</div>
-                <div class="q-mission-meta">
-                    <div class="q-mission-kicker">01 / ТЕКУЩАЯ МИССИЯ</div>
-                    <div class="q-mission-title">GLITCH IN THE SYSTEM</div>
-                    <div class="q-mission-desc-short">Первый шаг. Познакомься с Лаки и разгадай сигнал!</div>
-                </div>
-                <span class="q-mission-badge" id="badge-1">START</span>
+            <div class="q-progress-label">
+                <span>ОБЩИЙ ПРОГРЕСС</span>
+                <span id="quest-progress-pct">10%</span>
             </div>
+            <div class="q-progress-track">
+                <div class="q-progress-fill" id="quest-progress-fill"></div>
+            </div>
+
             <div class="q-mission-body">
                 <p><strong>[СИГНАЛ ПЕРЕХВАЧЕН]</strong><br>Обнаружено 87% NPC-активности. Защита пробита, в офисе завёлся Злодей. Мне нужны союзники!</p>
                 <p>Для этого пройдите проверку — решите загадку и заберите букву.</p>
                 <p style="font-size: 26px; color: #FFF0D4; letter-spacing: 3px; font-family: monospace;"><strong>Плу#е#стгфрсфхл#Тспсжлх<u>и</u></strong></p>
-                <div class="img-wrapper"><img src="ceasar.jpg" alt="Римляне" class="quest-img"></div>
-                <div class="controls" style="justify-content: space-between;">
-                    <button class="q-btn-navy" onclick="openMission(1)">С начала</button>
+                <div class="img-wrapper"><img src="ceasar.jpg" alt="Римляне"></div>
+                <div class="controls">
+                    <button class="q-btn-navy" onclick="goToStep(2)">Назад</button>
                     <button class="q-btn-orange" onclick="triggerSystem('ОБНАРУЖЕНА НЕСАНКЦИОНИРОВАННАЯ АКТИВНОСТЬ', 'С.И.С.Т.Е.М.А считает подобную вариативность нецелесообразной. Выполнена корректировка данных. Все сотрудники будут направлены по единому сценарию.', 2)">Далее</button>
                 </div>
             </div>
         </div>
+    </div>
 
-        <!-- Миссия 02 -->
-        <div class="q-mission locked" id="slide-2">
-            <div class="q-mission-head" onclick="openMission(2)">
-                <div class="q-mission-icon">🔒</div>
-                <div class="q-mission-meta">
-                    <div class="q-mission-kicker" id="kicker-2">02 / НЕТ ДОСТУПА</div>
-                    <div class="q-mission-title">UNLOCK YOUR POTENTIAL</div>
-                    <div class="q-mission-desc-short">Следующая миссия пока недоступна</div>
-                </div>
-                <span class="q-mission-badge" id="badge-2">LOCKED</span>
+    <!-- ШАГ 4: МИССИЯ 02 -->
+    <div class="q-step" id="q-step-4">
+        <div class="q-missions">
+            <div class="q-missions-header">
+                <div class="q-missions-kicker">THE MAIN CHARACTER ERA / МИССИЯ 02</div>
+                <h2>UNLOCK YOUR POTENTIAL</h2>
+                <div class="q-missions-sub">Разблокируй свой рабочий архетип по кьюар-коржику</div>
             </div>
+            <div class="q-progress-label">
+                <span>ОБЩИЙ ПРОГРЕСС</span>
+                <span id="quest-progress-pct-2">10%</span>
+            </div>
+            <div class="q-progress-track">
+                <div class="q-progress-fill" id="quest-progress-fill-2"></div>
+            </div>
+
             <div class="q-mission-body">
                 <p>Враг становится сильнее! Чтобы понять, как точно победить, выберите свой архетип.</p>
-                <p style="font-size: 22px; color: #FFF0D4; font-weight: 800;">Разблокируй свой рабочий архетип по кьюар-коржику</p>
-                <div class="img-wrapper"><img src="qrcorgi.png" alt="QR Корги" class="quest-img"></div>
-                <div class="btn-center-wrapper" style="margin: 25px 0;">
-                    <a href="https://annavburian-del.github.io/index.html/" target="_blank" class="q-btn-navy" style="text-decoration:none;">Пройти тест на архетип</a>
+                <div class="img-wrapper"><img src="qrcorgi.png" alt="QR Корги"></div>
+                <div class="btn-center-wrapper" style="margin: 18px 0;">
+                    <a href="https://annavburian-del.github.io/index.html/" target="_blank" class="q-btn-navy">Пройти тест на архетип</a>
                 </div>
                 <p>Покажите результат в комментариях и присмотритесь к другим — вы можете отлично друг друга дополнить!</p>
                 <div class="controls">
-                    <button class="q-btn-navy" onclick="openMission(1)">Назад</button>
+                    <button class="q-btn-navy" onclick="goToStep(3)">Назад</button>
                     <button class="q-btn-orange" onclick="triggerSystem('С.И.С.Т.Е.М.А: РЕКОМЕНДАЦИЯ', 'Уважаемые коллеги! На будущее: участие в мероприятиях не является обязательным. Зачем вам идти, если можно закрыть ещё несколько задач? Дедлайны - нет.', 3)">Далее</button>
                 </div>
             </div>
         </div>
+    </div>
 
-        <!-- Миссия 03 -->
-        <div class="q-mission locked" id="slide-3">
-            <div class="q-mission-head" onclick="openMission(3)">
-                <div class="q-mission-icon">🔒</div>
-                <div class="q-mission-meta">
-                    <div class="q-mission-kicker" id="kicker-3">03 / НЕТ ДОСТУПА</div>
-                    <div class="q-mission-title">FIND YOUR SQUAD</div>
-                    <div class="q-mission-desc-short">Собери команду союзников</div>
-                </div>
-                <span class="q-mission-badge" id="badge-3">LOCKED</span>
+    <!-- ШАГ 5: МИССИЯ 03 -->
+    <div class="q-step" id="q-step-5">
+        <div class="q-missions">
+            <div class="q-missions-header">
+                <div class="q-missions-kicker">THE MAIN CHARACTER ERA / МИССИЯ 03</div>
+                <h2>FIND YOUR SQUAD</h2>
+                <div class="q-missions-sub">Твои возможные союзники — собери команду!</div>
             </div>
+            <div class="q-progress-label">
+                <span>ОБЩИЙ ПРОГРЕСС</span>
+                <span id="quest-progress-pct-3">10%</span>
+            </div>
+            <div class="q-progress-track">
+                <div class="q-progress-fill" id="quest-progress-fill-3"></div>
+            </div>
+
             <div class="q-mission-body">
                 <p>Окей, я немного недооценил С.И.С.Т.Е.М.У. Оказывается, она умеет не только отправлять уведомления, но и изолировать людей.</p>
-                <p style="font-size: 20px; color: #FFF0D4; font-weight: 800;">ТВОИ ВОЗМОЖНЫЕ СОЮЗНИКИ — Собери команду, чтобы победить Систему!</p>
-                <div class="img-wrapper"><img src="cards.png" alt="Союзники" class="quest-img"></div>
+                <div class="img-wrapper"><img src="cards.png" alt="Союзники"></div>
                 <p>Но решение есть! Собирайте команду, пишите название и состав в комменты. Если Система нас не взломала — получите часть кода!</p>
                 <div class="controls">
-                    <button class="q-btn-navy" onclick="openMission(2)">Назад</button>
+                    <button class="q-btn-navy" onclick="goToStep(4)">Назад</button>
                     <button class="q-btn-orange" onclick="nextSlide(4)">Далее</button>
                 </div>
             </div>
         </div>
+    </div>
 
-        <!-- Миссия 04: ТАЙНОЕ ПРИГЛАШЕНИЕ / ВСТРЕЧА С ВЕДУЩИМ -->
-        <div class="q-mission locked" id="slide-4">
-            <div class="q-mission-head" onclick="openMission(4)">
-                <div class="q-mission-icon">🔒</div>
-                <div class="q-mission-meta">
-                    <div class="q-mission-kicker" id="kicker-4">04 / НЕТ ДОСТУПА</div>
-                    <div class="q-mission-title">BREAK THE ROUTINE · ТАЙНОЕ ПРИГЛАШЕНИЕ</div>
-                    <div class="q-mission-desc-short">Встреча с ведущим в реальном мире</div>
-                </div>
-                <span class="q-mission-badge" id="badge-4">LOCKED</span>
+    <!-- ШАГ 6: МИССИЯ 04 -->
+    <div class="q-step" id="q-step-6">
+        <div class="q-missions">
+            <div class="q-missions-header">
+                <div class="q-missions-kicker">THE MAIN CHARACTER ERA / МИССИЯ 04</div>
+                <h2>BREAK THE ROUTINE</h2>
+                <div class="q-missions-sub">Встреча с ведущим в реальном мире</div>
             </div>
+            <div class="q-progress-label">
+                <span>ОБЩИЙ ПРОГРЕСС</span>
+                <span id="quest-progress-pct-4">10%</span>
+            </div>
+            <div class="q-progress-track">
+                <div class="q-progress-fill" id="quest-progress-fill-4"></div>
+            </div>
+
             <div class="q-mission-body">
                 <p><strong>Срочное сообщение от Лаки!</strong><br>Я нашёл способ окончательно нарушить сценарий! Нам нужно встретиться в реальном мире с ведущим, перезагрузиться и восстановить связь с собой.</p>
-
-                <div class="q-invite-grid">
-                    <div class="img-wrapper" style="margin:0;">
-                        <img src="map.png" alt="Карта" class="quest-img">
-                    </div>
-                    <div class="q-invite-card">
-                        <h4>ТАЙНОЕ ПРИГЛАШЕНИЕ</h4>
-                        <div class="q-invite-row"><span>МЕСТО ПРОВЕДЕНИЯ</span>Офис компании</div>
-                        <div class="q-invite-row"><span>ДАТА</span>Уже скоро!</div>
-                        <div class="q-invite-row"><span>АДРЕС</span>Секретно ;)</div>
-                    </div>
+                <div class="img-wrapper">
+                    <img src="map.png" alt="Карта">
                 </div>
-
                 <p><strong>ВЕДУЩИЙ будет повторять одну фразу. Считайте, сколько раз он её скажет!</strong></p>
                 <p>Что за фраза? Узнать поможет пароль <strong style="color: #ec5a12;">#@$%&!?</strong>. Отправьте его в сообщения канала и получите следующую букву!</p>
-                <div class="img-wrapper"><img src="lakipra.png" alt="Встреча" class="quest-img"></div>
                 <div class="controls">
-                    <button class="q-btn-navy" onclick="openMission(3)">Назад</button>
+                    <button class="q-btn-navy" onclick="goToStep(5)">Назад</button>
                     <button class="q-btn-orange" onclick="triggerSystem('ВНИМАНИЕ: СБОЙ ПРОТОКОЛА', 'Попытка несанкционированной встречи пресечена. Система не одобряет оффлайн-активность. Оставайтесь на рабочих местах.', 5)">Далее</button>
                 </div>
             </div>
         </div>
+    </div>
 
-        <!-- Миссия 05: ФИНАЛ -->
-        <div class="q-mission locked" id="slide-5">
-            <div class="q-mission-head" onclick="openMission(5)">
-                <div class="q-mission-icon">🔒</div>
-                <div class="q-mission-meta">
-                    <div class="q-mission-kicker" id="kicker-5">05 / НЕТ ДОСТУПА</div>
-                    <div class="q-mission-title">FINAL: TO BE CONTINUED</div>
-                    <div class="q-mission-desc-short">Финал и заслуженные награды</div>
-                </div>
-                <span class="q-mission-badge" id="badge-5">LOCKED</span>
+    <!-- ШАГ 7: МИССИЯ 05 (ФИНАЛ) -->
+    <div class="q-step" id="q-step-7">
+        <div class="q-missions">
+            <div class="q-missions-header">
+                <div class="q-missions-kicker">THE MAIN CHARACTER ERA / МИССИЯ 05</div>
+                <h2>FINAL: TO BE CONTINUED</h2>
+                <div class="q-missions-sub">Финал и заслуженные награды</div>
             </div>
+            <div class="q-progress-label">
+                <span>ОБЩИЙ ПРОГРЕСС</span>
+                <span id="quest-progress-pct-5">10%</span>
+            </div>
+            <div class="q-progress-track">
+                <div class="q-progress-fill" id="quest-progress-fill-5"></div>
+            </div>
+
             <div class="q-mission-body">
-                <div id="final-text-block">
-                    <p>Вы вышли из режима NPC. Вы — Главные герои. Но Злодей не побеждён окончательно. Будут ли новые квесты? Будут ли ещё загадки? Будут ли награды? Ответ — оставшиеся две буквы.</p>
-                </div>
-                <div class="btn-center-wrapper" style="flex-direction: column; align-items: center; margin-top: 20px;" id="final-input-container">
+                <p>Вы вышли из режима NPC. Вы — Главные герои. Но Злодей не побеждён окончательно. Будут ли новые квесты? Будут ли ещё загадки? Будут ли награды? Ответ — оставшиеся две буквы.</p>
+                <div class="btn-center-wrapper" style="flex-direction: column; align-items: center; margin-top: 18px;">
                     <input type="text" id="final-code-input" class="final-input" placeholder="Введите разгадку..." style="background:#0e1530; color:#FFF0D4; border-color:#bea883;">
                     <button class="q-btn-orange" onclick="checkFinalCode()">Проверить</button>
                 </div>
-                <div class="img-wrapper" style="margin-top: 25px;"><img src="throne.jpg" alt="Трон" class="quest-img"></div>
+                <div class="img-wrapper" style="margin-top: 20px;"><img src="throne.jpg" alt="Трон"></div>
                 <div class="controls">
-                    <button class="q-btn-navy" onclick="openMission(4)">Назад</button>
+                    <button class="q-btn-navy" onclick="goToStep(6)">Назад</button>
                     <button class="q-btn-navy" disabled>Конец</button>
                 </div>
             </div>
         </div>
-
     </div>
+
 </div>
 
             <!-- ЗАДАЧИ -->
@@ -1437,48 +1201,42 @@
 
     // --- КВЕСТ ---
 
-    // ===== НОВАЯ ЛОГИКА КВЕСТА =====
+       // ===== ЛОГИКА КВЕСТА =====
     let unlockedMissions = [1];
     let completedMissions = [];
     let currentMission = 1;
     let questFinished = false;
+    let currentQuestStep = 0;
 
-    function scrollToDiag() {
-        const el = document.getElementById('q-diag-section');
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    function goToStep(stepIndex) {
+        currentQuestStep = stepIndex;
+        document.querySelectorAll('.q-step').forEach((s, idx) => {
+            s.classList.toggle('active', idx === stepIndex);
+        });
+        if (stepIndex >= 3) {
+            currentMission = stepIndex - 2;
+        }
+        updateQuestProgress();
+        const questEl = document.getElementById('quest');
+        if (questEl) questEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     function openMission(n) {
-        const el = document.getElementById('slide-' + n);
-        if (!el) return;
-        if (el.classList.contains('locked')) return;
-        currentMission = n;
-        document.querySelectorAll('.q-mission').forEach(m => m.classList.remove('active'));
-        el.classList.add('active');
-        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (n >= 1 && n <= 5) {
+            if (n > 1) {
+                markMissionDone(n - 1);
+                unlockMission(n);
+            }
+            goToStep(n + 2);
+        }
     }
 
     function unlockMission(n) {
         if (!unlockedMissions.includes(n)) unlockedMissions.push(n);
-        const el = document.getElementById('slide-' + n);
-        if (!el) return;
-        el.classList.remove('locked');
-        const icon = el.querySelector('.q-mission-icon');
-        if (icon) icon.innerText = '⚡';
-        const kicker = document.getElementById('kicker-' + n);
-        if (kicker) kicker.innerText = '0' + n + ' / ТЕКУЩАЯ МИССИЯ';
-        const badge = document.getElementById('badge-' + n);
-        if (badge) badge.innerText = 'START';
     }
 
     function markMissionDone(n) {
         if (!completedMissions.includes(n)) completedMissions.push(n);
-        const el = document.getElementById('slide-' + n);
-        if (el) {
-            el.classList.add('done');
-            const badge = document.getElementById('badge-' + n);
-            if (badge) badge.innerText = 'DONE';
-        }
     }
 
     function updateQuestProgress() {
@@ -1489,13 +1247,8 @@
         }
         if (questFinished) pct = 100;
 
-        const pctEl = document.getElementById('quest-progress-pct');
-        const fillEl = document.getElementById('quest-progress-fill');
-        if (pctEl) pctEl.innerText = pct + '%';
-        if (fillEl) fillEl.style.width = pct + '%';
-
-        const kickerEl = document.querySelector('.q-missions-kicker');
-        if (kickerEl) kickerEl.innerText = 'THE MAIN CHARACTER ERA / МИССИЯ 0' + currentMission;
+        document.querySelectorAll('[id^="quest-progress-pct"]').forEach(el => el.innerText = pct + '%');
+        document.querySelectorAll('[id^="quest-progress-fill"]').forEach(el => el.style.width = pct + '%');
 
         for (let i = 1; i <= 4; i++) {
             const step = document.getElementById('road-step-' + i);
@@ -1525,21 +1278,16 @@
         }
     }
 
-    // Совместимость с triggerSystem(..., номер_слайда)
+    // Совместимость с triggerSystem(..., номер_миссии)
     function nextSlide(slideNumber) {
         if (slideNumber > 1) {
             markMissionDone(slideNumber - 1);
             unlockMission(slideNumber);
         }
-        currentMission = slideNumber;
-        document.querySelectorAll('.q-mission').forEach(m => m.classList.remove('active'));
-        const target = document.getElementById('slide-' + slideNumber);
-        if (target) target.classList.add('active');
-        updateQuestProgress();
-        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        goToStep(slideNumber + 2);
     }
 
-    // ===== ПОЛЗУНКИ ДИАГНОСТИКИ =====
+    // ===== ПОЛЗУНКИ =====
     function updateDiagnostics() {
         const slFlex = document.getElementById('sl-flex');
         const slTeam = document.getElementById('sl-team');
