@@ -1160,15 +1160,15 @@
         document.getElementById('profile-badge').innerText = 'ВОИН';
         document.getElementById('profile-team').innerText = "Альфа";
 
-        document.getElementById('hero-text-1').innerHTML = 'Ты уже сотрудник — все испытания пройдены, ты молодец!';
-        document.getElementById('hero-text-2').innerHTML = 'Продолжай в том же духе: впереди ещё много квестов, загадок и призов.';
-        const hb = document.getElementById('hero-btn');
-        hb.innerText = 'К миссиям →';
-        hb.onclick = () => goToStep(3);
+        const heroText = document.querySelector('#q-step-0 .q-hero-text');
+        if (heroText) heroText.innerHTML = 'Ты уже сотрудник, все испытания пройдены. Ты молодец! Продолжай в том же духе.';
+        const hb = document.querySelector('#q-step-0 .q-hero-btn');
+        if (hb) { hb.innerText = 'К миссиям →'; hb.onclick = () => goToStep(3); }
         
         updateLevelUI();
         document.querySelectorAll('.nav-btn.locked').forEach(btn => btn.classList.remove('locked'));
         renderTasks();
+        renderArchive();
         openTab(null, 'tasks');
     }
 
