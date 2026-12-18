@@ -193,7 +193,24 @@
 
         /* --- ПРОФИЛЬ --- */
         .profile-header { display: flex; align-items: center; gap: 40px; background: var(--glass-bg); backdrop-filter: blur(20px); padding: 40px; border-radius: 24px; border: 1px solid var(--glass-border); margin-bottom: 40px; }
-        .profile-avatar { width: 150px; height: 150px; border-radius: 50%; background: linear-gradient(135deg, rgba(6, 182, 212, 0.2), rgba(217, 70, 239, 0.2)); display: flex; align-items: center; justify-content: center; font-size: 80px; border: 2px solid var(--glass-border); box-shadow: 0 0 40px rgba(217, 70, 239, 0.2); }
+        .profile-avatar {
+    width: 140px;
+    height: 140px;
+    border-radius: 50% !important;
+    overflow: hidden !important;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.profile-avatar img,
+#profile-avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50% !important;
+    display: block;
+}
         .profile-info { flex-grow: 1; }
         .profile-info h2 { margin: 0 0 10px; color: var(--text-main); display: flex; align-items: center; gap: 15px; font-size: 36px; font-weight: 800; }
         .profile-info .badge { font-size: 14px; padding: 6px 16px; }
@@ -355,352 +372,380 @@
             .profile-stats { flex-direction: column; align-items: stretch; width: 100%; }
         }
 
-/* ====== КВЕСТ ====== */
-#quest {
-    --q-navy: #17224d;
-    --q-ice: #e9f4fd;
-    --q-orange: #ec5a12;
-    --q-purple: #838abd;
-    --q-gold: #bea883;
-    --q-cream: #FFF0D4;
-    --q-blue: #4E7CC5;
-    color: var(--q-navy);
-    width: 100%;
-    min-height: calc(100vh - 70px);
-    display: none;
-    flex-direction: column;
+/* ====== ФИНАЛЬНЫЕ СТИЛИ КВЕСТА (1 ЭКРАН, БЕЗ СКРОЛЛА, КРУПНЫЙ ШРИФТ) ====== */
+.container { max-width: none; margin: 0; padding: 0; }
+#tasks, #intern-protocol, #archive, #forum, #profile, #shop {
+    max-width: 1280px; margin: 0 auto; padding: 30px 24px; width: 100%;
 }
-#quest.active { display: flex; }
 
-.q-step { display: none; width: 100%; }
-.q-step.active { display: flex; flex-direction: column; flex: 1; min-height: calc(100vh - 70px); }
+#quest.tab-content.active {
+    display: block !important;
+    height: calc(100dvh - 70px);
+    max-height: calc(100dvh - 70px);
+    overflow: hidden;
+    padding: 0;
+    margin: 0;
+    font-size: 20px;
+}
 
-.q-hero {
-    background: #838abd;
-    border-radius: 0;
-    padding: 50px 6vw;
-    text-align: center;
-    color: #fff;
+.q-step { display: none !important; }
+.q-step.active {
+    display: flex !important;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+}
+
+/* Общие контейнеры шагов */
+.q-hero, .q-intro-full, .q-diag-full, .q-missions-full {
     flex: 1;
+    min-height: 0;
+    width: 100%;
+    height: 100%;
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    align-items: center;
+    justify-content: space-between;
+    padding: 24px 5vw;
+    overflow: hidden;
+    border-radius: 0;
 }
-.q-hero-gif-wrap { display: flex; justify-content: center; margin-bottom: 14px; }
-.q-hero-gif { max-height: 230px; max-width: 100%; border-radius: 16px; image-rendering: pixelated; }
-.q-hero h1 {
-    font-size: 42px; font-weight: 800; letter-spacing: 2px;
-    margin: 10px 0 16px; color: #fff; text-transform: uppercase;
-}
-.q-hero-text {
-    max-width: 760px; margin: 0 auto 14px; font-size: 18px;
-    line-height: 1.6; color: #e9f4fd;
-}
-.q-hero-text strong { color: #FFF0D4; }
-.q-hero-btn {
-    background: var(--q-navy); color: #e9f4fd;
-    border: none; padding: 16px 40px; border-radius: 40px;
-    font-weight: 800; font-size: 16px; cursor: pointer;
-    transition: 0.25s; margin-top: 12px;
-}
-.q-hero-btn:hover { background: var(--q-orange); color: #fff; transform: translateY(-2px); }
 
-/* Диагностика */
-.q-diag {
-    background: #e9f4fd; border-radius: 24px; padding: 35px;
-    margin-bottom: 20px; display: grid; grid-template-columns: 1.35fr 1fr;
-    gap: 30px; border: 1px solid rgba(23,34,77,0.1);
+.q-hero { background: #838abd; color: #fff; align-items: center; text-align: center; }
+.q-intro-full, .q-diag-full { background: #e9f4fd; color: #17224d; }
+.q-missions-full { background: #17224d; color: #e9f4fd; }
+
+/* Hero */
+.q-hero-gif-wrap { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; width: 100%; }
+.q-hero-gif { max-height: 34vh; width: auto; max-width: 90%; object-fit: contain; border-radius: 16px; }
+.q-hero h1 { font-size: 52px; font-weight: 800; margin: 8px 0 14px; color: #fff; text-transform: uppercase; letter-spacing: 2px; }
+.q-hero-text { font-size: 23px; line-height: 1.45; max-width: 1050px; margin: 0 auto 10px; color: #e9f4fd; }
+.q-hero-text strong { color: #FFF0D4; }
+.q-hero-btn { background: #17224d; color: #e9f4fd; border: none; padding: 18px 48px; border-radius: 40px; font-weight: 800; font-size: 20px; cursor: pointer; margin-top: 10px; }
+.q-hero-btn:hover { background: #ec5a12; color: #fff; }
+
+/* Интро и сетка */
+.q-intro-grid, .q-diag-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 4vw;
+    align-items: center;
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
 }
-.q-diag h2 {
-    font-size: 28px; font-weight: 800; color: #17224d;
-    margin: 0 0 10px; text-transform: uppercase; line-height: 1.2;
+.q-intro-grid h2 { font-size: 42px; font-weight: 800; margin: 0 0 16px; color: #17224d; }
+.q-intro-grid p { font-size: 23px; line-height: 1.55; color: #24305e; margin: 0 0 14px; }
+.q-intro-grid p strong { color: #ec5a12; }
+
+.q-intro-pic-box {
+    background: #838abd;
+    border-radius: 24px;
+    padding: 16px;
+    height: 100%;
+    max-height: 62vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 0;
 }
-.q-diag-sub { color: #4b5675; font-size: 15px; margin-bottom: 24px; }
-.q-slider-block { border-top: 2px solid #17224d; padding-top: 16px; margin-bottom: 22px; }
+.q-intro-pic-box img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 16px;
+    display: block;
+}
+
+/* Диагностика + увеличенные ползунки */
+.q-diag h2, .q-diag-full h2 { font-size: 38px; font-weight: 800; margin: 0 0 10px; line-height: 1.15; text-transform: uppercase; }
+.q-diag-sub { font-size: 19px; color: #4b5675; margin: 0 0 16px; }
+.q-slider-block { border-top: 2px solid #17224d; padding-top: 12px; margin-bottom: 14px; }
 .q-slider-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-.q-slider-title { font-weight: 800; font-size: 18px; text-transform: uppercase; color: #17224d; }
-.q-slider-val {
-    background: #fff; border: 1px solid #17224d; color: #17224d;
-    font-weight: 800; padding: 3px 10px; border-radius: 6px; font-size: 14px;
-}
+.q-slider-title { font-size: 23px; font-weight: 800; text-transform: uppercase; }
+.q-slider-val { font-size: 20px; padding: 4px 14px; border: 2px solid #17224d; border-radius: 8px; background: #fff; font-weight: 800; }
 .q-range {
-    -webkit-appearance: none; appearance: none; width: 100%; height: 8px;
-    border-radius: 10px; outline: none; cursor: pointer;
+    -webkit-appearance: none; appearance: none;
+    width: 100%; height: 14px; border-radius: 10px; outline: none; cursor: pointer;
     background: linear-gradient(90deg, #4E7CC5 var(--p, 50%), #d7e1f0 var(--p, 50%));
 }
 .q-range::-webkit-slider-thumb {
-    -webkit-appearance: none; width: 20px; height: 20px; border-radius: 5px;
-    background: #fff; border: 2px solid #17224d; cursor: pointer;
-    box-shadow: 0 2px 5px rgba(23,34,77,0.25);
+    -webkit-appearance: none;
+    width: 30px; height: 30px; border-radius: 8px;
+    background: #fff; border: 3px solid #17224d; cursor: pointer;
+    box-shadow: 0 3px 8px rgba(23,34,77,0.25);
 }
 .q-range::-moz-range-thumb {
-    width: 20px; height: 20px; border-radius: 5px;
-    background: #fff; border: 2px solid #17224d; cursor: pointer;
+    width: 30px; height: 30px; border-radius: 8px;
+    background: #fff; border: 3px solid #17224d; cursor: pointer;
 }
-.q-slider-labels {
-    display: flex; justify-content: space-between; gap: 12px;
-    width: 100%; font-size: 12px; color: #5b6788; margin-top: 6px;
-}
-.q-slider-desc {
-    font-size: 14px; font-weight: 700; color: #17224d;
-    margin-top: 8px; display: flex; align-items: center; gap: 6px;
-}
-.q-slider-desc::before { content: "•"; color: #4E7CC5; font-size: 18px; }
+.q-slider-labels { display: flex; justify-content: space-between; font-size: 16px; color: #5b6788; margin-top: 6px; font-weight: 600; }
+.q-slider-desc { font-size: 19px; font-weight: 700; margin-top: 6px; display: flex; align-items: center; gap: 6px; }
+.q-slider-desc::before { content: "•"; color: #4E7CC5; font-size: 22px; }
 
 .q-diag-card {
-    background: #17224d; border-radius: 20px; padding: 26px 22px;
-    color: #e9f4fd; display: flex; flex-direction: column;
-    justify-content: center; align-items: center; text-align: center;
+    background: #17224d; border-radius: 24px; padding: 20px;
+    color: #e9f4fd; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    height: 100%; max-height: 62vh; min-height: 0;
 }
-.q-ring-wrap { position: relative; width: 140px; height: 140px; margin-bottom: 12px; }
-.q-ring-svg { transform: rotate(-90deg); width: 140px; height: 140px; }
-.q-ring-bg { fill: none; stroke: #2a3768; stroke-width: 11; }
-.q-ring-fg { fill: none; stroke: #4E7CC5; stroke-width: 11; stroke-linecap: round; transition: stroke-dashoffset 0.35s ease; }
-.q-ring-num {
-    position: absolute; inset: 0; display: flex; align-items: center;
-    justify-content: center; font-size: 42px; font-weight: 800; color: #fff;
-}
-.q-diag-card-label { font-size: 13px; color: #838abd; margin-bottom: 6px; }
-.q-diag-card-status { font-size: 26px; font-weight: 800; color: #4E7CC5; margin: 0 0 8px; }
-.q-diag-card-desc { font-size: 14px; color: #e9f4fd; line-height: 1.5; margin-bottom: 18px; }
-.q-reset-btn {
-    background: transparent; border: 2px solid #5b6788; color: #e9f4fd;
-    padding: 10px 20px; border-radius: 10px; font-weight: 700; cursor: pointer;
-}
-.q-reset-btn:hover { border-color: #ec5a12; color: #FFF0D4; }
-
-/* Дорожная карта 4 шага */
-.q-roadmap {
-    background: #FFF0D4; border-radius: 24px; padding: 34px;
-    margin-bottom: 20px; color: #17224d;
-}
-.q-roadmap h2 { font-size: 30px; font-weight: 800; margin: 0 0 6px; line-height: 1.15; }
-.q-roadmap-sub { color: #5c5540; margin-bottom: 22px; font-size: 15px; }
-.q-step-card {
-    background: #fff; border-radius: 18px; padding: 20px 24px;
-    display: flex; align-items: center; gap: 22px; margin-bottom: 14px;
-    border: 1px solid rgba(23,34,77,0.08);
-}
-.q-step-num { font-size: 44px; font-weight: 800; color: #17224d; min-width: 60px; }
-.q-step-body h4 { margin: 0 0 5px; font-size: 20px; font-weight: 800; text-transform: uppercase; }
-.q-step-body p { margin: 0 0 8px; font-size: 14px; color: #44506b; }
-.q-step-pill {
-    display: inline-block; font-size: 12px; font-weight: 700;
-    padding: 4px 12px; border-radius: 20px;
-    background: #e9f4fd; color: #17224d; border: 1px solid #4E7CC5;
-}
-.q-step-card.done .q-step-pill { background: #d7f5e7; border-color: #10b981; color: #065f46; }
-.q-step-card.active .q-step-num { color: #ec5a12; }
-
-/* Обёртка миссий */
-.q-missions {
-    background: #17224d; border-radius: 24px; padding: 32px 28px;
-    color: #e9f4fd; margin-bottom: 20px;
-}
-.q-missions-header { margin-bottom: 14px; }
-.q-missions-kicker { font-size: 12px; letter-spacing: 1px; color: #838abd; text-transform: uppercase; }
-.q-missions h2 { margin: 4px 0; font-size: 28px; font-weight: 800; color: #fff; }
-.q-missions-sub { color: #838abd; font-size: 14px; }
-.q-progress-label {
-    display: flex; justify-content: space-between; font-weight: 800;
-    font-size: 14px; margin: 14px 0 6px; color: #FFF0D4;
-}
-.q-progress-track {
-    width: 100%; height: 12px; background: #2a3768;
-    border-radius: 20px; overflow: hidden; margin-bottom: 22px;
-}
-.q-progress-fill {
-    height: 100%; width: 10%;
-    background: linear-gradient(90deg, #bea883, #FFF0D4);
-    border-radius: 20px; transition: width 0.4s ease;
-}
-
-/* Тело миссии-слайда */
-.q-mission-body p {
-    color: #e9f4fd; font-size: 17px; line-height: 1.65;
-    text-align: center; max-width: 820px; margin: 0 auto 14px;
-}
-.q-mission-body .img-wrapper {
-    background: transparent; border: none; box-shadow: none;
-    margin: 20px auto; border-radius: 16px; overflow: hidden;
-    display: flex; justify-content: center; align-items: center; max-width: 850px;
-}
-.q-mission-body .img-wrapper img { max-width: 100%; max-height: 380px; object-fit: contain; display: block; }
-.q-mission-body .controls {
-    display: flex; justify-content: space-between; gap: 15px;
-    margin-top: 26px; padding-top: 20px;
-    border-top: 1px solid rgba(190, 168, 131, 0.3);
-}
-
-.q-btn-orange {
-    background: #ec5a12; color: #fff; border: none;
-    padding: 13px 32px; border-radius: 30px; font-weight: 800;
-    cursor: pointer; text-transform: uppercase; font-size: 13px;
-    transition: 0.2s;
-}
-.q-btn-orange:hover { background: #d44a08; transform: translateY(-2px); }
-.q-btn-navy {
-    background: #17224d; color: #FFF0D4; border: 2px solid #bea883;
-    padding: 12px 28px; border-radius: 30px; font-weight: 800;
-    cursor: pointer; text-transform: uppercase; font-size: 13px;
-    text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
-}
-.q-btn-navy:hover { border-color: #ec5a12; color: #fff; }
-
-@media (max-width: 900px) {
-    .q-diag { grid-template-columns: 1fr; padding: 22px; }
-    .q-hero h1 { font-size: 30px; }
-    .q-roadmap, .q-missions { padding: 22px 18px; }
-    .q-step-card { flex-direction: column; align-items: flex-start; gap: 10px; }
-}
-
-/* ====== ФУЛЛ-ЭКРАН ДЛЯ КВЕСТА ====== */
-.container { max-width: none; margin: 0; padding: 0; }
-#tasks, #intern-protocol, #archive, #forum, #profile, #shop {
-    max-width: 1250px; margin: 0 auto; padding: 30px 24px; width: 100%;
-}
-
-#quest {
-    width: 100%;
-    min-height: calc(100vh - 64px);
-    display: none;
-    flex-direction: column;
-    background: var(--bg-dark);
-}
-#quest.active { display: flex; }
-
-.q-step { display: none; width: 100%; flex: 1; min-height: calc(100vh - 64px); }
-.q-step.active { display: flex; flex-direction: column; flex: 1; animation: fadeIn 0.35s ease; }
-
-/* Hero */
-.q-hero {
-    background: #838abd;
-    border-radius: 0;
-    padding: 50px 6vw;
-    text-align: center;
-    color: #fff;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-}
-
-/* Интро "Привет, я Лаки" */
-.q-intro-full {
-    background: #e9f4fd;
-    color: #17224d;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: 50px 6vw;
-    width: 100%;
-}
-.q-intro-grid {
-    display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
-    gap: 40px;
-    align-items: center;
-    flex: 1;
-    max-width: 1400px;
-    margin: 0 auto;
-    width: 100%;
-}
-
-/* Диагностика */
-.q-diag-full {
-    background: #e9f4fd;
-    color: #17224d;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: 45px 6vw;
-    width: 100%;
-}
-.q-diag-grid {
-    display: grid;
-    grid-template-columns: 1.35fr 1fr;
-    gap: 40px;
-    align-items: center;
-    flex: 1;
-    max-width: 1400px;
-    margin: 0 auto;
-    width: 100%;
-}
+.q-ring-wrap { position: relative; width: 165px; height: 165px; margin-bottom: 8px; flex-shrink: 0; }
+.q-ring-svg { width: 165px; height: 165px; transform: rotate(-90deg); }
+.q-ring-bg { fill: none; stroke: #2a3768; stroke-width: 12; }
+.q-ring-fg { fill: none; stroke: #4E7CC5; stroke-width: 12; stroke-linecap: round; transition: stroke-dashoffset 0.3s ease; }
+.q-ring-num { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 54px; font-weight: 800; color: #fff; }
+.q-diag-card-label { font-size: 16px; color: #838abd; margin-bottom: 4px; }
+.q-diag-card-status { font-size: 34px; font-weight: 800; color: #4E7CC5; margin: 0 0 8px; }
+.q-diag-card-desc { font-size: 18px; line-height: 1.4; margin: 0 0 14px; }
+.q-reset-btn { background: transparent; border: 2px solid #5b6788; color: #e9f4fd; padding: 10px 22px; border-radius: 10px; font-weight: 700; font-size: 17px; cursor: pointer; }
 
 /* Миссии */
-.q-missions-full {
-    background: #17224d;
-    color: #e9f4fd;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: 45px 6vw;
-    width: 100%;
-}
 .q-missions-center {
-    max-width: 1400px;
-    margin: 0 auto;
-    width: 100%;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
+    flex: 1; min-height: 0; width: 100%; max-width: 1500px; margin: 0 auto;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center; gap: 10px; overflow: hidden;
+}
+.q-missions-header { flex-shrink: 0; }
+.q-missions-kicker { font-size: 15px; letter-spacing: 1.5px; color: #838abd; text-transform: uppercase; font-weight: 700; }
+.q-missions h2 { font-size: 38px; font-weight: 800; color: #fff; margin: 4px 0; }
+.q-missions-sub { font-size: 19px; color: #838abd; }
+.q-missions-center p, .q-mission-body p {
+    font-size: 21px; line-height: 1.45; color: #e9f4fd; margin: 4px auto; max-width: 1250px;
 }
 
-/* Встроенные кнопки внизу экрана */
+/* Универсальный контейнер для картинок (не искажает, не обрезает) */
+.q-img-box {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    margin: 4px 0;
+}
+.q-img-box img {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: 16px;
+    display: block;
+}
+
+/* Квадратная QR-корги */
+.q-img-square img {
+    aspect-ratio: 1 / 1;
+    max-height: 42vh;
+}
+
+/* Карта побольше */
+.q-img-map img {
+    max-height: 48vh;
+    max-width: 95%;
+}
+
+/* Трон (в 2 раза меньше) */
+.q-img-throne img {
+    max-height: 22vh;
+}
+
+/* Кнопки и нижняя панель */
 .q-screen-controls {
+    flex-shrink: 0;
     display: flex;
     justify-content: space-between;
+    align-items: center;
     gap: 16px;
-    margin-top: 30px;
-    padding-top: 20px;
-    border-top: 1px solid rgba(128,128,128,0.25);
-    max-width: 1400px;
+    padding-top: 12px;
+    margin-top: 8px;
+    border-top: 1px solid rgba(128,128,128,0.3);
+    width: 100%;
+    max-width: 1500px;
     margin-left: auto;
     margin-right: auto;
-    width: 100%;
 }
-.q-intro-full .q-screen-controls,
-.q-diag-full .q-screen-controls { border-top-color: rgba(23,34,77,0.15); }
+.q-btn-orange, .q-btn-navy {
+    font-size: 17px;
+    padding: 15px 38px;
+    border-radius: 30px;
+    font-weight: 800;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.q-btn-orange { background: #ec5a12; color: #fff; border: none; }
+.q-btn-orange:hover { background: #d44a08; }
+.q-btn-navy { background: #17224d; color: #FFF0D4; border: 2px solid #bea883; }
+.q-btn-navy:hover { border-color: #ec5a12; color: #fff; }
 
-/* Карточки союзников (cards.png) */
-.ally-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-    margin: 24px 0;
-    align-items: stretch;
+/* Финал: поле ввода */
+.final-input {
+    font-size: 22px;
+    padding: 14px 28px;
+    width: 380px;
+    max-width: 90%;
+    background: #0e1530;
+    color: #FFF0D4;
+    border: 2px solid #bea883;
+    border-radius: 30px;
+    text-align: center;
+    margin-bottom: 8px;
 }
-.ally-card {
-    background: repeating-linear-gradient(90deg, #4E7CC5 0 12px, #FFF0D4 12px 24px);
-    padding: 12px;
-    border-radius: 24px;
-    overflow: visible;
+
+@media (max-width: 900px) {
+    #quest.tab-content.active { height: auto; max-height: none; overflow: visible; }
+    .q-step.active { height: auto; overflow: visible; }
+    .q-intro-grid, .q-diag-grid { grid-template-columns: 1fr; gap: 16px; }
+    .q-hero h1 { font-size: 32px; }
+    .q-missions h2 { font-size: 28px; }
+}
+
+        /* ====== ТРЕКЕР МИССИЙ В ПРОФИЛЕ ====== */
+.pm-card {
+    background: #17224d;
+    color: #e9f4fd;
+    border-radius: 22px;
+    padding: 28px 32px;
+    margin-bottom: 28px;
     position: relative;
+    border: 1px solid rgba(190, 168, 131, 0.25);
 }
-.ally-card-inner {
-    background: #FFF0D4;
-    border-radius: 16px;
-    height: 360px;
-    background-image: url('cards.png');
-    background-size: 300% 100%;
-    background-repeat: no-repeat;
-    margin-top: -18px;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+.pm-status-pill {
+    position: absolute;
+    top: 24px;
+    right: 28px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 20px;
+    background: rgba(190, 168, 131, 0.25);
+    color: #e8c98a;
 }
-.ally-card:nth-child(1) .ally-card-inner { background-position: 0% 0; }
-.ally-card:nth-child(2) .ally-card-inner { background-position: 50% 0; }
-.ally-card:nth-child(3) .ally-card-inner { background-position: 100% 0; }
-
-@media (max-width: 960px) {
-    .q-intro-grid, .q-diag-grid { grid-template-columns: 1fr; }
-    .ally-grid { grid-template-columns: 1fr; }
+.pm-kicker {
+    font-size: 12px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: #838abd;
+    margin-bottom: 6px;
+}
+.pm-title {
+    font-size: 28px;
+    font-weight: 800;
+    color: #fff;
+    margin: 0 0 4px;
+    text-transform: uppercase;
+}
+.pm-sub {
+    font-size: 14px;
+    color: #838abd;
+    margin-bottom: 20px;
+}
+.pm-progress-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 800;
+    font-size: 15px;
+    color: #fff;
+    margin-bottom: 8px;
+}
+.pm-progress-pct {
+    color: #e8c98a;
+    font-size: 18px;
+}
+.pm-progress-track {
+    width: 100%;
+    height: 14px;
+    background: #2a3256;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 18px;
+}
+.pm-progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #d6b46f, #f3dfa8);
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+.pm-divider {
+    height: 1px;
+    background: rgba(190, 168, 131, 0.2);
+    margin: 14px 0;
+}
+.pm-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 10px 0;
+}
+.pm-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: #39321f;
+    color: #e8c98a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+}
+.pm-row.locked .pm-icon {
+    background: #293156;
+    color: #838abd;
+}
+.pm-row.done .pm-icon {
+    background: rgba(16, 185, 129, 0.2);
+    color: #10b981;
+}
+.pm-info { flex: 1; min-width: 0; }
+.pm-info-kicker {
+    font-size: 12px;
+    color: #e8c98a;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+.pm-row.locked .pm-info-kicker { color: #7c89b8; }
+.pm-info-title {
+    font-size: 17px;
+    font-weight: 800;
+    color: #fff;
+    margin: 2px 0;
+    text-transform: uppercase;
+}
+.pm-row.locked .pm-info-title { color: #9aa6cf; }
+.pm-info-desc {
+    font-size: 13px;
+    color: #838abd;
+}
+.pm-badge {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 20px;
+    background: #4b4228;
+    color: #e8c98a;
+    flex-shrink: 0;
+}
+.pm-row.locked .pm-badge {
+    background: #232b4d;
+    color: #6e7aa3;
+}
+.pm-row.done .pm-badge {
+    background: rgba(16, 185, 129, 0.2);
+    color: #10b981;
 }
         
     </style>
@@ -775,7 +820,7 @@
             </div>
             <h1>THE MAIN CHARACTER ERA</h1>
             <p class="q-hero-text">
-                Система решила, что твоя роль - просто выполнять задачи. Но кто сказал, что ты не сможешь стать <strong>главным героем</strong>?
+                Система решила, что твоя роль — просто выполнять задачи. Но кто сказал, что ты не сможешь стать <strong>главным героем</strong>?
             </p>
             <p class="q-hero-text">
                 От вас нужно только любопытство. А в конце все, кто дойдёт, получат памятные призы.
@@ -789,16 +834,16 @@
         <div class="q-intro-full">
             <div class="q-intro-grid">
                 <div>
-                    <h2 style="font-size:38px; font-weight:800; margin:0 0 18px; color:#17224d;">Привет, я Лаки</h2>
-                    <p style="font-size:21px; line-height:1.7; color:#24305e; margin:0 0 16px;">
+                    <h2>Привет, я Лаки</h2>
+                    <p>
                         В нашем мире завёлся <strong>Злодей</strong>, который превращает людей в <strong>NPC</strong> — тех, кто живёт по расписанию, закрывает задачи и не замечает, что рядом есть жизнь.
                     </p>
-                    <p style="font-size:21px; line-height:1.7; color:#24305e; margin:0;">
+                    <p>
                         Я нашёл способ дать отпор, но в одиночку не справлюсь. Мне нужна команда!
                     </p>
                 </div>
-                <div style="background:#838abd; border-radius:24px; padding:20px; display:flex; justify-content:center;">
-                    <img src="lakipra.png" alt="Лаки" style="max-width:100%; max-height:440px; object-fit:contain; border-radius:16px;">
+                <div class="q-intro-pic-box">
+                    <img src="lakipra.png" alt="Лаки">
                 </div>
             </div>
             <div class="q-screen-controls">
@@ -880,8 +925,10 @@
                 </div>
                 <p><strong>[СИГНАЛ ПЕРЕХВАЧЕН]</strong> Обнаружено 87% NPC-активности. Защита пробита, в офисе завёлся Злодей. Мне нужны союзники!</p>
                 <p>Для этого пройдите проверку — решите загадку и заберите букву.</p>
-                <p style="font-size: 30px; color: #FFF0D4; letter-spacing: 3px; font-family: monospace; text-align:center;"><strong>Плу#е#стгфрсфхл#Тспсжлх<u>и</u></strong></p>
-                <div class="img-wrapper"><img src="ceasar.jpg" alt="Римляне"></div>
+                <p style="font-size: 32px; color: #FFF0D4; letter-spacing: 3px; font-family: monospace; font-weight: 800;">Плу#е#стгфрсфхл#Тспсжлх<u>и</u></p>
+                <div class="q-img-box">
+                    <img src="ceasar.jpg" alt="Римляне">
+                </div>
             </div>
             <div class="q-screen-controls">
                 <button class="q-btn-navy" onclick="goToStep(2)">Назад</button>
@@ -900,11 +947,13 @@
                     <div class="q-missions-sub">Разблокируй свой рабочий архетип по кьюар-коржику</div>
                 </div>
                 <p>Враг становится сильнее! Чтобы понять, как точно победить, выберите свой архетип.</p>
-                <div class="img-wrapper"><img src="qrcorgi.png" alt="QR Корги"></div>
-                <div class="btn-center-wrapper" style="margin: 14px 0;">
-                    <a href="https://annavburian-del.github.io/index.html/" target="_blank" class="q-btn-navy">Пройти тест на архетип</a>
+                <div class="q-img-box q-img-square">
+                    <img src="qrcorgi.png" alt="QR Корги">
                 </div>
-                <p>Покажите результат и присмотритесь к другим — вы можете отлично друг друга дополнить!</p>
+                <div style="display:flex; gap:14px; align-items:center; justify-content:center; flex-wrap:wrap;">
+                    <a href="https://annavburian-del.github.io/index.html/" target="_blank" class="q-btn-navy">Пройти тест на архетип</a>
+                    <span style="font-size:19px; color:#838abd;">Покажите результат и присмотритесь к другим!</span>
+                </div>
             </div>
             <div class="q-screen-controls">
                 <button class="q-btn-navy" onclick="goToStep(3)">Назад</button>
@@ -923,15 +972,9 @@
                     <div class="q-missions-sub">Твои возможные союзники. Собери команду!</div>
                 </div>
                 <p>Окей, я немного недооценил С.И.С.Т.Е.М.У. Оказывается, она умеет не только отправлять уведомления, но и изолировать людей.</p>
-
-                <div style="background:#FFF0D4; border-radius:24px; padding:20px; margin:12px 0;">
-                    <div class="ally-grid">
-                        <div class="ally-card"><div class="ally-card-inner"></div></div>
-                        <div class="ally-card"><div class="ally-card-inner"></div></div>
-                        <div class="ally-card"><div class="ally-card-inner"></div></div>
-                    </div>
+                <div class="q-img-box">
+                    <img src="cards.png" alt="Союзники">
                 </div>
-
                 <p>Но решение есть! Собирайте команду, пишите название и состав в бота. Если Система нас не взломала, вы получите часть кода!</p>
             </div>
             <div class="q-screen-controls">
@@ -951,28 +994,9 @@
                     <div class="q-missions-sub">Встреча с ведущим в реальном мире</div>
                 </div>
                 <p><strong>Срочное сообщение от Лаки!</strong> Я нашёл способ окончательно нарушить сценарий! Нам нужно встретиться в реальном мире на йоге, перезагрузиться и восстановить связь с собой.</p>
-
-                <div style="background:#e9f4fd; border-radius:24px; padding:24px; margin:16px 0; display:grid; grid-template-columns:1fr 1fr; gap:24px; align-items:center;">
-                    <div style="border-radius:16px; overflow:hidden; background:#838abd; padding:10px;">
-                        <img src="map.png" alt="Карта" style="width:100%; max-height:320px; object-fit:contain; display:block; border-radius:12px;">
-                    </div>
-                    <div style="background:#FFF0D4; color:#17224d; border-radius:20px; padding:24px; text-align:left; border:2px solid #bea883;">
-                        <h4 style="margin:0 0 12px; font-size:22px; font-weight:800; color:#17224d;">ТАЙНОЕ ПРИГЛАШЕНИЕ</h4>
-                        <div style="margin-bottom:10px; font-size:17px; font-weight:600;">
-                            <span style="display:block; font-size:11px; text-transform:uppercase; color:#6b5f46; font-weight:700;">Место проведения</span>
-                            Офис компании
-                        </div>
-                        <div style="margin-bottom:10px; font-size:17px; font-weight:600;">
-                            <span style="display:block; font-size:11px; text-transform:uppercase; color:#6b5f46; font-weight:700;">Дата</span>
-                            Уже скоро!
-                        </div>
-                        <div style="font-size:17px; font-weight:600;">
-                            <span style="display:block; font-size:11px; text-transform:uppercase; color:#6b5f46; font-weight:700;">Адрес</span>
-                            Секретно ;)
-                        </div>
-                    </div>
+                <div class="q-img-box q-img-map">
+                    <img src="map.png" alt="Тайное приглашение">
                 </div>
-
                 <p><strong>ТРЕНЕР будет повторять одну фразу. Считайте, сколько раз он её скажет!</strong></p>
                 <p>Что за фраза? Узнать поможет пароль <strong style="color: #ec5a12;">#@$%&!?</strong>. Отправьте его в бота и получите следующую букву!</p>
             </div>
@@ -993,11 +1017,13 @@
                     <div class="q-missions-sub">Финал и заслуженные награды</div>
                 </div>
                 <p>Вы вышли из режима NPC. Вы Главные герои. Но Злодей не побеждён окончательно. Будут ли новые квесты? Будут ли ещё загадки? Будут ли награды? Ответ — оставшиеся две буквы.</p>
-                <div class="btn-center-wrapper" style="flex-direction: column; align-items: center; margin-top: 12px;">
-                    <input type="text" id="final-code-input" class="final-input" placeholder="Введите разгадку..." style="background:#0e1530; color:#FFF0D4; border-color:#bea883;">
+                <div style="display:flex; flex-direction:column; align-items:center; gap:8px;">
+                    <input type="text" id="final-code-input" class="final-input" placeholder="Введите разгадку...">
                     <button class="q-btn-orange" onclick="checkFinalCode()">Проверить</button>
                 </div>
-                <div class="img-wrapper" style="margin-top: 16px;"><img src="throne.jpg" alt="Трон"></div>
+                <div class="q-img-box q-img-throne">
+                    <img src="throne.jpg" alt="Трон">
+                </div>
             </div>
             <div class="q-screen-controls">
                 <button class="q-btn-navy" onclick="goToStep(6)">Назад</button>
@@ -1083,21 +1109,82 @@
                         </div>
                     </div>
                 </div>
-                               <!-- Перенесённый прогресс -->
-                <div class="q-missions" style="margin-bottom:24px;">
-                    <div class="q-missions-header">
-                        <div class="q-missions-kicker">THE MAIN CHARACTER ERA / МИССИЯ 01</div>
-                        <h2>ТВОЙ ПУТЬ НАЧИНАЕТСЯ ЗДЕСЬ</h2>
-                        <div class="q-missions-sub">Каждая миссия приближает тебя к новому уровню</div>
-                    </div>
-                    <div class="q-progress-label">
-                        <span>ОБЩИЙ ПРОГРЕСС</span>
-                        <span id="quest-progress-pct">10%</span>
-                    </div>
-                    <div class="q-progress-track">
-                        <div class="q-progress-fill" id="quest-progress-fill"></div>
-                    </div>
-                </div>
+                         
+               <!-- Трекер миссий в профиле -->
+<div class="pm-card" id="profile-tracker">
+    <div class="pm-status-pill" id="pm-overall-status">IN PROGRESS</div>
+    <div class="pm-kicker">THE MAIN CHARACTER ERA / МИССИЯ 01</div>
+    <h2 class="pm-title">ТВОЙ ПУТЬ НАЧИНАЕТСЯ ЗДЕСЬ</h2>
+    <div class="pm-sub">Каждая миссия приближает тебя к новому уровню</div>
+
+    <div class="pm-progress-head">
+        <span>ОБЩИЙ ПРОГРЕСС</span>
+        <span class="pm-progress-pct" id="quest-progress-pct">0%</span>
+    </div>
+    <div class="pm-progress-track">
+        <div class="pm-progress-fill" id="quest-progress-fill"></div>
+    </div>
+
+    <div class="pm-divider"></div>
+
+    <div class="pm-row" id="pm-row-1">
+        <div class="pm-icon">⚡</div>
+        <div class="pm-info">
+            <div class="pm-info-kicker" id="pm-kicker-1">01 / ТЕКУЩАЯ МИССИЯ</div>
+            <div class="pm-info-title">GLITCH IN THE SYSTEM</div>
+            <div class="pm-info-desc">Первый шаг. Познакомься с Лаки и начни свое приключение!</div>
+        </div>
+        <div class="pm-badge" id="pm-badge-1">START</div>
+    </div>
+
+    <div class="pm-divider"></div>
+
+    <div class="pm-row locked" id="pm-row-2">
+        <div class="pm-icon">🔒</div>
+        <div class="pm-info">
+            <div class="pm-info-kicker" id="pm-kicker-2">02 / НЕТ ДОСТУПА</div>
+            <div class="pm-info-title">UNLOCK YOUR POTENTIAL</div>
+            <div class="pm-info-desc" id="pm-desc-2">Следующая миссия пока недоступна</div>
+        </div>
+        <div class="pm-badge" id="pm-badge-2">LOCKED</div>
+    </div>
+
+    <div class="pm-divider"></div>
+
+    <div class="pm-row locked" id="pm-row-3">
+        <div class="pm-icon">🔒</div>
+        <div class="pm-info">
+            <div class="pm-info-kicker" id="pm-kicker-3">03 / НЕТ ДОСТУПА</div>
+            <div class="pm-info-title">FIND YOUR SQUAD</div>
+            <div class="pm-info-desc" id="pm-desc-3">Следующая миссия пока недоступна</div>
+        </div>
+        <div class="pm-badge" id="pm-badge-3">LOCKED</div>
+    </div>
+
+    <div class="pm-divider"></div>
+
+    <div class="pm-row locked" id="pm-row-4">
+        <div class="pm-icon">🔒</div>
+        <div class="pm-info">
+            <div class="pm-info-kicker" id="pm-kicker-4">04 / НЕТ ДОСТУПА</div>
+            <div class="pm-info-title">BREAK THE ROUTINE</div>
+            <div class="pm-info-desc" id="pm-desc-4">Следующая миссия пока недоступна</div>
+        </div>
+        <div class="pm-badge" id="pm-badge-4">LOCKED</div>
+    </div>
+
+    <div class="pm-divider"></div>
+
+    <div class="pm-row locked" id="pm-row-5">
+        <div class="pm-icon">🔒</div>
+        <div class="pm-info">
+            <div class="pm-info-kicker" id="pm-kicker-5">05 / НЕТ ДОСТУПА</div>
+            <div class="pm-info-title">FINAL: TO BE CONTINUED</div>
+            <div class="pm-info-desc" id="pm-desc-5">Следующая миссия пока недоступна</div>
+        </div>
+        <div class="pm-badge" id="pm-badge-5">LOCKED</div>
+    </div>
+</div>
 
                 <!-- Перенесённые 4 шага -->
                 <div class="q-roadmap" style="margin-bottom:24px;">
