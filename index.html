@@ -136,7 +136,10 @@
 
         .top-controls { display: flex; gap: 15px; }
 
-        .container { max-width: 1600px; width: 100%; margin: 0 auto; padding: 25px 40px; }
+        .container { max-width: 100%; width: 100%; margin: 0; padding: 0; }
+        #tasks, #intern-protocol, #archive, #forum, #profile, #shop {
+        max-width: 1500px; margin: 0 auto; padding: 30px 40px; width: 100%;
+        }
 
         .tab-content { display: none; animation: fadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
         .tab-content.active { display: block; }
@@ -362,21 +365,27 @@
     --q-cream: #FFF0D4;
     --q-blue: #4E7CC5;
     color: var(--q-navy);
-    scroll-margin-top: 90px;
+    width: 100%;
+    min-height: calc(100vh - 70px);
+    display: none;
+    flex-direction: column;
 }
+#quest.active { display: flex; }
 
-.q-step { display: none; }
-.q-step.active { display: block; animation: fadeIn 0.4s ease; }
+.q-step { display: none; width: 100%; }
+.q-step.active { display: flex; flex-direction: column; flex: 1; min-height: calc(100vh - 70px); }
 
-/* Hero */
 .q-hero {
     background: #838abd;
-    border-radius: 28px;
-    padding: 40px 30px 45px;
+    border-radius: 0;
+    padding: 50px 6vw;
     text-align: center;
     color: #fff;
-    margin-bottom: 20px;
-    box-shadow: 0 18px 40px rgba(23, 34, 77, 0.25);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
 }
 .q-hero-gif-wrap { display: flex; justify-content: center; margin-bottom: 14px; }
 .q-hero-gif { max-height: 230px; max-width: 100%; border-radius: 16px; image-rendering: pixelated; }
@@ -630,7 +639,7 @@
             <div>
                 <h2 style="font-size:34px; font-weight:800; margin:0 0 16px; color:#17224d;">Привет, я Лаки</h2>
                 <p style="font-size:20px; line-height:1.7; color:#24305e; margin:0 0 16px;">
-                    В нашем мире завёлся <strong>Злодей</strong>, который превращает людей в <strong>NPC</strong> — тех, кто живёт по расписанию, закрывает задачи и не замечает, что рядом есть жизнь.
+                    В нашем мире завёлся <strong>Злодей</strong>, который превращает людей в <strong>NPC</strong> - тех, кто живёт по расписанию, закрывает задачи и не замечает, что рядом есть жизнь.
                 </p>
                 <p style="font-size:20px; line-height:1.7; color:#24305e; margin:0 0 20px;">
                     Я нашёл способ дать отпор, но в одиночку не справлюсь. Мне нужна команда!
