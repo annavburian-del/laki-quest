@@ -494,6 +494,31 @@
             .profile-header { flex-direction: column; text-align: center; gap: 20px; }
             .profile-stats { justify-content: center; }
         }
+
+@media (max-width: 1200px) {
+    #q-step-6 .q-missions-full > div[style*="position:relative"] {
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        gap: 8px !important;
+        overflow: visible !important;
+    }
+    #q-step-6 img[src="map.png"] {
+        max-width: 100% !important;
+        max-height: 44vh !important;
+        order: 1;
+    }
+    #q-step-6 div[style*="position:absolute"] {
+        position: static !important;
+        transform: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        padding: 8px 12px !important;
+    }
+    #q-step-6 div[style*="left:1.5vw"] { order: 2; }
+    #q-step-6 div[style*="right:1.5vw"] { order: 3; }
+}
+        
     </style>
 </head>
 <body>
@@ -720,36 +745,38 @@
                     </div>
                 </div>
 
-                   <!-- ШАГ 6: МИССИЯ 04 -->
+                     <!-- ШАГ 6: МИССИЯ 04 -->
     <div class="q-step" id="q-step-6">
-        <div class="q-missions-full" style="background:#838abd !important; color:#17224d !important;">
-            <div class="q-missions-center" style="justify-content:space-between; gap:12px;">
-
-                <div class="q-missions-header" style="flex-shrink:0;">
-                    <div class="q-missions-kicker" style="color:#17224d; font-weight:700;">THE MAIN CHARACTER ERA / МИССИЯ 04</div>
-                    <h2 style="color:#fff; margin:4px 0;">BREAK THE ROUTINE</h2>
-                    <div class="q-missions-sub" style="color:#17224d; font-weight:600;">Встреча с ведущим в реальном мире</div>
-                </div>
-
-                <div style="flex:1; min-height:0; width:100%; display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1.7fr) minmax(0, 1fr); gap:24px; align-items:center; max-width:1450px; margin:0 auto;">
-                    <div style="text-align:left; font-size:16px; line-height:1.45; color:#17224d; min-width:0;">
-                        <p style="margin:0 0 8px; font-size:18px; color:#17224d;"><strong>Срочное сообщение от Лаки!</strong></p>
-                        <p style="margin:0 0 8px; font-size:16px; color:#17224d;">Я нашёл способ окончательно нарушить сценарий! Нам нужно встретиться в реальном мире на йоге, перезагрузиться и восстановить связь с собой.</p>
-                        <p style="margin:0; font-size:16px; color:#17224d;"><strong>ТРЕНЕР будет повторять одну фразу. Считайте, сколько раз он её скажет!</strong></p>
-                    </div>
-
-                    <div style="height:100%; min-height:0; display:flex; align-items:center; justify-content:center; overflow:hidden;">
-                        <img src="map.png" alt="Тайное приглашение" style="max-height:52vh; max-width:100%; width:auto; height:auto; object-fit:contain; display:block; background:transparent;">
-                    </div>
-
-                    <div style="text-align:left; font-size:16px; line-height:1.45; color:#17224d; min-width:0;">
-                        <p style="margin:0 0 8px; font-size:17px; color:#17224d;">Что за фраза? Узнать поможет пароль <strong style="color:#fff; background:#17224d; padding:2px 8px; border-radius:6px; white-space:nowrap;">#@$%&!?</strong></p>
-                        <p style="margin:0; font-size:16px; color:#17224d;">Отправьте его в бота и получите следующую букву!</p>
-                    </div>
-                </div>
-
+        <div class="q-missions-full" style="background:#838abd !important; color:#17224d !important; padding:16px 2vw !important;">
+            
+            <div class="q-missions-header" style="flex-shrink:0; text-align:center; margin-bottom:4px;">
+                <div class="q-missions-kicker" style="color:#17224d; font-weight:700;">THE MAIN CHARACTER ERA / МИССИЯ 04</div>
+                <h2 style="color:#fff; margin:2px 0;">BREAK THE ROUTINE</h2>
+                <div class="q-missions-sub" style="color:#17224d; font-weight:600;">Встреча с ведущим в реальном мире</div>
             </div>
-            <div class="q-screen-controls" style="border-top-color:rgba(23,34,77,0.25);">
+
+            <!-- Центральная зона: большая карта + текстовые плашки по бокам -->
+            <div style="flex:1; min-height:0; position:relative; width:100%; display:flex; align-items:center; justify-content:center; overflow:hidden;">
+
+                <!-- Карта: почти во всю ширину и высоту -->
+                <img src="map.png" alt="Тайное приглашение" 
+                     style="width:auto; height:auto; max-width:94vw; max-height:68vh; object-fit:contain; display:block; background:transparent; z-index:1; filter: drop-shadow(0 12px 24px rgba(23,34,77,0.15));">
+
+                <!-- Левая плашка с текстом -->
+                <div style="position:absolute; left:1.5vw; top:50%; transform:translateY(-50%); width:21vw; min-width:210px; max-width:330px; z-index:2; background:rgba(131,138,189,0.9); backdrop-filter:blur(4px); padding:14px 16px; border-radius:16px; text-align:left; color:#17224d;">
+                    <p style="margin:0 0 8px; font-size:16px; line-height:1.35;"><strong>Срочное сообщение от Лаки!</strong></p>
+                    <p style="margin:0 0 8px; font-size:15px; line-height:1.35;">Я нашёл способ окончательно нарушить сценарий! Нам нужно встретиться в реальном мире на йоге, перезагрузиться и восстановить связь с собой.</p>
+                    <p style="margin:0; font-size:15px; line-height:1.35;"><strong>ТРЕНЕР будет повторять одну фразу. Считайте, сколько раз он её скажет!</strong></p>
+                </div>
+
+                <!-- Правая плашка с текстом -->
+                <div style="position:absolute; right:1.5vw; top:50%; transform:translateY(-50%); width:20vw; min-width:200px; max-width:310px; z-index:2; background:rgba(131,138,189,0.9); backdrop-filter:blur(4px); padding:14px 16px; border-radius:16px; text-align:left; color:#17224d;">
+                    <p style="margin:0 0 8px; font-size:15px; line-height:1.35;">Что за фраза? Узнать поможет пароль <strong style="color:#fff; background:#17224d; padding:2px 8px; border-radius:6px; white-space:nowrap;">#@$%&!?</strong></p>
+                    <p style="margin:0; font-size:15px; line-height:1.35;">Отправьте его в бота и получите следующую букву!</p>
+                </div>
+            </div>
+
+            <div class="q-screen-controls" style="border-top-color:rgba(23,34,77,0.25); flex-shrink:0; margin-top:4px;">
                 <button class="q-btn-navy" onclick="goToStep(5)">Назад</button>
                 <button class="q-btn-orange" onclick="triggerSystem('ВНИМАНИЕ: СБОЙ ПРОТОКОЛА', 'Попытка несанкционированной встречи пресечена. Система не одобряет оффлайн-активность. Оставайтесь на рабочих местах.', 5)">Далее</button>
             </div>
